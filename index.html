@@ -922,17 +922,32 @@
     // =========================================================================
     // 6. LIVE GOOGLE APPS SCRIPT API CLIENT (CORS-SAFE text/plain)
     // =========================================================================
-    async function liveApiPost(action, data = {}) {
-      const url = (deviceConfig.apiUrl || '').trim();
+    async function liveApiPost(action, data = {}, overrideUrl = '') {
+      const url = String(overrideUrl || deviceConfig.apiUrl || '').trim();
       if (!url || !/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/i.test(url)) {
-        throw new Error('Configure a valid Google Apps Script /exec URL first.');
+        throw new Error('Invalid URL: Must start with https://script.google.com/macros/s/ and end with /exec');
       }
-      const res = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ action, data, token: auth.token || '' })
-      });
-      const json = await res.json();
+      let res;
+      try {
+        res = await fetch(url, {
+          method: 'POST',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action, data, token: auth.token || '' })
+        });
+      } catch (netErr) {
+        throw new Error('Network/CORS error: Check internet or redeploy Apps Script with "Who has access: Anyone".');
+      }
+      const rawText = await res.text();
+      if (/^\s*</.test(rawText)) {
+        throw new Error('Apps Script returned an HTML login/error page instead of JSON. Redeploy with "Execute as: Me" & "Who has access: Anyone".');
+      }
+      let json;
+      try {
+        json = JSON.parse(rawText);
+      } catch (_) {
+        throw new Error('Invalid JSON response from Apps Script.');
+      }
       if (!json || !json.ok) {
         if (json && json.code === 'UNAUTHORIZED') performLogout('Server session expired.');
         throw new Error((json && json.error) || 'API request failed');
@@ -2131,10 +2146,16 @@
         </div>
         ${isLive ? `
           <form id="form-live-login" class="stack-sm">
-            <input name="apiUrl" type="url" required value="${escapeHtml(deviceConfig.apiUrl)}" placeholder="Apps Script /exec URL *" class="input mono" />
+            <input id="live-login-url" name="apiUrl" type="url" required value="${escapeHtml(deviceConfig.apiUrl)}" placeholder="Apps Script /exec URL *" class="input mono" />
             <input name="mobile" type="tel" required maxlength="10" placeholder="10-Digit Mobile *" class="input" />
             <input name="password" type="password" required placeholder="Password *" class="input" />
-            <div class="flex justify-end gap-2"><button type="button" data-action="close-modal" class="btn btn-outline btn-sm">Cancel</button><button type="submit" class="btn btn-primary btn-sm">Sign In (Live)</button></div>
+            <div class="flex flex-wrap justify-between gap-2">
+              <button type="button" data-action="test-live-api" class="btn btn-outline btn-sm">Test Connection</button>
+              <div class="flex gap-2">
+                <button type="button" data-action="close-modal" class="btn btn-outline btn-sm">Cancel</button>
+                <button type="submit" class="btn btn-primary btn-sm">Sign In (Live)</button>
+              </div>
+            </div>
           </form>
         ` : `
           <form id="form-sandbox-login" class="stack-sm">
@@ -2290,7 +2311,16 @@
         else if (entity === 'designation') privateState.designations = privateState.designations.filter((x) => x.id !== id);
         addAudit('DELETE_' + entity.toUpperCase(), id); closeModal(); renderApp(); showToast('Record deleted');
       } else if (act === 'test-live-api') {
-        try { await liveApiPost('health'); showToast('Live API Connected!'); } catch (err) { showToast(err.message, 'error'); }
+        const modalUrl = document.getElementById('live-login-url')?.value?.trim() || '';
+        const cfgUrl = document.querySelector('#form-api-config input[name="apiUrl"]')?.value?.trim() || '';
+        const targetUrl = modalUrl || cfgUrl || deviceConfig.apiUrl;
+        if (targetUrl) { deviceConfig.apiUrl = targetUrl; saveDeviceConfig(); }
+        try {
+          await liveApiPost('health', {}, targetUrl);
+          showToast('Connection OK! Google Apps Script is reachable.');
+        } catch (err) {
+          showToast(err.message, 'error');
+        }
       } else if (act === 'export-members-csv') {
         const rows = [['ID', 'Name', 'Designation', 'Mobile', 'District', 'Blood', 'Status'], ...privateState.members.map((m) => [m.id, m.name, m.designation, m.mobile, m.district, m.bloodGroup, m.status])];
         const csv = rows.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n');

@@ -1,0 +1,2587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#EA580C" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="description" content="BNSS — NGO360 Complete Trust Management System (Security-Hardened GitHub Pages Edition)" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com;" />
+  <title>BNSS — NGO360 Complete Trust Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --saffron-50: #FFF7ED;
+      --saffron-100: #FFEDD5;
+      --saffron-200: #FED7AA;
+      --saffron-300: #FDBA74;
+      --saffron-500: #F97316;
+      --saffron-600: #EA580C;
+      --saffron-700: #C2410C;
+      --saffron-800: #9A3412;
+      --saffron-900: #7C2D12;
+      --slate-50: #F8FAFC;
+      --slate-100: #F1F5F9;
+      --slate-200: #E2E8F0;
+      --slate-300: #CBD5E1;
+      --slate-500: #64748B;
+      --slate-600: #475569;
+      --slate-700: #334155;
+      --slate-800: #1E293B;
+      --slate-900: #0F172A;
+      --emerald-50: #ECFDF5;
+      --emerald-200: #A7F3D0;
+      --emerald-600: #059669;
+      --emerald-700: #047857;
+      --emerald-800: #065F46;
+      --rose-50: #FFF1F2;
+      --rose-200: #FECDD3;
+      --rose-600: #E11D48;
+      --rose-700: #BE123C;
+      --amber-50: #FFFBEB;
+      --amber-200: #FDE68A;
+      --amber-700: #B45309;
+      --amber-900: #78350F;
+      --radius: 14px;
+      --shadow-sm: 0 1px 3px rgba(15,23,42,0.06);
+      --shadow-md: 0 6px 18px rgba(15,23,42,0.08);
+      --shadow-lg: 0 14px 32px rgba(15,23,42,0.14);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { font-size: 15.5px; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: 'Inter', 'Noto Sans Bengali', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+      color: var(--slate-900);
+      background: var(--saffron-50);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', 'Noto Sans Bengali', 'Noto Sans Devanagari', sans-serif;
+      margin: 0;
+    }
+    p { margin: 0; }
+    .hidden { display: none !important; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+    /* Interactive Controls */
+    button, select, input, textarea {
+      font-family: inherit;
+      font-size: 0.9rem;
+      min-height: 42px;
+      border-radius: 10px;
+    }
+    input[type="checkbox"], input[type="radio"] {
+      min-height: auto;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--saffron-600);
+      cursor: pointer;
+    }
+    input[type="file"] { min-height: auto; padding: 6px; font-size: 0.8rem; }
+    .input, select.input, textarea.input {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1px solid var(--slate-300);
+      background: #fff;
+      color: var(--slate-900);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .input:focus { border-color: var(--saffron-600); box-shadow: 0 0 0 3px rgba(234,88,12,0.14); }
+    .input:disabled, .input[readonly] { background: var(--slate-100); color: var(--slate-600); cursor: not-allowed; }
+    textarea.input { min-height: 76px; resize: vertical; }
+    label.field-label { display: block; font-size: 0.76rem; font-weight: 700; color: var(--slate-700); margin-bottom: 4px; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 15px; border: 1px solid transparent; font-weight: 700; font-size: 0.82rem;
+      cursor: pointer; transition: background 0.15s, transform 0.1s, border-color 0.15s;
+      text-decoration: none; white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-sm { min-height: 34px; padding: 5px 10px; font-size: 0.75rem; border-radius: 8px; }
+    .btn-primary { background: var(--saffron-600); color: #fff; }
+    .btn-primary:hover { background: var(--saffron-700); }
+    .btn-dark { background: var(--slate-900); color: #fff; }
+    .btn-dark:hover { background: var(--slate-800); }
+    .btn-success { background: var(--emerald-600); color: #fff; }
+    .btn-success:hover { background: var(--emerald-700); }
+    .btn-danger { background: var(--rose-600); color: #fff; }
+    .btn-danger:hover { background: var(--rose-700); }
+    .btn-outline { background: #fff; color: var(--slate-800); border-color: var(--slate-300); }
+    .btn-outline:hover { background: var(--saffron-50); border-color: var(--saffron-300); }
+    .btn-soft { background: var(--saffron-100); color: var(--saffron-900); border-color: var(--saffron-200); }
+    .btn-soft:hover { background: var(--saffron-200); }
+
+    /* Badges */
+    .badge {
+      display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.01em;
+    }
+    .badge-orange { background: var(--saffron-100); color: var(--saffron-800); }
+    .badge-green { background: var(--emerald-50); color: var(--emerald-800); border: 1px solid var(--emerald-200); }
+    .badge-red { background: var(--rose-50); color: var(--rose-700); border: 1px solid var(--rose-200); }
+    .badge-amber { background: var(--amber-50); color: var(--amber-900); border: 1px solid var(--amber-200); }
+    .badge-dark { background: var(--slate-900); color: #fff; }
+
+    /* Header */
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      background: #fff; border-bottom: 1px solid var(--saffron-200); box-shadow: var(--shadow-sm);
+    }
+    .topbar-inner {
+      max-width: 1280px; margin: 0 auto; padding: 10px 16px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-title { font-weight: 800; font-size: 0.96rem; color: var(--slate-900); line-height: 1.2; }
+    .brand-sub { font-size: 0.72rem; color: var(--saffron-700); font-weight: 600; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .topbar-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .role-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 0 8px;
+      background: var(--saffron-50); border: 1px solid var(--saffron-200); border-radius: 10px;
+    }
+    .role-pill select { border: none; background: transparent; font-weight: 700; font-size: 0.78rem; color: var(--slate-900); min-height: 36px; outline: none; cursor: pointer; }
+
+    /* Layout & Containers */
+    .container { max-width: 1280px; width: 100%; margin: 0 auto; padding: 20px 16px; }
+    .card {
+      background: #fff; border: 1px solid var(--saffron-200); border-radius: var(--radius);
+      padding: 18px; box-shadow: var(--shadow-sm);
+    }
+    .card-highlight { border: 2px solid var(--saffron-500); box-shadow: var(--shadow-md); }
+    .hero {
+      background: linear-gradient(120deg, var(--saffron-700), var(--saffron-600), var(--saffron-500));
+      color: #fff;
+    }
+    .hero-inner {
+      max-width: 1280px; margin: 0 auto; padding: 26px 16px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .pub-nav { background: #fff; border-bottom: 1px solid var(--saffron-200); }
+    .pub-nav-inner {
+      max-width: 1280px; margin: 0 auto; padding: 8px 16px;
+      display: flex; align-items: center; gap: 6px; overflow-x: auto;
+    }
+
+    /* Grids */
+    .grid { display: grid; gap: 16px; }
+    .g-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .g-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .g-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .span-2 { grid-column: span 2; }
+    .span-3 { grid-column: span 3; }
+    .flex { display: flex; }
+    .flex-wrap { flex-wrap: wrap; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .justify-end { justify-content: flex-end; }
+    .gap-2 { gap: 8px; }
+    .gap-3 { gap: 12px; }
+    .gap-4 { gap: 16px; }
+    .stack > * + * { margin-top: 16px; }
+    .stack-sm > * + * { margin-top: 10px; }
+
+    /* Workspace Shell */
+    .ws-shell { flex: 1; display: flex; position: relative; }
+    .ws-sidebar {
+      width: 264px; background: #fff; border-right: 1px solid var(--saffron-200);
+      display: flex; flex-direction: column; flex-shrink: 0;
+    }
+    .ws-user-box { padding: 14px; background: var(--saffron-50); border-bottom: 1px solid var(--saffron-200); }
+    .ws-nav { flex: 1; padding: 10px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; }
+    .ws-nav-btn {
+      width: 100%; text-align: left; justify-content: space-between; padding: 9px 12px;
+      border-radius: 10px; background: transparent; color: var(--slate-700); border: none; font-weight: 700; font-size: 0.84rem;
+    }
+    .ws-nav-btn:hover { background: var(--saffron-50); color: var(--saffron-800); }
+    .ws-nav-btn.active { background: var(--saffron-600); color: #fff; }
+    .ws-main { flex: 1; min-width: 0; padding: 20px; max-width: 1120px; margin: 0 auto; width: 100%; }
+    .drawer-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.55); z-index: 35; }
+    #btn-mobile-drawer { display: none; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--saffron-200); background: #fff; }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.83rem; }
+    th { background: var(--saffron-50); color: var(--saffron-900); font-weight: 800; padding: 11px 12px; border-bottom: 1px solid var(--saffron-200); white-space: nowrap; }
+    td { padding: 10px 12px; border-bottom: 1px solid var(--slate-100); vertical-align: middle; }
+    tr:last-child td { border-bottom: none; }
+    .text-right { text-align: right; }
+    .text-center { text-align: center; }
+
+    /* Progress Bar */
+    .prog-track { width: 100%; height: 10px; background: var(--slate-100); border-radius: 999px; overflow: hidden; }
+    .prog-fill { height: 100%; background: var(--saffron-600); border-radius: 999px; }
+
+    /* Modal & Toast */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 50; background: rgba(15,23,42,0.62);
+      display: flex; align-items: center; justify-content: center; padding: 14px; overflow-y: auto;
+    }
+    .modal-box {
+      background: #fff; border: 1px solid var(--saffron-200); border-radius: 18px;
+      width: 100%; max-width: 780px; max-height: 92vh; overflow-y: auto;
+      padding: 20px; box-shadow: var(--shadow-lg);
+    }
+    .toast {
+      position: fixed; bottom: 18px; right: 18px; z-index: 60;
+      max-width: 360px; padding: 12px 16px; border-radius: 12px; color: #fff;
+      font-size: 0.85rem; font-weight: 700; box-shadow: var(--shadow-lg);
+    }
+    .toast-success { background: var(--emerald-600); }
+    .toast-error { background: var(--rose-600); }
+    .toast-warn { background: var(--amber-700); }
+
+    /* Alert Boxes */
+    .notice-box { padding: 12px 14px; border-radius: 12px; font-size: 0.82rem; font-weight: 600; }
+    .notice-orange { background: var(--saffron-50); border: 1px solid var(--saffron-200); color: var(--saffron-900); }
+    .notice-green { background: var(--emerald-50); border: 1px solid var(--emerald-200); color: var(--emerald-800); }
+    .notice-red { background: var(--rose-50); border: 1px solid var(--rose-200); color: var(--rose-700); }
+
+    /* ID Card & Certificate Frames */
+    .id-card-frame {
+      background: #fff; border: 2px solid var(--saffron-600); border-radius: 16px;
+      overflow: hidden; box-shadow: var(--shadow-md); display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .cert-frame {
+      background: #fff; border: 4px solid var(--saffron-600); border-radius: 16px; padding: 12px; box-shadow: var(--shadow-md);
+    }
+    .cert-inner {
+      border: 2px solid var(--slate-900); border-radius: 10px; padding: 22px;
+      background: linear-gradient(135deg, #ffffff 0%, #fff7ed 50%, #ffffff 100%);
+    }
+
+    /* Footer */
+    .site-footer { background: #fff; border-top: 1px solid var(--saffron-200); margin-top: auto; }
+    .site-footer-inner {
+      max-width: 1280px; margin: 0 auto; padding: 16px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 0.78rem; color: var(--slate-600);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1024px) {
+      .g-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .g-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .span-3 { grid-column: span 2; }
+      #btn-mobile-drawer { display: inline-flex; }
+      .ws-sidebar {
+        position: fixed; top: 0; bottom: 0; left: 0; z-index: 40;
+        transform: translateX(-100%); transition: transform 0.2s ease;
+      }
+      .ws-sidebar.open { transform: translateX(0); }
+    }
+    @media (max-width: 680px) {
+      .g-2, .g-3, .g-4 { grid-template-columns: 1fr; }
+      .span-2, .span-3 { grid-column: span 1; }
+      .ws-main { padding: 14px; }
+    }
+    @media print {
+      body * { visibility: hidden !important; }
+      #print-stage, #print-stage * { visibility: visible !important; }
+      #print-stage {
+        position: fixed !important; left: 0; top: 0; width: 100%;
+        background: #fff !important; padding: 14px !important; z-index: 99999 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Dedicated Print Isolation Stage -->
+  <div id="print-stage" class="hidden"></div>
+
+  <!-- Toast Notification -->
+  <div id="toast-box" role="status" aria-live="polite" class="toast hidden"></div>
+
+  <!-- Sticky Global Top Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <button id="btn-mobile-drawer" data-action="toggle-drawer" class="btn btn-outline btn-sm hidden" aria-label="Open Menu">☰</button>
+        <div id="hdr-logo-box" style="width:42px;height:42px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"></div>
+        <div style="min-width:0;">
+          <div id="hdr-org-name" class="brand-title">Bharatiya Nagarik Suraksha Samiti (BNSS)</div>
+          <div class="brand-sub">
+            <span data-i18n="tagline">NGO360 Complete Trust Management System</span>
+            <span id="hdr-mode-badge" class="badge badge-amber">SANDBOX DEMO</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <!-- 1-Click Sandbox Role Switcher (Active in Sandbox Mode) -->
+        <div id="sandbox-role-wrap" class="role-pill">
+          <span style="font-size:0.72rem;font-weight:800;color:var(--saffron-800);" data-i18n="role_label">Role:</span>
+          <select id="role-switcher" data-action="switch-role" aria-label="Sandbox Role Switcher">
+            <option value="PUBLIC">Public Visitor</option>
+            <option value="ADMIN">ADMIN</option>
+            <option value="PRESIDENT">PRESIDENT</option>
+            <option value="CHAIRMAN">CHAIRMAN</option>
+            <option value="GENERAL_SECRETARY">GENERAL_SECRETARY</option>
+            <option value="TREASURER">TREASURER</option>
+            <option value="ACCOUNTANT">ACCOUNTANT</option>
+            <option value="BRANCH_ADMIN">BRANCH_ADMIN</option>
+            <option value="MEMBER">MEMBER</option>
+          </select>
+        </div>
+
+        <!-- Mode Toggle -->
+        <button id="btn-mode-toggle" data-action="toggle-mode" class="btn btn-outline btn-sm" title="Switch Live API vs Local Sandbox">Mode: Sandbox</button>
+
+        <!-- 20-Min Inactivity Countdown -->
+        <span id="hdr-session-timer" class="badge badge-green mono hidden" title="Auto-logout inactivity timer">20:00</span>
+
+        <!-- 8-Language Switcher -->
+        <select id="lang-switcher" data-action="switch-lang" aria-label="Language" class="input" style="width:auto;min-height:36px;padding:4px 8px;font-size:0.78rem;font-weight:700;">
+          <option value="en">English</option>
+          <option value="bn">বাংলা</option>
+          <option value="hi">हिन्दी</option>
+          <option value="or">ଓଡ଼ିଆ</option>
+          <option value="mr">मराठी</option>
+          <option value="gu">ગુજરાતી</option>
+          <option value="ta">தமிழ்</option>
+          <option value="te">తెలుగు</option>
+        </select>
+
+        <button id="btn-auth-action" data-action="open-login" class="btn btn-primary btn-sm" data-i18n="btn_login">Login</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Application Root -->
+  <div id="app-root" style="flex:1;display:flex;flex-direction:column;"></div>
+
+  <!-- Modal Overlay -->
+  <div id="modal-root" class="modal-overlay hidden">
+    <div id="modal-card" class="modal-box"></div>
+  </div>
+
+  <script>
+    'use strict';
+
+    // =========================================================================
+    // 1. SECURITY CORE: SANITIZER, SANDBOX-SAFE STORAGE, MEDIA VAULT & TIMEOUT
+    // =========================================================================
+    const CONFIG_KEY = 'bnss_gh_device_cfg_v2';
+    const SESSION_KEY = 'bnss_gh_session_v2';
+    const INACTIVITY_LIMIT_SEC = 20 * 60;
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    const safeStorage = (() => {
+      const mem = {};
+      let ok = false;
+      try { window.localStorage.setItem('__p', '1'); window.localStorage.removeItem('__p'); ok = true; } catch (_) {}
+      return {
+        get(k) { try { return ok ? window.localStorage.getItem(k) : (mem[k] ?? null); } catch (_) { return mem[k] ?? null; } },
+        set(k, v) { mem[k] = v; try { if (ok) window.localStorage.setItem(k, v); } catch (_) {} },
+        remove(k) { delete mem[k]; try { if (ok) window.localStorage.removeItem(k); } catch (_) {} }
+      };
+    })();
+
+    const sessionStore = (() => {
+      let mem = null;
+      return {
+        get() {
+          try { const r = window.sessionStorage.getItem(SESSION_KEY); return r ? JSON.parse(r) : mem; }
+          catch (_) { return mem; }
+        },
+        set(obj) {
+          mem = obj;
+          try { window.sessionStorage.setItem(SESSION_KEY, JSON.stringify(obj)); } catch (_) {}
+        },
+        clear() {
+          mem = null;
+          try { window.sessionStorage.removeItem(SESSION_KEY); } catch (_) {}
+        }
+      };
+    })();
+
+    const mediaVault = new Map();
+
+    const deviceConfig = (() => {
+      try {
+        const raw = safeStorage.get(CONFIG_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          return { apiUrl: String(p.apiUrl || ''), mode: p.mode === 'LIVE' ? 'LIVE' : 'SANDBOX' };
+        }
+      } catch (_) {}
+      return { apiUrl: '', mode: 'SANDBOX' };
+    })();
+
+    function saveDeviceConfig() {
+      safeStorage.set(CONFIG_KEY, JSON.stringify(deviceConfig));
+    }
+
+    // =========================================================================
+    // 2. PURE-JS DETERMINISTIC SVG QR GENERATOR & TRUST LOGO ENGINE
+    // =========================================================================
+    function buildQrMatrix(text) {
+      const str = String(text || 'BNSS-VERIFIED');
+      const modules = 25;
+      const grid = Array.from({ length: modules }, () => Array(modules).fill(false));
+      const reserved = Array.from({ length: modules }, () => Array(modules).fill(false));
+      function placeFinder(r0, c0) {
+        for (let r = -1; r <= 7; r++) {
+          for (let c = -1; c <= 7; c++) {
+            const rr = r0 + r, cc = c0 + c;
+            if (rr < 0 || rr >= modules || cc < 0 || cc >= modules) continue;
+            reserved[rr][cc] = true;
+            const out = r >= 0 && r <= 6 && c >= 0 && c <= 6 && (r === 0 || r === 6 || c === 0 || c === 6);
+            const inn = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+            grid[rr][cc] = out || inn;
+          }
+        }
+      }
+      placeFinder(0, 0); placeFinder(0, modules - 7); placeFinder(modules - 7, 0);
+      for (let i = 8; i < modules - 8; i++) {
+        reserved[6][i] = true; grid[6][i] = i % 2 === 0;
+        reserved[i][6] = true; grid[i][6] = i % 2 === 0;
+      }
+      let h1 = 2166136261, h2 = 16777619;
+      for (let i = 0; i < str.length; i++) {
+        const ch = str.charCodeAt(i);
+        h1 = Math.imul(h1 ^ ch, 16777619);
+        h2 = Math.imul(h2 ^ (ch + i), 2246822519);
+      }
+      let seed = (h1 ^ h2) >>> 0;
+      for (let r = 0; r < modules; r++) {
+        for (let c = 0; c < modules; c++) {
+          if (!reserved[r][c]) {
+            seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+            const b1 = ((seed >>> 16) & 1) === 1;
+            const b2 = ((str.charCodeAt((r * modules + c) % str.length) >> ((r + c) % 7)) & 1) === 1;
+            grid[r][c] = b1 ^ b2;
+          }
+        }
+      }
+      return grid;
+    }
+
+    function generateQrSvg(text, size = 110) {
+      const grid = buildQrMatrix(text), m = grid.length, cell = size / (m + 2);
+      let rects = `<rect width="${size}" height="${size}" fill="#FFFFFF" rx="6"/>`;
+      for (let r = 0; r < m; r++) {
+        for (let c = 0; c < m; c++) {
+          if (grid[r][c]) rects += `<rect x="${((c + 1) * cell).toFixed(2)}" y="${((r + 1) * cell).toFixed(2)}" width="${(cell + 0.15).toFixed(2)}" height="${(cell + 0.15).toFixed(2)}" fill="#0F172A"/>`;
+        }
+      }
+      return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" style="display:inline-block;border:1px solid #CBD5E1;border-radius:8px;">${rects}</svg>`;
+    }
+
+    function drawQrOnCanvas(ctx, text, x, y, size) {
+      const grid = buildQrMatrix(text), m = grid.length, cell = size / (m + 2);
+      ctx.fillStyle = '#FFFFFF'; ctx.fillRect(x, y, size, size);
+      ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = 2; ctx.strokeRect(x, y, size, size);
+      ctx.fillStyle = '#0F172A';
+      for (let r = 0; r < m; r++) {
+        for (let c = 0; c < m; c++) {
+          if (grid[r][c]) ctx.fillRect(x + (c + 1) * cell, y + (r + 1) * cell, cell + 0.3, cell + 0.3);
+        }
+      }
+    }
+
+    function getDefaultTrustLogoSvg(size = 48) {
+      return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 64 64">
+        <defs><linearGradient id="bnssGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#EA580C"/><stop offset="100%" stop-color="#F97316"/></linearGradient></defs>
+        <circle cx="32" cy="32" r="30" fill="url(#bnssGrad)" stroke="#FFFFFF" stroke-width="2.5"/>
+        <circle cx="32" cy="32" r="24" fill="none" stroke="#FFEDD5" stroke-width="1.2" stroke-dasharray="3 2"/>
+        <path d="M32 13 L47 19 V31 C47 41 40.5 48.5 32 52 C23.5 48.5 17 41 17 31 V19 Z" fill="#FFFFFF"/>
+        <path d="M32 17 L43 21.5 V31 C43 38.8 38.2 44.8 32 47.8 C25.8 44.8 21 38.8 21 31 V21.5 Z" fill="#FFF7ED"/>
+        <text x="32" y="34" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="10.5" fill="#C2410C">BNSS</text>
+        <circle cx="32" cy="40.5" r="2.2" fill="#059669"/>
+      </svg>`;
+    }
+
+    function getTrustLogoDataUrl() {
+      if (publicState.org.logoDataUrl) return publicState.org.logoDataUrl;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(getDefaultTrustLogoSvg(120));
+    }
+
+    function renderTrustLogoHtml(px = 42) {
+      if (publicState.org.logoDataUrl) {
+        return `<img src="${escapeHtml(publicState.org.logoDataUrl)}" alt="Trust Logo" style="width:${px}px;height:${px}px;object-fit:contain;background:#fff;border-radius:10px;border:1px solid #FED7AA;padding:2px;flex-shrink:0;" />`;
+      }
+      return `<div style="width:${px}px;height:${px}px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">${getDefaultTrustLogoSvg(px)}</div>`;
+    }
+
+    // =========================================================================
+    // 3. 8-LANGUAGE DICTIONARY & INDIA LOCATIONS
+    // =========================================================================
+    const I18N = {
+      en: {
+        tagline: 'NGO360 Complete Trust Management System', role_label: 'Role:', btn_login: 'Login',
+        nav_news: 'News Center', nav_about: 'About Us', nav_projects: 'Projects',
+        nav_donate: 'Donate', nav_verify: 'Verify Receipt & ID', nav_apply: '18+ Membership Apply',
+        ws_dash: 'Dashboard', ws_news: 'News Center Publisher', ws_allowed: 'Membership Allowed List',
+        ws_members: 'Members & KYC Directory', ws_blood: 'Blood Bank & Alerts',
+        ws_qrcerts: 'QR ID & Certificates Studio', ws_org: 'Org, Branches & Designations',
+        ws_accounting: 'Donations & Accounting', ws_projects: 'Projects & Beneficiaries',
+        ws_meetings: 'Meetings & Resolutions', ws_compliance: 'Compliance & Assets',
+        ws_reports: 'Reports, Cloud Sync & Audit'
+      },
+      bn: {
+        tagline: 'NGO360 সম্পূর্ণ ট্রাস্ট ম্যানেজমেন্ট সিস্টেম', role_label: 'পদবী:', btn_login: 'লগইন',
+        nav_news: 'সংবাদ কেন্দ্র', nav_about: 'আমাদের সম্পর্কে', nav_projects: 'প্রোজেক্ট সমূহ',
+        nav_donate: 'অনুদান', nav_verify: 'রসিদ ও আইডি যাচাই', nav_apply: '১৮+ মেম্বারশিপ আবেদন',
+        ws_dash: 'ড্যাশবোর্ড', ws_news: 'সংবাদ প্রকাশ করুন', ws_allowed: 'মেম্বারশিপ এলাউড লিস্ট',
+        ws_members: 'সদস্য ও কেওয়াইসি তালিকা', ws_blood: 'ব্লাড ব্যাংক ও অ্যালার্ট',
+        ws_qrcerts: 'QR আইডি ও সার্টিফিকেট', ws_org: 'সংস্থা, লোগো ও পদবী',
+        ws_accounting: 'অনুদান ও অ্যাকাউন্টিং', ws_projects: 'প্রোজেক্ট ও বেনিফিসিয়ারী',
+        ws_meetings: 'মিটিং ও রেজুলেশন', ws_compliance: 'কমপ্লায়েন্স ও অ্যাসেট',
+        ws_reports: 'রিপোর্ট, সিঙ্ক ও অডিট'
+      },
+      hi: {
+        tagline: 'NGO360 संपूर्ण ट्रस्ट प्रबंधन प्रणाली', role_label: 'भूमिका:', btn_login: 'लॉगिन',
+        nav_news: 'समाचार केंद्र', nav_about: 'हमारे बारे में', nav_projects: 'प्रोजेक्ट्स',
+        nav_donate: 'दान करें', nav_verify: 'रसीद और आईडी सत्यापन', nav_apply: '18+ सदस्यता आवेदन',
+        ws_dash: 'डैशबोर्ड', ws_news: 'समाचार प्रकाशित करें', ws_allowed: 'मेंबरशिप अलाउड लिस्ट',
+        ws_members: 'सदस्य एवं केवाईसी सूची', ws_blood: 'ब्लड बैंक एवं अलर्ट',
+        ws_qrcerts: 'QR आईडी और सर्टिफिकेट', ws_org: 'संस्था, लोगो और पदनाम',
+        ws_accounting: 'दान एवं अकाउंटिंग', ws_projects: 'प्रोजेक्ट एवं लाभार्थी',
+        ws_meetings: 'मीटिंग और प्रस्ताव', ws_compliance: 'अनुपालन एवं संपत्ति',
+        ws_reports: 'रिपोर्ट, सिंक और ऑडिट'
+      },
+      or: { nav_news: 'ସମ୍ବାଦ କେନ୍ଦ୍ର', nav_about: 'ଆମ ବିଷୟରେ', nav_projects: 'ପ୍ରକଳ୍ପ', nav_donate: 'ଦାନ', nav_verify: 'ଯାଞ୍ଚ', nav_apply: 'ସଦସ୍ୟତା ଆବେଦନ', btn_login: 'ଲଗଇନ୍' },
+      mr: { nav_news: 'वृत्त केंद्र', nav_about: 'आमच्याबद्दल', nav_projects: 'प्रकल्प', nav_donate: 'देणगी', nav_verify: 'पडताळणी', nav_apply: 'सदस्यत्व अर्ज', btn_login: 'लॉगिन' },
+      gu: { nav_news: 'સમાચાર કેન્દ્ર', nav_about: 'અમારા વિશે', nav_projects: 'પ્રોજેક્ટ્સ', nav_donate: 'દાન', nav_verify: 'ચકાસણી', nav_apply: 'સભ્યપદ અરજી', btn_login: 'લોગિન' },
+      ta: { nav_news: 'செய்தி மையம்', nav_about: 'எங்களைப் பற்றி', nav_projects: 'திட்டங்கள்', nav_donate: 'நன்கொடை', nav_verify: 'சரிபார்க்கவும்', nav_apply: 'உறுப்பினர் விண்ணப்பம்', btn_login: 'உள்நுழை' },
+      te: { nav_news: 'వార్తా కేంద్రం', nav_about: 'మా గురించి', nav_projects: 'ప్రాజెక్టులు', nav_donate: 'విరాళం', nav_verify: 'తనిఖీ', nav_apply: 'సభ్యత్వ దరఖాస్తు', btn_login: 'లాగిన్' }
+    };
+
+    const INDIA_LOCATIONS = {
+      'West Bengal': {
+        'Paschim Medinipur': ['Medinipur Sadar', 'Kharagpur I', 'Kharagpur II', 'Ghatal', 'Salboni', 'Debra', 'Garhbeta I'],
+        'Purba Medinipur': ['Tamluk', 'Haldia', 'Contai', 'Egra'],
+        'Bankura': ['Bankura I', 'Bishnupur', 'Khatra'],
+        'Kolkata': ['Kolkata Municipal', 'Alipore', 'Jadavpur']
+      },
+      'Odisha': { 'Balasore': ['Balasore Sadar', 'Jaleswar'], 'Khordha': ['Bhubaneswar'] },
+      'Maharashtra': { 'Mumbai': ['Andheri', 'Bandra'], 'Pune': ['Pune City'] }
+    };
+
+    // =========================================================================
+    // 4. ROLE CONSTANTS & STRICT PUBLIC / PRIVATE STATE (ZERO REAL PII)
+    // =========================================================================
+    const ALLOWED_AUTHORITIES = ['ADMIN', 'PRESIDENT', 'CHAIRMAN', 'GENERAL_SECRETARY'];
+    const ACCOUNTING_ROLES = ['ADMIN', 'PRESIDENT', 'CHAIRMAN', 'GENERAL_SECRETARY', 'TREASURER', 'ACCOUNTANT'];
+    const BLOOD_BANK_ROLES = ['ADMIN', 'PRESIDENT', 'CHAIRMAN', 'GENERAL_SECRETARY', 'TREASURER', 'BRANCH_ADMIN'];
+    const OFFICE_BEARER_ROLES = ['ADMIN', 'PRESIDENT', 'CHAIRMAN', 'GENERAL_SECRETARY', 'TREASURER', 'ACCOUNTANT', 'BRANCH_ADMIN'];
+
+    let publicState = {
+      org: {
+        name: 'Bharatiya Nagarik Suraksha Samiti (BNSS)',
+        regNo: 'DEMO-TRUST-2026-0001',
+        pan: 'DEMO00000A',
+        upiId: 'demo.bnss@upi',
+        phone: '+91 90000-00000',
+        email: 'contact@example.org',
+        website: 'https://bnsswb.github.io',
+        address: 'Demo Head Office, Paschim Medinipur, West Bengal - 721101',
+        logoDataUrl: '',
+        is80gVerified: true,
+        mission: 'Empowering citizens through 24x7 emergency blood donor networks, rural healthcare camps, disaster relief, and transparent grassroots welfare.',
+        vision: 'A resilient, compassionate society where every citizen receives timely humanitarian support and civic protection.'
+      },
+      news: [
+        { id: 'NWS-01', title: 'Voluntary Blood Donation & Free Health Checkup Camp (Demo)', category: 'Blood Donation Camp', location: 'Midnapore Sadar', date: '2026-12-14', summary: 'Over 80 voluntary donors participated and 200+ rural citizens received free eye, diabetes, and cardiac checkups.', author: 'Demo President' },
+        { id: 'NWS-02', title: 'Winter Blanket & Nutrition Kit Distribution in Salboni (Demo)', category: 'Relief & Welfare', location: 'Salboni Block', date: '2026-12-10', summary: 'BNSS volunteers distributed 300 woolen blankets and dry ration kits to underprivileged elderly families.', author: 'Demo Branch Admin' },
+        { id: 'NWS-03', title: 'Citizen Cyber Safety & Legal Awareness Seminar (Demo)', category: 'Awareness Drive', location: 'Kharagpur Block', date: '2026-12-06', summary: 'Community workshop educating students and senior citizens on cyber fraud prevention and legal rights.', author: 'Demo General Secretary' }
+      ],
+      projects: [
+        { id: 'PRJ-01', title: 'Project Jeevan Rekha — 24x7 Blood Donor Network', category: 'Healthcare', location: 'Paschim Medinipur & Bankura', budgetPaise: 25000000, utilizedPaise: 18500000, targetBeneficiaries: 500, actualBeneficiaries: 412, status: 'ACTIVE', description: 'Rapid voluntary blood donor matching and hospital emergency support.' },
+        { id: 'PRJ-02', title: 'Winter Relief & Elderly Care Mission 2026', category: 'Disaster Relief', location: 'Salboni, Ghatal & Debra', budgetPaise: 18000000, utilizedPaise: 13200000, targetBeneficiaries: 600, actualBeneficiaries: 465, status: 'ACTIVE', description: 'Seasonal winter blankets, warm clothing, and essential medicines.' }
+      ],
+      governingSummary: [
+        { id: 'BNSS-2026-001', name: 'Demo Administrator', designation: 'Central Administrator', district: 'Paschim Medinipur' },
+        { id: 'BNSS-2026-002', name: 'Demo President', designation: 'President', district: 'Paschim Medinipur' },
+        { id: 'BNSS-2026-003', name: 'Demo Chairman', designation: 'Chairman', district: 'Kolkata' },
+        { id: 'BNSS-2026-004', name: 'Demo General Secretary', designation: 'General Secretary', district: 'Paschim Medinipur' }
+      ],
+      publicVerifyReceipts: [
+        { receiptNo: 'BNSS-REC-2026-001', donorName: 'Demo Donor One', amountPaise: 500000, mode: 'UPI', utr: 'DEMO-UTR-001', purpose: 'Healthcare & Blood Camp', date: '2026-12-11', is80g: true }
+      ],
+      publicVerifyMembers: [
+        { id: 'BNSS-2026-001', name: 'Demo Administrator', designation: 'Central Administrator', status: 'ACTIVE', validUntil: '2028-12-31' },
+        { id: 'BNSS-2026-002', name: 'Demo President', designation: 'President', status: 'ACTIVE', validUntil: '2028-12-31' },
+        { id: 'BNSS-2026-008', name: 'Demo Volunteer Member', designation: 'Active Volunteer Member', status: 'ACTIVE', validUntil: '2027-06-30' }
+      ],
+      publicVerifyCerts: [
+        { certNo: 'BNSS-CERT-2026-001', memberId: 'BNSS-2026-001', memberName: 'Demo Administrator', certType: 'Membership & Authority', validUpto: '2028-12-31' }
+      ]
+    };
+
+    let privateState = null;
+
+    function buildSyntheticSandboxPrivateState() {
+      return {
+        branches: [
+          { id: 'BR-HQ', name: 'Central Headquarters (Midnapore)', level: 'State', parentId: '' },
+          { id: 'BR-PM', name: 'Paschim Medinipur District Unit', level: 'District', parentId: 'BR-HQ' },
+          { id: 'BR-KGP', name: 'Kharagpur Block Unit', level: 'Block', parentId: 'BR-PM' }
+        ],
+        designations: [
+          { id: 'DES-01', title: 'President', tier: 'Governing Body' },
+          { id: 'DES-02', title: 'Chairman', tier: 'Governing Body' },
+          { id: 'DES-03', title: 'General Secretary', tier: 'Governing Body' },
+          { id: 'DES-04', title: 'Treasurer', tier: 'Governing Body' },
+          { id: 'DES-05', title: 'Central Administrator', tier: 'Executive' },
+          { id: 'DES-06', title: 'Chief Accountant', tier: 'Executive' },
+          { id: 'DES-07', title: 'District In-Charge', tier: 'Branch' },
+          { id: 'DES-08', title: 'Active Volunteer Member', tier: 'General' }
+        ],
+        allowedList: [
+          { id: 'ALW-01', name: 'Demo Applicant (Pre-Allowed)', district: 'Paschim Medinipur', block: 'Medinipur Sadar', village: 'Demo Village A', mobile: '9000001122', status: 'ALLOWED', approvedBy: 'ADMIN', date: '2026-12-10' },
+          { id: 'ALW-02', name: 'Demo Visitor Request', district: 'Paschim Medinipur', block: 'Kharagpur I', village: 'Demo Village B', mobile: '9000004455', status: 'REQUESTED', approvedBy: '', date: '2026-12-14' }
+        ],
+        members: [
+          {
+            id: 'BNSS-2026-001', name: 'Demo Administrator', guardian: 'Demo Guardian', dob: '1984-05-14', gender: 'Male',
+            mobile: '9000000001', email: 'admin@example.org', state: 'West Bengal', district: 'Paschim Medinipur', block: 'Medinipur Sadar',
+            village: 'Demo Ward 1', postOffice: 'Midnapore H.O.', policeStation: 'Kotwali', pin: '721101',
+            bloodGroup: 'O+', willingBlood: 'Yes', occupation: 'Social Worker', education: 'Post Graduate', emergencyContact: '9000009901',
+            category: 'Founder Member', role: 'ADMIN', designation: 'Central Administrator', branchId: 'BR-HQ',
+            status: 'ACTIVE', joiningDate: '2024-01-10', validUntil: '2028-12-31', photoId: null, kycId: null, kycType: 'Aadhaar Card'
+          },
+          {
+            id: 'BNSS-2026-002', name: 'Demo President', guardian: 'Demo Guardian', dob: '1976-08-22', gender: 'Male',
+            mobile: '9000000002', email: 'president@example.org', state: 'West Bengal', district: 'Paschim Medinipur', block: 'Medinipur Sadar',
+            village: 'Demo Station Rd', postOffice: 'Midnapore H.O.', policeStation: 'Kotwali', pin: '721101',
+            bloodGroup: 'A+', willingBlood: 'Yes', occupation: 'Physician', education: 'MBBS', emergencyContact: '9000009902',
+            category: 'Founder Member', role: 'PRESIDENT', designation: 'President', branchId: 'BR-HQ',
+            status: 'ACTIVE', joiningDate: '2024-01-10', validUntil: '2028-12-31', photoId: null, kycId: null, kycType: 'Voter ID Card'
+          },
+          {
+            id: 'BNSS-2026-003', name: 'Demo Chairman', guardian: 'Demo Guardian', dob: '1970-02-10', gender: 'Male',
+            mobile: '9000000003', email: 'chairman@example.org', state: 'West Bengal', district: 'Kolkata', block: 'Alipore',
+            village: 'Demo Sector 1', postOffice: 'Alipore', policeStation: 'Alipore', pin: '700027',
+            bloodGroup: 'B+', willingBlood: 'No', occupation: 'Legal Advisor', education: 'LLB', emergencyContact: '9000009903',
+            category: 'Life Member', role: 'CHAIRMAN', designation: 'Chairman', branchId: 'BR-HQ',
+            status: 'ACTIVE', joiningDate: '2024-02-01', validUntil: '2028-12-31', photoId: null, kycId: null, kycType: 'Voter ID Card'
+          },
+          {
+            id: 'BNSS-2026-004', name: 'Demo General Secretary', guardian: 'Demo Guardian', dob: '1985-11-03', gender: 'Male',
+            mobile: '9000000004', email: 'secretary@example.org', state: 'West Bengal', district: 'Paschim Medinipur', block: 'Ghatal',
+            village: 'Demo Ghatal', postOffice: 'Ghatal', policeStation: 'Ghatal', pin: '721212',
+            bloodGroup: 'O-', willingBlood: 'Yes', occupation: 'Educator', education: 'M.A.', emergencyContact: '9000009904',
+            category: 'Life Member', role: 'GENERAL_SECRETARY', designation: 'General Secretary', branchId: 'BR-HQ',
+            status: 'ACTIVE', joiningDate: '2024-01-15', validUntil: '2028-12-31', photoId: null, kycId: null, kycType: 'Aadhaar Card'
+          },
+          {
+            id: 'BNSS-2026-005', name: 'Demo Treasurer', guardian: 'Demo Guardian', dob: '1988-04-19', gender: 'Female',
+            mobile: '9000000005', email: 'treasurer@example.org', state: 'West Bengal', district: 'Paschim Medinipur', block: 'Medinipur Sadar',
+            village: 'Demo Court Para', postOffice: 'Midnapore H.O.', policeStation: 'Kotwali', pin: '721101',
+            bloodGroup: 'AB+', willingBlood: 'Yes', occupation: 'Finance Manager', education: 'M.Com', emergencyContact: '9000009905',
+            category: 'Life Member', role: 'TREASURER', designation: 'Treasurer', branchId: 'BR-HQ',
+            status: 'ACTIVE', joiningDate: '2024-01-20', validUntil: '2028-12-31', photoId: null, kycId: null, kycType: 'Aadhaar Card'
+          },
+          {
+            id: 'BNSS-2026-006', name: 'Demo Accountant', guardian: 'Demo Guardian', dob: '1990-07-12', gender: 'Male',
+            mobile: '9000000006', email: 'accounts@example.org', state: 'West Bengal', district: 'Paschim Medinipur', block: 'Kharagpur I',
+            village: 'Demo Malancha', postOffice: 'Kharagpur', policeStation: 'Kharagpur Town', pin: '721304',
+            bloodGroup: 'B-', willingBlood: 'Yes', occupation: 'Accountant', education: 'B.Com', emergencyContact: '9000009906',
+            category: 'General Member', role: 'ACCOUNTANT', designation: 'Chief Accountant', branchId: 'BR-KGP',
+            status: 'ACTIVE', joiningDate: '2024-03-01', validUntil: '2027-12-31', photoId: null, kycId: null, kycType: 'Voter ID Card'
+          },
+          {
+            id: 'BNSS-2026-007', name: 'Demo Branch Admin', guardian: 'Demo Guardian', dob: '1987-09-25', gender: 'Male',
+            mobile: '9000000007', email: 'branch@example.org', state: 'West Bengal', district: 'Paschim Medinipur', block: 'Salboni',
+            village: 'Demo Salboni', postOffice: 'Salboni', policeStation: 'Salboni', pin: '721147',
+            bloodGroup: 'A-', willingBlood: 'Yes', occupation: 'Coordinator', education: 'Graduate', emergencyContact: '9000009907',
+            category: 'General Member', role: 'BRANCH_ADMIN', designation: 'District In-Charge', branchId: 'BR-PM',
+            status: 'ACTIVE', joiningDate: '2024-04-01', validUntil: '2027-12-31', photoId: null, kycId: null, kycType: 'Aadhaar Card'
+          },
+          {
+            id: 'BNSS-2026-008', name: 'Demo Volunteer Member', guardian: 'Demo Guardian', dob: '1996-01-30', gender: 'Male',
+            mobile: '9000000008', email: 'member@example.org', state: 'West Bengal', district: 'Paschim Medinipur', block: 'Kharagpur I',
+            village: 'Demo Prembazar', postOffice: 'Hijli', policeStation: 'Kharagpur Local', pin: '721306',
+            bloodGroup: 'O+', willingBlood: 'Yes', occupation: 'Student', education: 'B.Sc', emergencyContact: '9000009908',
+            category: 'Volunteer', role: 'MEMBER', designation: 'Active Volunteer Member', branchId: 'BR-KGP',
+            status: 'ACTIVE', joiningDate: '2025-01-12', validUntil: '2027-06-30', photoId: null, kycId: null, kycType: 'Voter ID Card'
+          }
+        ],
+        pendingApps: [
+          {
+            id: 'APP-2026-01', name: 'Demo Pending Applicant', guardian: 'Demo Guardian', dob: '1994-06-18', gender: 'Male',
+            mobile: '9000007788', email: 'applicant@example.com', state: 'West Bengal', district: 'Paschim Medinipur', block: 'Debra',
+            village: 'Demo Balichak', postOffice: 'Balichak', policeStation: 'Debra', pin: '721124',
+            bloodGroup: 'B+', willingBlood: 'Yes', occupation: 'Self Employed', education: 'Graduate', emergencyContact: '9000007700',
+            category: 'General Member', submittedAt: '2026-12-12', photoId: null, kycId: null, kycType: 'Aadhaar Card'
+          }
+        ],
+        coa: [
+          { code: '1001', name: 'Cash in Hand', type: 'Asset' },
+          { code: '1002', name: 'Trust Bank Current A/c', type: 'Asset' },
+          { code: '2001', name: 'Audit & Statutory Payables', type: 'Liability' },
+          { code: '3001', name: 'General Corpus Fund', type: 'Corpus' },
+          { code: '4001', name: 'Voluntary Donations (80G)', type: 'Income' },
+          { code: '4002', name: 'General Donations (Non-80G)', type: 'Income' },
+          { code: '5001', name: 'Medical & Blood Camp Expense', type: 'Expense' },
+          { code: '5002', name: 'Relief Distribution Expense', type: 'Expense' }
+        ],
+        vouchers: [
+          { id: 'VCH-001', voucherNo: 'RV-001', type: 'Receipt', date: '2026-12-11', narration: 'Donation BNSS-REC-2026-001 (Demo Donor One)', debitCode: '1002', creditCode: '4001', amountPaise: 500000, status: 'POSTED', createdBy: 'Demo Accountant', approvedBy: 'Demo Treasurer' },
+          { id: 'VCH-002', voucherNo: 'PV-001', type: 'Payment', date: '2026-12-12', narration: 'Blood Camp diagnostic kits & refreshments', debitCode: '5001', creditCode: '1002', amountPaise: 180000, status: 'POSTED', createdBy: 'Demo Accountant', approvedBy: 'Demo Treasurer' }
+        ],
+        beneficiaries: [
+          { id: 'BEN-01', name: 'Demo Beneficiary One', guardian: 'Demo Guardian', area: 'Salboni, Paschim Medinipur', category: 'Winter Relief Kit', status: 'DELIVERED' },
+          { id: 'BEN-02', name: 'Demo Beneficiary Two', guardian: 'Demo Guardian', area: 'Midnapore Sadar', category: 'Emergency Blood Support', status: 'VERIFIED' }
+        ],
+        meetings: [
+          { id: 'MTG-01', title: 'Monthly Governing Body & Blood Camp Review', date: '2026-12-20', venue: 'Midnapore HQ Hall', attendees: 14, status: 'SCHEDULED' }
+        ],
+        resolutions: [
+          { id: 'RES-2026-01', title: 'Approval of Winter Relief Budget & Security Policy', votesFor: 14, votesAgainst: 0, status: 'PASSED' }
+        ],
+        compliance: [
+          { id: 'CMP-01', title: 'Section 12AB & 80G Approval', regNo: 'DEMO-80G-2024', authority: 'Income Tax Dept', dueDate: '2027-03-31', status: 'ACTIVE' },
+          { id: 'CMP-02', title: 'NGO Darpan Unique ID', regNo: 'WB/DEMO/03981', authority: 'NITI Aayog', dueDate: '2027-06-30', status: 'ACTIVE' }
+        ],
+        assets: [
+          { id: 'AST-01', name: 'Portable BP & ECG Diagnostic Kit', category: 'Medical Equipment', valuePaise: 4500000, location: 'BR-HQ', status: 'IN_USE' }
+        ],
+        bloodAlerts: [
+          { id: 'BLD-01', donorName: 'Demo Volunteer Member', bloodGroup: 'O+', hospital: 'Demo District Blood Bank', when: '2026-12-16 17:30', units: 1, contact: '9000000000', sentAt: '2026-12-16 12:10' }
+        ],
+        certificates: [
+          {
+            certNo: 'BNSS-CERT-2026-001', memberId: 'BNSS-2026-001', memberName: 'Demo Administrator', designation: 'Central Administrator',
+            certType: 'Membership & Authority', issueDate: '2026-01-15', validUpto: '2028-12-31',
+            citation: 'Is hereby officially authorized as an accredited office bearer of Bharatiya Nagarik Suraksha Samiti (BNSS) to coordinate citizen welfare, emergency relief, and public assistance.',
+            signatory: 'Demo President (President)'
+          }
+        ],
+        auditLogs: [
+          { ts: '2026-12-16 10:00', actor: 'SYSTEM', role: 'SYSTEM', action: 'BOOT', detail: 'Initialized airtight CSP & zero-PII sandbox session.' }
+        ]
+      };
+    }
+
+    // =========================================================================
+    // 5. UI STATE, AUTH SESSION & 20-MINUTE AUTO-LOGOUT
+    // =========================================================================
+    const ui = {
+      lang: 'en', publicPage: 'news', wsTab: 'dashboard', qrSubTab: 'idcard',
+      selectedQrMemberId: 'BNSS-2026-001', activeCertNo: 'BNSS-CERT-2026-001',
+      drawerOpen: false, newsFilter: 'ALL', memberSearch: '', bloodFilter: 'ALL', bloodSearch: '',
+      captchaA: 6, captchaB: 5, unlockedAllowedMobile: null,
+      stagedPhotoId: null, stagedKycId: null, stagedKycType: 'Aadhaar Card',
+      stagedLogoDataUrl: null,
+      editPhotoId: null, editKycId: null, editKycType: 'Aadhaar Card',
+      remainingSec: INACTIVITY_LIMIT_SEC, timerHandle: null
+    };
+
+    let auth = sessionStore.get() || { authenticated: false, token: '', role: 'PUBLIC', user: null };
+
+    function isAdmin() { return auth.authenticated && auth.role === 'ADMIN'; }
+    function canManageAllowedList() { return auth.authenticated && ALLOWED_AUTHORITIES.includes(auth.role); }
+    function canViewAccounting() { return auth.authenticated && ACCOUNTING_ROLES.includes(auth.role); }
+    function canViewBloodBank() { return auth.authenticated && BLOOD_BANK_ROLES.includes(auth.role); }
+    function isOfficeBearer() { return auth.authenticated && OFFICE_BEARER_ROLES.includes(auth.role); }
+
+    function t(key) {
+      const d = I18N[ui.lang] || I18N.en;
+      return d[key] || I18N.en[key] || key;
+    }
+    function formatINR(paise) {
+      return '₹' + (Number(paise || 0) / 100).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    function toPaise(val) {
+      const n = parseFloat(val);
+      return Number.isFinite(n) && n >= 0 ? Math.round(n * 100) : 0;
+    }
+    function regenCaptcha() {
+      ui.captchaA = Math.floor(Math.random() * 8) + 2;
+      ui.captchaB = Math.floor(Math.random() * 8) + 1;
+    }
+
+    function showToast(msg, type = 'success') {
+      const box = document.getElementById('toast-box');
+      if (!box) return;
+      box.textContent = String(msg);
+      box.className = `toast toast-${type === 'error' ? 'error' : type === 'warn' ? 'warn' : 'success'}`;
+      clearTimeout(box._t);
+      box._t = setTimeout(() => box.classList.add('hidden'), 3600);
+    }
+
+    function openModal(html) {
+      document.getElementById('modal-card').innerHTML = html;
+      document.getElementById('modal-root').classList.remove('hidden');
+    }
+    function closeModal() {
+      document.getElementById('modal-root').classList.add('hidden');
+      document.getElementById('modal-card').innerHTML = '';
+      ui.editPhotoId = null;
+      ui.editKycId = null;
+    }
+    function printElementById(id) {
+      const src = document.getElementById(id), stage = document.getElementById('print-stage');
+      if (!src || !stage) return;
+      stage.innerHTML = src.innerHTML;
+      stage.classList.remove('hidden');
+      window.print();
+      setTimeout(() => { stage.classList.add('hidden'); stage.innerHTML = ''; }, 300);
+    }
+
+    function updateTimerDisplay() {
+      const el = document.getElementById('hdr-session-timer');
+      if (!el) return;
+      if (!auth.authenticated) { el.classList.add('hidden'); return; }
+      el.classList.remove('hidden');
+      const m = String(Math.floor(ui.remainingSec / 60)).padStart(2, '0');
+      const s = String(ui.remainingSec % 60).padStart(2, '0');
+      el.textContent = `${m}:${s}`;
+    }
+    function resetInactivityTimer() {
+      if (!auth.authenticated) return;
+      ui.remainingSec = INACTIVITY_LIMIT_SEC;
+      updateTimerDisplay();
+    }
+    function startSessionTimer() {
+      clearInterval(ui.timerHandle);
+      ui.remainingSec = INACTIVITY_LIMIT_SEC;
+      updateTimerDisplay();
+      ui.timerHandle = setInterval(() => {
+        if (!auth.authenticated) { clearInterval(ui.timerHandle); return; }
+        ui.remainingSec -= 1;
+        updateTimerDisplay();
+        if (ui.remainingSec <= 0) performLogout('Auto-logged out after 20 minutes of inactivity. Memory wiped.');
+      }, 1000);
+    }
+
+    function performLogout(reason = 'Logged out securely. Private memory wiped.') {
+      clearInterval(ui.timerHandle);
+      sessionStore.clear();
+      mediaVault.clear();
+      privateState = null;
+      auth = { authenticated: false, token: '', role: 'PUBLIC', user: null };
+      ui.wsTab = 'dashboard';
+      ui.drawerOpen = false;
+      const rs = document.getElementById('role-switcher');
+      if (rs) rs.value = 'PUBLIC';
+      renderApp();
+      showToast(reason, 'warn');
+    }
+
+    function enterSandboxRole(role) {
+      if (role === 'PUBLIC') { performLogout('Switched to Public Portal.'); return; }
+      if (!privateState) privateState = buildSyntheticSandboxPrivateState();
+      const user = privateState.members.find((m) => m.role === role) || privateState.members[0];
+      auth = { authenticated: true, token: 'SANDBOX-SESSION', role, user };
+      sessionStore.set(auth);
+      ui.selectedQrMemberId = user.id;
+      if (!canManageAllowedList() && ui.wsTab === 'allowed') ui.wsTab = 'dashboard';
+      if (!canViewAccounting() && ui.wsTab === 'accounting') ui.wsTab = 'dashboard';
+      if (!canViewBloodBank() && ui.wsTab === 'blood') ui.wsTab = 'dashboard';
+      if (!isOfficeBearer() && ['org', 'reports'].includes(ui.wsTab)) ui.wsTab = 'dashboard';
+      const rs = document.getElementById('role-switcher');
+      if (rs) rs.value = role;
+      startSessionTimer();
+      renderApp();
+      showToast(`Active Role: ${role}`);
+    }
+
+    function addAudit(action, detail) {
+      if (!privateState) return;
+      const ts = new Date().toISOString().slice(0, 16).replace('T', ' ');
+      privateState.auditLogs.unshift({ ts, actor: auth.user?.name || 'User', role: auth.role, action, detail });
+      if (privateState.auditLogs.length > 150) privateState.auditLogs.length = 150;
+    }
+
+    function syncMemberToPublicViews(member) {
+      const idx = publicState.publicVerifyMembers.findIndex((x) => x.id === member.id);
+      const entry = { id: member.id, name: member.name, designation: member.designation, status: member.status, validUntil: member.validUntil };
+      if (idx >= 0) publicState.publicVerifyMembers[idx] = entry;
+      else publicState.publicVerifyMembers.push(entry);
+
+      const gIdx = publicState.governingSummary.findIndex((x) => x.id === member.id);
+      if (gIdx >= 0) {
+        publicState.governingSummary[gIdx] = { id: member.id, name: member.name, designation: member.designation, district: member.district };
+      }
+      if (privateState) {
+        privateState.certificates.forEach((c) => {
+          if (c.memberId === member.id) { c.memberName = member.name; c.designation = member.designation; c.validUpto = member.validUntil; }
+        });
+      }
+    }
+
+    // =========================================================================
+    // 6. LIVE GOOGLE APPS SCRIPT API CLIENT (CORS-SAFE text/plain)
+    // =========================================================================
+    async function liveApiPost(action, data = {}) {
+      const url = (deviceConfig.apiUrl || '').trim();
+      if (!url || !/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/i.test(url)) {
+        throw new Error('Configure a valid Google Apps Script /exec URL first.');
+      }
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action, data, token: auth.token || '' })
+      });
+      const json = await res.json();
+      if (!json || !json.ok) {
+        if (json && json.code === 'UNAUTHORIZED') performLogout('Server session expired.');
+        throw new Error((json && json.error) || 'API request failed');
+      }
+      return json;
+    }
+
+    // =========================================================================
+    // 7. PUBLIC PORTAL RENDERERS (6 SEPARATE PAGES)
+    // =========================================================================
+    function renderPublicPortal() {
+      const tabs = [
+        { id: 'news', k: 'nav_news' }, { id: 'about', k: 'nav_about' }, { id: 'projects', k: 'nav_projects' },
+        { id: 'donate', k: 'nav_donate' }, { id: 'verify', k: 'nav_verify' }, { id: 'apply', k: 'nav_apply' }
+      ];
+      const navHtml = tabs.map((x) => `<button data-action="pub-nav" data-page="${x.id}" class="btn btn-sm ${ui.publicPage === x.id ? 'btn-primary' : 'btn-outline'}">${escapeHtml(t(x.k))}</button>`).join('');
+
+      let body = '';
+      if (ui.publicPage === 'news') body = renderPublicNews();
+      else if (ui.publicPage === 'about') body = renderPublicAbout();
+      else if (ui.publicPage === 'projects') body = renderPublicProjects();
+      else if (ui.publicPage === 'donate') body = renderPublicDonate();
+      else if (ui.publicPage === 'verify') body = renderPublicVerify();
+      else if (ui.publicPage === 'apply') body = renderPublicApply();
+
+      return `
+        <nav class="pub-nav"><div class="pub-nav-inner">${navHtml}</div></nav>
+        <section class="hero">
+          <div class="hero-inner">
+            <div style="max-width:680px;" class="stack-sm">
+              <span class="badge" style="background:rgba(255,255,255,0.2);color:#fff;">Registered Public Charitable Trust • ${escapeHtml(publicState.org.regNo)}</span>
+              <h1 style="font-size:1.75rem;font-weight:800;">${escapeHtml(publicState.org.name)}</h1>
+              <p style="font-size:0.95rem;color:#FFEDD5;">${escapeHtml(publicState.org.mission)}</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button data-action="pub-nav" data-page="apply" class="btn" style="background:#fff;color:var(--saffron-700);">18+ Membership Apply</button>
+              <button data-action="pub-nav" data-page="donate" class="btn btn-dark">Donate &amp; Receipt</button>
+            </div>
+          </div>
+        </section>
+        <main class="container" style="flex:1;">${body}</main>
+        <footer class="site-footer">
+          <div class="site-footer-inner">
+            <div><strong>${escapeHtml(publicState.org.name)}</strong> • ${escapeHtml(publicState.org.address)}</div>
+            <div>Helpline: <strong style="color:var(--saffron-700);">${escapeHtml(publicState.org.phone)}</strong> • Email: ${escapeHtml(publicState.org.email)}</div>
+          </div>
+        </footer>
+      `;
+    }
+
+    function renderPublicNews() {
+      const cats = ['ALL', 'Blood Donation Camp', 'Health Camp', 'Relief & Welfare', 'Awareness Drive', 'Organizational Meeting'];
+      const list = publicState.news.filter((n) => ui.newsFilter === 'ALL' || n.category === ui.newsFilter);
+      return `
+        <div class="stack">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div><h2 style="font-size:1.35rem;font-weight:800;">News Center — Community Programs</h2><p style="font-size:0.86rem;color:var(--slate-600);">Official updates published by BNSS members and office bearers.</p></div>
+            <div class="flex flex-wrap gap-2">${cats.map((c) => `<button data-action="filter-news" data-cat="${escapeHtml(c)}" class="btn btn-sm ${ui.newsFilter === c ? 'btn-primary' : 'btn-outline'}">${c === 'ALL' ? 'All' : escapeHtml(c)}</button>`).join('')}</div>
+          </div>
+          <div class="grid g-3">
+            ${list.map((n) => `
+              <article class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+                <div class="stack-sm">
+                  <div class="flex items-center justify-between gap-2"><span class="badge badge-orange">${escapeHtml(n.category)}</span><span style="font-size:0.75rem;color:var(--slate-500);">${escapeHtml(n.date)}</span></div>
+                  <h3 style="font-size:1rem;font-weight:800;">${escapeHtml(n.title)}</h3>
+                  <p style="font-size:0.86rem;color:var(--slate-600);">${escapeHtml(n.summary)}</p>
+                </div>
+                <div class="flex items-center justify-between" style="border-top:1px solid var(--slate-100);padding-top:10px;font-size:0.78rem;">
+                  <span style="color:var(--saffron-700);font-weight:700;">📍 ${escapeHtml(n.location)}</span>
+                  <button data-action="view-news" data-id="${escapeHtml(n.id)}" class="btn btn-sm btn-soft">Read Full →</button>
+                </div>
+              </article>
+            `).join('') || '<div class="card span-3 text-center">No news articles found.</div>'}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPublicAbout() {
+      return `
+        <div class="stack">
+          <div class="card stack">
+            <div class="flex flex-wrap items-center gap-4">
+              ${renderTrustLogoHtml(72)}
+              <div>
+                <h2 style="font-size:1.4rem;font-weight:800;">About ${escapeHtml(publicState.org.name)}</h2>
+                <p style="font-size:0.82rem;color:var(--saffron-700);font-weight:700;">Reg No: ${escapeHtml(publicState.org.regNo)} • PAN: ${escapeHtml(publicState.org.pan)}</p>
+              </div>
+            </div>
+            <div class="grid g-2">
+              <div class="notice-box notice-orange"><strong style="display:block;margin-bottom:4px;">OUR MISSION</strong>${escapeHtml(publicState.org.mission)}</div>
+              <div class="notice-box notice-orange"><strong style="display:block;margin-bottom:4px;">OUR VISION</strong>${escapeHtml(publicState.org.vision)}</div>
+            </div>
+            <div class="grid g-3" style="font-size:0.86rem;">
+              <div class="card" style="padding:12px;"><span style="font-size:0.75rem;color:var(--slate-500);display:block;">Official Helpline</span><strong>${escapeHtml(publicState.org.phone)}</strong></div>
+              <div class="card" style="padding:12px;"><span style="font-size:0.75rem;color:var(--slate-500);display:block;">Official Email</span><strong>${escapeHtml(publicState.org.email)}</strong></div>
+              <div class="card" style="padding:12px;"><span style="font-size:0.75rem;color:var(--slate-500);display:block;">Head Office</span><strong>${escapeHtml(publicState.org.address)}</strong></div>
+            </div>
+          </div>
+          <div class="card stack">
+            <h3 style="font-size:1.1rem;font-weight:800;">Governing Body Directory</h3>
+            <div class="grid g-4">
+              ${publicState.governingSummary.map((g) => `
+                <div class="notice-box notice-orange">
+                  <div style="font-weight:800;color:var(--slate-900);">${escapeHtml(g.name)}</div>
+                  <div style="font-size:0.78rem;color:var(--saffron-700);font-weight:700;">${escapeHtml(g.designation)}</div>
+                  <div class="mono" style="font-size:0.72rem;color:var(--slate-500);margin-top:4px;">${escapeHtml(g.id)} • ${escapeHtml(g.district)}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPublicProjects() {
+      return `
+        <div class="stack">
+          <div><h2 style="font-size:1.35rem;font-weight:800;">Active Social Welfare Projects</h2><p style="font-size:0.86rem;color:var(--slate-600);">Synced live with Admin Projects module.</p></div>
+          <div class="grid g-2">
+            ${publicState.projects.map((p) => {
+              const pct = p.budgetPaise > 0 ? Math.min(100, Math.round((p.utilizedPaise / p.budgetPaise) * 100)) : 0;
+              return `
+                <div class="card stack-sm">
+                  <div class="flex items-center justify-between"><span class="badge badge-orange">${escapeHtml(p.category)}</span><span class="badge badge-green">${escapeHtml(p.status)}</span></div>
+                  <h3 style="font-size:1.08rem;font-weight:800;">${escapeHtml(p.title)}</h3>
+                  <div style="font-size:0.78rem;font-weight:700;color:var(--saffron-700);">📍 ${escapeHtml(p.location)}</div>
+                  <p style="font-size:0.86rem;color:var(--slate-600);">${escapeHtml(p.description)}</p>
+                  <div class="flex justify-between tabular-nums" style="font-size:0.78rem;font-weight:700;"><span>Utilized: ${formatINR(p.utilizedPaise)} / ${formatINR(p.budgetPaise)}</span><span>${pct}%</span></div>
+                  <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
+                  <div class="flex justify-between" style="font-size:0.78rem;padding-top:6px;border-top:1px solid var(--slate-100);">
+                    <span>Beneficiaries: <strong>${p.actualBeneficiaries}</strong> / ${p.targetBeneficiaries}</span>
+                    <span class="mono">${escapeHtml(p.id)}</span>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPublicDonate() {
+      const qr = generateQrSvg(`upi://pay?pa=${publicState.org.upiId}&pn=${encodeURIComponent(publicState.org.name)}&cu=INR`, 132);
+      return `
+        <div class="grid g-2">
+          <div class="card stack">
+            <h2 style="font-size:1.15rem;font-weight:800;">Direct UPI Contribution (₹0 Fee)</h2>
+            <div class="notice-box notice-orange text-center stack-sm" style="display:flex;flex-direction:column;align-items:center;">
+              ${qr}
+              <div><div style="font-size:0.75rem;color:var(--slate-600);">Official Trust UPI ID</div><div class="mono" style="font-size:1rem;font-weight:800;color:var(--slate-900);">${escapeHtml(publicState.org.upiId)}</div></div>
+              <button type="button" data-action="copy-upi" class="btn btn-primary btn-sm">Copy UPI ID</button>
+            </div>
+            <div class="notice-box ${publicState.org.is80gVerified ? 'notice-green' : 'notice-orange'}">
+              <strong>80G Tax Status:</strong> ${publicState.org.is80gVerified ? 'Verified Section 80G approval is active. Enter 10-character PAN for 80G tax receipt.' : 'Standard Trust Receipt only (80G tax deduction not enabled).'}
+            </div>
+          </div>
+          <div class="card stack">
+            <h2 style="font-size:1.15rem;font-weight:800;">Record Contribution &amp; Generate QR Receipt</h2>
+            <form id="form-public-donate" class="grid g-2">
+              <div><label class="field-label">Donor Name *</label><input name="donorName" required class="input" /></div>
+              <div><label class="field-label">Mobile *</label><input name="mobile" type="tel" required maxlength="10" class="input" /></div>
+              <div><label class="field-label">PAN (Optional / For 80G)</label><input name="pan" maxlength="10" class="input" style="text-transform:uppercase;" /></div>
+              <div><label class="field-label">Amount (INR ₹) *</label><input name="amount" type="number" min="1" step="0.01" required class="input" /></div>
+              <div><label class="field-label">Mode *</label><select name="mode" class="input"><option>UPI</option><option>Bank Transfer</option><option>Cash</option></select></div>
+              <div><label class="field-label">UTR / Reference No. *</label><input name="utr" required class="input mono" /></div>
+              <div class="span-2"><label class="field-label">Purpose *</label><select name="purpose" class="input"><option>General Welfare Fund</option><option>Healthcare &amp; Blood Camp</option><option>Disaster &amp; Winter Relief</option></select></div>
+              <div class="span-2 flex justify-end"><button type="submit" class="btn btn-primary">Generate QR Receipt</button></div>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPublicVerify() {
+      return `
+        <div class="stack">
+          <div><h2 style="font-size:1.35rem;font-weight:800;">Public Receipt, Member ID &amp; Certificate Verification</h2><p style="font-size:0.86rem;color:var(--slate-600);">Two independent verification cards returning strictly public-safe fields.</p></div>
+          <div class="grid g-2">
+            <div class="card stack-sm">
+              <h3 style="font-size:1.05rem;font-weight:800;">1. Donation Receipt Verification</h3>
+              <p style="font-size:0.78rem;color:var(--slate-500);">Test ID: <strong class="mono" style="color:var(--saffron-700);">BNSS-REC-2026-001</strong></p>
+              <form id="form-verify-receipt" class="flex gap-2">
+                <input name="receiptNo" required placeholder="BNSS-REC-2026-001" class="input mono" style="text-transform:uppercase;" />
+                <button type="submit" class="btn btn-primary">Verify</button>
+              </form>
+              <div id="verify-receipt-result"></div>
+            </div>
+            <div class="card stack-sm">
+              <h3 style="font-size:1.05rem;font-weight:800;">2. Member ID &amp; Certificate Verification</h3>
+              <p style="font-size:0.78rem;color:var(--slate-500);">Test IDs: <strong class="mono" style="color:var(--saffron-700);">BNSS-2026-001</strong> or <strong class="mono" style="color:var(--saffron-700);">BNSS-CERT-2026-001</strong></p>
+              <form id="form-verify-member" class="flex gap-2">
+                <input name="memberId" required placeholder="BNSS-2026-001 or BNSS-CERT-2026-001" class="input mono" style="text-transform:uppercase;" />
+                <button type="submit" class="btn btn-dark">Verify</button>
+              </form>
+              <div id="verify-member-result"></div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPublicApply() {
+      const states = Object.keys(INDIA_LOCATIONS);
+      const dists = Object.keys(INDIA_LOCATIONS['West Bengal']);
+      const blocks = INDIA_LOCATIONS['West Bengal'][dists[0]];
+      const unlocked = Boolean(ui.unlockedAllowedMobile);
+
+      return `
+        <div class="stack">
+          <div class="grid g-2">
+            <div class="card stack-sm">
+              <h2 style="font-size:1.1rem;font-weight:800;">Step 1: Request Membership Allotment (No OTP)</h2>
+              <p style="font-size:0.8rem;color:var(--slate-600);">Submit your details to be approved into the <strong>Membership Allowed List</strong> by Admin, President, Chairman, or General Secretary.</p>
+              <form id="form-allotment-req" class="stack-sm">
+                <input name="name" required placeholder="Full Name *" class="input" />
+                <div class="grid g-2"><input name="district" required placeholder="District *" class="input" /><input name="block" required placeholder="Block *" class="input" /></div>
+                <div class="grid g-2"><input name="village" required placeholder="Village *" class="input" /><input name="mobile" type="tel" required maxlength="10" pattern="[6-9][0-9]{9}" placeholder="10-Digit Mobile *" class="input mono" /></div>
+                <div class="notice-box notice-orange flex items-center justify-between gap-2">
+                  <span>Math CAPTCHA: <strong class="mono" style="background:#fff;padding:2px 8px;border-radius:6px;">${ui.captchaA} + ${ui.captchaB} = ?</strong></span>
+                  <input name="captcha" type="number" required placeholder="Ans" class="input" style="width:90px;text-align:center;font-weight:800;" />
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;">Submit Allotment Request</button>
+              </form>
+            </div>
+
+            <div class="card stack-sm">
+              <h2 style="font-size:1.1rem;font-weight:800;">Step 2: Unlock 18+ Membership Form</h2>
+              <p style="font-size:0.8rem;color:var(--slate-600);">Enter your authorized mobile number from the Membership Allowed List to unlock the full application.</p>
+              <form id="form-unlock-allowed" class="flex gap-2">
+                <input name="mobile" type="tel" required maxlength="10" pattern="[6-9][0-9]{9}" value="${escapeHtml(ui.unlockedAllowedMobile || '')}" placeholder="e.g. 9000001122" class="input mono" />
+                <button type="submit" class="btn btn-dark">Verify &amp; Unlock</button>
+              </form>
+              <div class="notice-box notice-orange"><strong>Pre-Allowed Sandbox Test Number:</strong> <span class="mono" style="background:#fff;padding:2px 6px;border-radius:6px;">9000001122</span></div>
+              ${unlocked ? `<div class="notice-box notice-green">✓ Unlocked for ${escapeHtml(ui.unlockedAllowedMobile)}. Complete the 18+ application form below.</div>` : ''}
+            </div>
+          </div>
+
+          ${unlocked ? `
+            <div class="card card-highlight stack">
+              <h3 style="font-size:1.15rem;font-weight:800;">Official 18+ Membership Application Form</h3>
+              <form id="form-full-membership" class="grid g-3">
+                <div><label class="field-label">Full Name *</label><input name="name" required class="input" /></div>
+                <div><label class="field-label">Guardian Name *</label><input name="guardian" required class="input" /></div>
+                <div><label class="field-label">Date of Birth (18+ Only) *</label><input name="dob" type="date" required class="input" /></div>
+                <div><label class="field-label">Gender *</label><select name="gender" class="input"><option>Male</option><option>Female</option><option>Other</option></select></div>
+                <div><label class="field-label">Mobile (Locked)</label><input name="mobile" readonly value="${escapeHtml(ui.unlockedAllowedMobile)}" class="input mono" /></div>
+                <div><label class="field-label">Email *</label><input name="email" type="email" required class="input" /></div>
+                <div><label class="field-label">State *</label><select id="apply-state" name="state" data-action="cascade-state" class="input">${states.map((s) => `<option>${escapeHtml(s)}</option>`).join('')}</select></div>
+                <div><label class="field-label">District *</label><select id="apply-district" name="district" data-action="cascade-district" class="input">${dists.map((d) => `<option>${escapeHtml(d)}</option>`).join('')}</select></div>
+                <div><label class="field-label">Block *</label><select id="apply-block" name="block" class="input">${blocks.map((b) => `<option>${escapeHtml(b)}</option>`).join('')}</select></div>
+                <div><label class="field-label">Village Name *</label><input name="village" required class="input" /></div>
+                <div><label class="field-label">Post Office *</label><input name="postOffice" required class="input" /></div>
+                <div><label class="field-label">Police Station (Thana) *</label><input name="policeStation" required class="input" /></div>
+                <div><label class="field-label">PIN Code (6 digits) *</label><input name="pin" required maxlength="6" pattern="[0-9]{6}" class="input mono" /></div>
+                <div><label class="field-label">Blood Group *</label><select name="bloodGroup" class="input"><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div>
+                <div><label class="field-label">Willing to Donate Blood? *</label><div class="flex gap-4" style="padding-top:8px;"><label class="flex items-center gap-2"><input type="radio" name="willingBlood" value="Yes" checked /> Yes</label><label class="flex items-center gap-2"><input type="radio" name="willingBlood" value="No" /> No</label></div></div>
+                <div><label class="field-label">Occupation</label><input name="occupation" class="input" /></div>
+                <div><label class="field-label">Education</label><input name="education" class="input" /></div>
+                <div><label class="field-label">Emergency Contact *</label><input name="emergencyContact" type="tel" required maxlength="10" class="input mono" /></div>
+                <div class="span-3 grid g-2 notice-box notice-orange">
+                  <div>
+                    <label class="field-label">Passport Photo (Strictly ≤ 50 KB, JPG/JPEG) *</label>
+                    <input type="file" accept=".jpg,.jpeg,image/jpeg" data-action="validate-photo" />
+                    <div id="photo-upload-status" style="font-size:0.74rem;margin-top:4px;">Required: .jpg/.jpeg ≤ 50 KB</div>
+                  </div>
+                  <div>
+                    <label class="field-label">KYC ID Proof — Aadhaar/Voter (Strictly ≤ 300 KB, PDF) *</label>
+                    <div class="flex gap-2 items-center">
+                      <select id="select-kyc-type" class="input" style="width:auto;min-height:34px;padding:4px 8px;"><option>Aadhaar Card</option><option>Voter ID Card</option></select>
+                      <input type="file" accept=".pdf,application/pdf" data-action="validate-kyc" />
+                    </div>
+                    <div id="kyc-upload-status" style="font-size:0.74rem;margin-top:4px;">Required: .pdf ≤ 300 KB</div>
+                  </div>
+                </div>
+                <div class="span-3"><label class="flex items-center gap-2" style="font-size:0.84rem;"><input type="checkbox" required /> I confirm I am 18+ years old and pledge to abide by all BNSS Trust rules.</label></div>
+                <div class="span-3 flex justify-end"><button type="submit" class="btn btn-primary">Submit 18+ Application</button></div>
+              </form>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 8. WORKSPACE SHELL & ALL MODULES (STRICT RBAC)
+    // =========================================================================
+    function renderWorkspace() {
+      if (!privateState) privateState = buildSyntheticSandboxPrivateState();
+      const nav = [
+        { id: 'dashboard', k: 'ws_dash', show: true },
+        { id: 'news', k: 'ws_news', show: true },
+        { id: 'allowed', k: 'ws_allowed', show: canManageAllowedList() },
+        { id: 'members', k: 'ws_members', show: true },
+        { id: 'blood', k: 'ws_blood', show: canViewBloodBank() },
+        { id: 'qrcerts', k: 'ws_qrcerts', show: true },
+        { id: 'org', k: 'ws_org', show: isOfficeBearer() },
+        { id: 'accounting', k: 'ws_accounting', show: canViewAccounting() },
+        { id: 'projects', k: 'ws_projects', show: true },
+        { id: 'meetings', k: 'ws_meetings', show: true },
+        { id: 'compliance', k: 'ws_compliance', show: true },
+        { id: 'reports', k: 'ws_reports', show: isOfficeBearer() }
+      ].filter((x) => x.show);
+
+      let body = '';
+      if (ui.wsTab === 'dashboard') body = renderWsDashboard();
+      else if (ui.wsTab === 'news') body = renderWsNews();
+      else if (ui.wsTab === 'allowed') body = renderWsAllowed();
+      else if (ui.wsTab === 'members') body = renderWsMembers();
+      else if (ui.wsTab === 'blood') body = renderWsBlood();
+      else if (ui.wsTab === 'qrcerts') body = renderWsQrStudio();
+      else if (ui.wsTab === 'org') body = renderWsOrg();
+      else if (ui.wsTab === 'accounting') body = renderWsAccounting();
+      else if (ui.wsTab === 'projects') body = renderWsProjects();
+      else if (ui.wsTab === 'meetings') body = renderWsMeetings();
+      else if (ui.wsTab === 'compliance') body = renderWsCompliance();
+      else if (ui.wsTab === 'reports') body = renderWsReports();
+
+      return `
+        <div class="ws-shell">
+          ${ui.drawerOpen ? '<div data-action="toggle-drawer" class="drawer-backdrop"></div>' : ''}
+          <aside class="ws-sidebar ${ui.drawerOpen ? 'open' : ''}">
+            <div class="ws-user-box">
+              <div style="font-size:0.72rem;font-weight:800;color:var(--saffron-700);text-transform:uppercase;">${escapeHtml(auth.role)}</div>
+              <div style="font-weight:800;font-size:0.95rem;">${escapeHtml(auth.user?.name || '')}</div>
+              <div style="font-size:0.75rem;color:var(--slate-500);">${escapeHtml(auth.user?.designation || '')} • ${escapeHtml(auth.user?.id || '')}</div>
+            </div>
+            <nav class="ws-nav">
+              ${nav.map((n) => `<button data-action="ws-nav" data-tab="${n.id}" class="btn ws-nav-btn ${ui.wsTab === n.id ? 'active' : ''}"><span>${escapeHtml(t(n.k))}</span></button>`).join('')}
+            </nav>
+            <div style="padding:10px;border-top:1px solid var(--slate-200);">
+              <button data-action="logout" class="btn btn-outline" style="width:100%;color:var(--rose-700);border-color:var(--rose-200);">Secure Logout &amp; Wipe</button>
+            </div>
+          </aside>
+          <main class="ws-main stack">${body}</main>
+        </div>
+      `;
+    }
+
+    function renderWsDashboard() {
+      const activeCnt = privateState.members.filter((m) => m.status === 'ACTIVE').length;
+      const donorCnt = privateState.members.filter((m) => m.status === 'ACTIVE' && m.willingBlood === 'Yes').length;
+      let cashBal = 0;
+      privateState.vouchers.filter((v) => v.status === 'POSTED').forEach((v) => {
+        if (v.debitCode === '1001' || v.debitCode === '1002') cashBal += v.amountPaise;
+        if (v.creditCode === '1001' || v.creditCode === '1002') cashBal -= v.amountPaise;
+      });
+      return `
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div><h2 style="font-size:1.35rem;font-weight:800;">Welcome, ${escapeHtml(auth.user?.name || '')}</h2><p style="font-size:0.84rem;color:var(--slate-600);">Role: <strong>${escapeHtml(auth.role)}</strong> • Designation: <strong>${escapeHtml(auth.user?.designation || '')}</strong></p></div>
+          <div class="flex flex-wrap gap-2">
+            <button data-action="open-qr-studio" data-id="${escapeHtml(auth.user?.id || 'BNSS-2026-001')}" data-sub="idcard" class="btn btn-primary btn-sm">My QR ID Card</button>
+            <button data-action="open-qr-studio" data-id="${escapeHtml(auth.user?.id || 'BNSS-2026-001')}" data-sub="certificate" class="btn btn-dark btn-sm">My Certificate</button>
+            ${isAdmin() ? `<button data-action="ws-nav" data-tab="org" class="btn btn-soft btn-sm">Change Trust Logo</button>` : ''}
+          </div>
+        </div>
+        <div class="grid g-4">
+          <div class="card"><div style="font-size:0.75rem;font-weight:700;color:var(--slate-500);">Active Members</div><div style="font-size:1.6rem;font-weight:800;margin-top:4px;">${activeCnt}</div></div>
+          <div class="card"><div style="font-size:0.75rem;font-weight:700;color:var(--slate-500);">Pending Applications</div><div style="font-size:1.6rem;font-weight:800;color:var(--saffron-600);margin-top:4px;">${privateState.pendingApps.length}</div></div>
+          <div class="card"><div style="font-size:0.75rem;font-weight:700;color:var(--slate-500);">Willing Blood Donors</div><div style="font-size:1.6rem;font-weight:800;color:var(--rose-600);margin-top:4px;">${donorCnt}</div></div>
+          ${canViewAccounting() ? `<div class="card"><div style="font-size:0.75rem;font-weight:700;color:var(--slate-500);">Cash &amp; Bank Balance</div><div class="tabular-nums" style="font-size:1.45rem;font-weight:800;color:var(--emerald-700);margin-top:4px;">${formatINR(cashBal)}</div></div>` : `<div class="card"><div style="font-size:0.75rem;font-weight:700;color:var(--slate-500);">Active Projects</div><div style="font-size:1.6rem;font-weight:800;color:var(--saffron-700);margin-top:4px;">${publicState.projects.length}</div></div>`}
+        </div>
+        <div class="card stack-sm">
+          <h3 style="font-size:1rem;font-weight:800;">Recent Audit Trail</h3>
+          ${privateState.auditLogs.slice(0, 6).map((l) => `<div class="flex justify-between gap-2" style="font-size:0.8rem;padding:6px 0;border-bottom:1px solid var(--slate-100);"><span><strong style="color:var(--saffron-700);">[${escapeHtml(l.action)}]</strong> ${escapeHtml(l.detail)}</span><span class="mono" style="color:var(--slate-500);">${escapeHtml(l.ts)}</span></div>`).join('')}
+        </div>
+      `;
+    }
+
+    function renderWsNews() {
+      return `
+        <div class="card stack">
+          <h2 style="font-size:1.15rem;font-weight:800;">Publish Program Update to Public Home Page</h2>
+          <form id="form-publish-news" class="grid g-2">
+            <div class="span-2"><label class="field-label">Headline *</label><input name="title" required class="input" /></div>
+            <div><label class="field-label">Category *</label><select name="category" class="input"><option>Blood Donation Camp</option><option>Health Camp</option><option>Relief &amp; Welfare</option><option>Awareness Drive</option><option>Organizational Meeting</option></select></div>
+            <div><label class="field-label">Location *</label><input name="location" required class="input" /></div>
+            <div class="span-2"><label class="field-label">Program Summary *</label><textarea name="summary" required class="input"></textarea></div>
+            <div class="span-2 flex justify-end"><button type="submit" class="btn btn-primary">Publish to News Center</button></div>
+          </form>
+        </div>
+      `;
+    }
+
+    function renderWsAllowed() {
+      if (!canManageAllowedList()) return `<div class="notice-box notice-red">Restricted: Only ADMIN, PRESIDENT, CHAIRMAN, and GENERAL_SECRETARY can manage Membership Allowed List.</div>`;
+      return `
+        <div class="stack">
+          <div class="card stack-sm">
+            <h2 style="font-size:1.15rem;font-weight:800;">Membership Allowed List (Top 4 Leadership Only)</h2>
+            <form id="form-direct-allow" class="grid g-3">
+              <input name="name" required placeholder="Full Name *" class="input" />
+              <input name="district" required placeholder="District *" class="input" />
+              <input name="block" required placeholder="Block *" class="input" />
+              <input name="village" required placeholder="Village *" class="input" />
+              <input name="mobile" type="tel" required maxlength="10" pattern="[6-9][0-9]{9}" placeholder="10-Digit Mobile *" class="input mono" />
+              <button type="submit" class="btn btn-primary">+ Allow Mobile Directly</button>
+            </form>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Name</th><th>District / Block / Village</th><th>Mobile</th><th>Status</th><th class="text-right">Action</th></tr></thead>
+              <tbody>
+                ${privateState.allowedList.map((a) => `
+                  <tr>
+                    <td><strong>${escapeHtml(a.name)}</strong></td>
+                    <td>${escapeHtml(a.district)} • ${escapeHtml(a.block)} • ${escapeHtml(a.village)}</td>
+                    <td class="mono"><strong>${escapeHtml(a.mobile)}</strong></td>
+                    <td><span class="badge ${a.status === 'ALLOWED' ? 'badge-green' : a.status === 'DENIED' ? 'badge-red' : 'badge-amber'}">${escapeHtml(a.status)}</span></td>
+                    <td class="text-right" style="white-space:nowrap;">
+                      <button data-action="allow-mobile" data-id="${escapeHtml(a.id)}" class="btn btn-success btn-sm">Allow</button>
+                      <button data-action="deny-mobile" data-id="${escapeHtml(a.id)}" class="btn btn-danger btn-sm">Deny</button>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderWsMembers() {
+      const q = ui.memberSearch.toLowerCase();
+      const list = privateState.members.filter((m) => !q || m.name.toLowerCase().includes(q) || m.id.toLowerCase().includes(q) || m.mobile.includes(q) || m.district.toLowerCase().includes(q) || m.designation.toLowerCase().includes(q));
+      const desOpts = privateState.designations.map((d) => `<option value="${escapeHtml(d.title)}">${escapeHtml(d.title)}</option>`).join('');
+
+      return `
+        <div class="stack">
+          ${isOfficeBearer() && privateState.pendingApps.length > 0 ? `
+            <div class="card card-highlight stack-sm">
+              <h3 style="font-size:1rem;font-weight:800;">Pending 18+ Membership Applications (${privateState.pendingApps.length})</h3>
+              ${privateState.pendingApps.map((app) => `
+                <div class="notice-box notice-orange flex flex-wrap items-center justify-between gap-2">
+                  <div><strong>${escapeHtml(app.name)}</strong> (${escapeHtml(app.village)}, ${escapeHtml(app.district)}) • Mobile: ${escapeHtml(app.mobile)} • Blood: <strong style="color:var(--rose-700);">${escapeHtml(app.bloodGroup)}</strong></div>
+                  <div class="flex gap-2">
+                    ${app.kycId ? `<button data-action="view-kyc" data-id="${escapeHtml(app.kycId)}" data-title="${escapeHtml(app.name + ' KYC')}" class="btn btn-dark btn-sm">KYC PDF</button>` : ''}
+                    ${isAdmin() ? `<button data-action="approve-app" data-id="${escapeHtml(app.id)}" class="btn btn-success btn-sm">Approve</button><button data-action="reject-app" data-id="${escapeHtml(app.id)}" class="btn btn-danger btn-sm">Reject</button>` : ''}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+
+          <div class="card stack-sm" style="padding:0;overflow:hidden;">
+            <div class="flex flex-wrap items-center justify-between gap-2" style="padding:14px 16px;border-bottom:1px solid var(--saffron-200);">
+              <h2 style="font-size:1.1rem;font-weight:800;">Members &amp; KYC Directory (${list.length})</h2>
+              <div class="flex flex-wrap gap-2">
+                <input id="member-search-input" data-action="member-search" value="${escapeHtml(ui.memberSearch)}" placeholder="Search name, ID, mobile..." class="input" style="width:220px;min-height:36px;" />
+                ${isAdmin() ? `<button data-action="open-quick-add-member" class="btn btn-primary btn-sm">+ Quick Add Member</button>` : ''}
+              </div>
+            </div>
+            <div class="table-wrap" style="border:none;border-radius:0;">
+              <table>
+                <thead><tr><th>Member ID</th><th>Name &amp; Location</th><th>Designation</th><th>Blood</th><th>Status</th><th class="text-right">Actions</th></tr></thead>
+                <tbody>
+                  ${list.map((m) => `
+                    <tr>
+                      <td class="mono"><strong>${escapeHtml(m.id)}</strong></td>
+                      <td>
+                        <strong>${escapeHtml(m.name)}</strong>
+                        <div style="font-size:0.74rem;color:var(--slate-500);">${escapeHtml(m.village)}, PS: ${escapeHtml(m.policeStation)}, ${escapeHtml(m.district)} • ${escapeHtml(m.mobile)}</div>
+                      </td>
+                      <td>
+                        ${isAdmin() ? `<select data-action="change-member-desig" data-id="${escapeHtml(m.id)}" class="input" style="min-height:32px;padding:3px 6px;font-size:0.76rem;font-weight:700;">${desOpts.replace(`value="${escapeHtml(m.designation)}"`, `value="${escapeHtml(m.designation)}" selected`)}</select>` : `<span class="badge badge-orange">${escapeHtml(m.designation)}</span>`}
+                      </td>
+                      <td><span class="badge badge-red">${escapeHtml(m.bloodGroup)}</span></td>
+                      <td><span class="badge ${m.status === 'ACTIVE' ? 'badge-green' : m.status === 'PENDING' ? 'badge-amber' : 'badge-red'}">${escapeHtml(m.status)}</span></td>
+                      <td class="text-right" style="white-space:nowrap;">
+                        ${isAdmin() ? `<button data-action="open-edit-member" data-id="${escapeHtml(m.id)}" class="btn btn-primary btn-sm">Edit Full Info</button>` : ''}
+                        <button data-action="open-qr-studio" data-id="${escapeHtml(m.id)}" data-sub="idcard" class="btn btn-soft btn-sm">QR ID</button>
+                        <button data-action="open-qr-studio" data-id="${escapeHtml(m.id)}" data-sub="certificate" class="btn btn-dark btn-sm">Cert</button>
+                        ${m.kycId && isOfficeBearer() ? `<button data-action="view-kyc" data-id="${escapeHtml(m.kycId)}" data-title="${escapeHtml(m.name + ' - ' + (m.kycType || 'KYC'))}" class="btn btn-outline btn-sm">KYC</button>` : ''}
+                        ${isAdmin() && m.role !== 'ADMIN' ? `<button data-action="toggle-member-status" data-id="${escapeHtml(m.id)}" class="btn btn-outline btn-sm">${m.status === 'ACTIVE' ? 'Terminate' : 'Activate'}</button>` : ''}
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderWsBlood() {
+      if (!canViewBloodBank()) return `<div class="notice-box notice-red">Restricted: Office Bearers Only.</div>`;
+      const q = ui.bloodSearch.toLowerCase();
+      const willing = privateState.members.filter((m) => m.status === 'ACTIVE' && m.willingBlood === 'Yes' && (ui.bloodFilter === 'ALL' || m.bloodGroup === ui.bloodFilter) && (!q || m.name.toLowerCase().includes(q) || m.village.toLowerCase().includes(q) || m.policeStation.toLowerCase().includes(q)));
+      const groups = ['ALL', 'A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
+      return `
+        <div class="stack">
+          <div class="card stack-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 style="font-size:1.15rem;font-weight:800;">Blood Bank &amp; Emergency Donor Alerts (${willing.length})</h2>
+              <input id="blood-search-input" data-action="blood-search" value="${escapeHtml(ui.bloodSearch)}" placeholder="Filter village, PS, name..." class="input" style="width:220px;min-height:36px;" />
+            </div>
+            <div class="flex flex-wrap gap-2">${groups.map((g) => `<button data-action="filter-blood" data-group="${g}" class="btn btn-sm ${ui.bloodFilter === g ? 'btn-danger' : 'btn-outline'}">${g}</button>`).join('')}</div>
+          </div>
+          <div class="grid g-2">
+            ${willing.map((d) => `
+              <div class="card flex items-center justify-between gap-3">
+                <div style="font-size:0.84rem;">
+                  <div><span class="badge badge-red" style="margin-right:6px;">${escapeHtml(d.bloodGroup)}</span><strong>${escapeHtml(d.name)}</strong></div>
+                  <div style="font-size:0.76rem;color:var(--slate-600);margin-top:4px;">📍 ${escapeHtml(d.village)}, PS: ${escapeHtml(d.policeStation)} • 📞 ${escapeHtml(d.mobile)}</div>
+                </div>
+                <button data-action="open-blood-alert" data-id="${escapeHtml(d.id)}" class="btn btn-success btn-sm">Send Emergency Blood Alert</button>
+              </div>
+            `).join('') || '<div class="card span-2 text-center">No willing donors match this filter.</div>'}
+          </div>
+          <div class="card stack-sm">
+            <h3 style="font-size:0.95rem;font-weight:800;">Blood Alert Dispatch Log</h3>
+            ${privateState.bloodAlerts.map((b) => `<div style="font-size:0.8rem;padding:6px 0;border-bottom:1px solid var(--slate-100);"><strong>${escapeHtml(b.donorName)} (${escapeHtml(b.bloodGroup)})</strong> → ${escapeHtml(b.hospital)} on ${escapeHtml(b.when)} (${b.units} unit) • Sent: ${escapeHtml(b.sentAt)}</div>`).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 9. QR ID & CERTIFICATES STUDIO (WITH DYNAMIC LOGO + 2X CANVAS PNG)
+    // =========================================================================
+    function renderWsQrStudio() {
+      const active = privateState.members.filter((m) => m.status === 'ACTIVE');
+      const selectable = isOfficeBearer() ? active : active.filter((m) => m.id === auth.user?.id);
+      const member = selectable.find((m) => m.id === ui.selectedQrMemberId) || selectable[0];
+      if (!member) return `<div class="card">No active member available.</div>`;
+      ui.selectedQrMemberId = member.id;
+      const isId = ui.qrSubTab === 'idcard';
+
+      return `
+        <div class="stack">
+          <div class="card stack-sm">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 style="font-size:1.2rem;font-weight:800;">QR ID &amp; Certificates Studio</h2>
+                <p style="font-size:0.8rem;color:var(--slate-600);">Dynamically prints Trust Logo, Registration/PAN, Official Contacts &amp; Scannable QR Code.</p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                ${isAdmin() ? `<button data-action="ws-nav" data-tab="org" class="btn btn-soft btn-sm">Change Trust Logo</button>` : ''}
+                <button data-action="qr-subtab" data-sub="idcard" class="btn btn-sm ${isId ? 'btn-primary' : 'btn-outline'}">1. QR Authority ID Card</button>
+                <button data-action="qr-subtab" data-sub="certificate" class="btn btn-sm ${!isId ? 'btn-primary' : 'btn-outline'}">2. Official Certificate (A4)</button>
+              </div>
+            </div>
+            <div style="padding-top:8px;border-top:1px solid var(--slate-100);">
+              <label class="field-label">Select Authorized Member</label>
+              <select data-action="select-qr-member" class="input" style="max-width:460px;font-weight:700;">
+                ${selectable.map((m) => `<option value="${escapeHtml(m.id)}" ${m.id === member.id ? 'selected' : ''}>${escapeHtml(m.id)} — ${escapeHtml(m.name)} (${escapeHtml(m.designation)})</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          ${isId ? renderQrIdPanel(member) : renderQrCertPanel(member)}
+        </div>
+      `;
+    }
+
+    function renderQrIdPanel(m) {
+      const photo = m.photoId ? mediaVault.get(m.photoId) : null;
+      const qr = generateQrSvg(`BNSS-ID|${m.id}|${m.name}|${m.designation}|Valid:${m.validUntil}|${publicState.org.website}`, 112);
+      return `
+        <div class="stack">
+          <div class="card flex flex-wrap items-center justify-between gap-2" style="padding:12px 16px;">
+            <strong style="font-size:0.86rem;">Front &amp; Back Authority ID Card — ${escapeHtml(m.name)}</strong>
+            <div class="flex gap-2">
+              <button data-action="download-idcard-png" data-id="${escapeHtml(m.id)}" class="btn btn-success btn-sm">⬇ Download ID Card (PNG)</button>
+              <button data-action="print-doc" data-target="printable-idcard" class="btn btn-primary btn-sm">🖨 Print ID Card</button>
+            </div>
+          </div>
+          <div id="printable-idcard" class="grid g-2">
+            <!-- FRONT -->
+            <div class="id-card-frame">
+              <div>
+                <div style="background:linear-gradient(90deg,var(--saffron-600),var(--saffron-500));color:#fff;padding:12px 14px;display:flex;align-items:center;gap:12px;">
+                  ${renderTrustLogoHtml(48)}
+                  <div style="min-width:0;">
+                    <div style="font-weight:800;font-size:0.9rem;text-transform:uppercase;">${escapeHtml(publicState.org.name)}</div>
+                    <div style="font-size:0.72rem;color:#FFEDD5;">Reg: ${escapeHtml(publicState.org.regNo)} • PAN: ${escapeHtml(publicState.org.pan)}</div>
+                  </div>
+                </div>
+                <div style="background:var(--slate-900);color:#fff;text-align:center;padding:4px;font-size:0.7rem;font-weight:800;letter-spacing:0.08em;">OFFICIAL IDENTITY &amp; AUTHORITY CARD</div>
+                <div style="padding:14px;display:flex;gap:14px;align-items:flex-start;">
+                  <div style="text-align:center;flex-shrink:0;">
+                    ${photo ? `<img src="${photo.dataUrl}" alt="Photo" style="width:82px;height:100px;object-fit:cover;border-radius:10px;border:2px solid var(--saffron-500);" />` : `<div style="width:82px;height:100px;border-radius:10px;background:var(--saffron-100);border:2px solid var(--saffron-500);color:var(--saffron-800);font-weight:800;font-size:1.3rem;display:flex;align-items:center;justify-content:center;">${escapeHtml(m.name.slice(0, 2).toUpperCase())}</div>`}
+                    <div class="badge badge-red" style="margin-top:6px;">Blood: ${escapeHtml(m.bloodGroup)}</div>
+                  </div>
+                  <div style="font-size:0.78rem;" class="stack-sm">
+                    <div class="badge badge-orange mono">${escapeHtml(m.id)}</div>
+                    <div style="font-size:1rem;font-weight:800;color:var(--slate-900);">${escapeHtml(m.name)}</div>
+                    <div style="font-weight:800;color:var(--saffron-700);text-transform:uppercase;">${escapeHtml(m.designation)}</div>
+                    <div><strong>Address:</strong> ${escapeHtml(m.village)}, PO: ${escapeHtml(m.postOffice)}, PS: ${escapeHtml(m.policeStation)}, ${escapeHtml(m.district)} - ${escapeHtml(m.pin)}</div>
+                    <div><strong>Mobile:</strong> ${escapeHtml(m.mobile)}</div>
+                  </div>
+                </div>
+              </div>
+              <div style="background:var(--saffron-50);border-top:1px solid var(--saffron-200);padding:10px 14px;display:flex;justify-content:space-between;align-items:flex-end;font-size:0.72rem;">
+                <div>Valid Upto: <strong class="mono">${escapeHtml(m.validUntil)}</strong><div style="color:var(--saffron-800);font-weight:700;">Helpline: ${escapeHtml(publicState.org.phone)}</div></div>
+                <div class="text-right"><strong>Authorized Signatory</strong><div style="color:var(--slate-500);">President / General Secretary</div></div>
+              </div>
+            </div>
+
+            <!-- BACK -->
+            <div class="id-card-frame" style="border-color:var(--slate-900);">
+              <div>
+                <div style="background:var(--slate-900);color:#fff;padding:10px 14px;display:flex;justify-content:space-between;font-size:0.76rem;font-weight:800;">
+                  <span>PUBLIC AUTHORITY &amp; QR VERIFICATION</span>
+                  <span class="mono" style="color:var(--saffron-300);">${escapeHtml(m.id)}</span>
+                </div>
+                <div style="padding:14px;display:flex;align-items:center;gap:14px;">
+                  <div style="padding:6px;border:2px solid var(--saffron-200);border-radius:12px;text-align:center;flex-shrink:0;">${qr}<div style="font-size:0.65rem;font-weight:800;color:var(--slate-500);margin-top:4px;">SCAN TO VERIFY</div></div>
+                  <div style="font-size:0.78rem;color:var(--slate-700);" class="stack-sm">
+                    <div style="font-weight:800;color:var(--slate-900);">Authority Declaration:</div>
+                    <p>The bearer is an accredited representative of <strong>${escapeHtml(publicState.org.name)}</strong>, authorized for social welfare, blood donation coordination, and citizen support.</p>
+                    <div>Verify online: <strong style="color:var(--saffron-700);">${escapeHtml(publicState.org.website)}</strong></div>
+                  </div>
+                </div>
+              </div>
+              <div class="notice-box notice-orange" style="margin:0 14px 14px 14px;font-size:0.75rem;">
+                <div style="font-weight:800;text-transform:uppercase;margin-bottom:3px;">Trust Official Contacts</div>
+                <div><strong>Office:</strong> ${escapeHtml(publicState.org.address)}</div>
+                <div><strong>Helpline:</strong> ${escapeHtml(publicState.org.phone)} • <strong>Email:</strong> ${escapeHtml(publicState.org.email)}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderQrCertPanel(m) {
+      let cert = privateState.certificates.find((c) => c.certNo === ui.activeCertNo && c.memberId === m.id) || privateState.certificates.find((c) => c.memberId === m.id);
+      if (!cert) {
+        cert = {
+          certNo: `BNSS-CERT-2026-${String(privateState.certificates.length + 1).padStart(3, '0')}`,
+          memberId: m.id, memberName: m.name, designation: m.designation,
+          certType: 'Membership & Authority', issueDate: new Date().toISOString().slice(0, 10), validUpto: m.validUntil,
+          citation: `Is hereby officially authorized as ${m.designation} of ${publicState.org.name} (${m.district}) to represent the Trust in community welfare and public assistance.`,
+          signatory: 'Demo President (President)'
+        };
+        privateState.certificates.unshift(cert);
+      }
+      ui.activeCertNo = cert.certNo;
+      const qr = generateQrSvg(`BNSS-CERT|${cert.certNo}|${m.id}|${m.name}|${publicState.org.website}`, 104);
+
+      return `
+        <div class="stack">
+          <div class="card">
+            <form id="form-generate-cert" data-member-id="${escapeHtml(m.id)}" class="grid g-3">
+              <div>
+                <label class="field-label">Certificate Type</label>
+                <select name="certType" class="input">
+                  <option ${cert.certType === 'Membership & Authority' ? 'selected' : ''}>Membership &amp; Authority</option>
+                  <option ${cert.certType === 'Official Appointment Letter' ? 'selected' : ''}>Official Appointment Letter</option>
+                  <option ${cert.certType === 'Appreciation & Social Service' ? 'selected' : ''}>Appreciation &amp; Social Service</option>
+                  <option ${cert.certType === 'Blood Donation Honor' ? 'selected' : ''}>Blood Donation Honor</option>
+                  <option ${cert.certType === 'Volunteer Service' ? 'selected' : ''}>Volunteer Service</option>
+                </select>
+              </div>
+              <div><label class="field-label">Issue Date</label><input name="issueDate" type="date" value="${escapeHtml(cert.issueDate)}" class="input" /></div>
+              <div><label class="field-label">Signatory</label><input name="signatory" value="${escapeHtml(cert.signatory)}" class="input" /></div>
+              <div class="span-3"><label class="field-label">Custom Citation</label><textarea name="citation" required class="input">${escapeHtml(cert.citation)}</textarea></div>
+              <div class="span-3 flex flex-wrap justify-between gap-2">
+                <button type="submit" class="btn btn-dark btn-sm">Update &amp; Register Certificate</button>
+                <div class="flex gap-2">
+                  <button type="button" data-action="download-cert-png" data-cert="${escapeHtml(cert.certNo)}" class="btn btn-success btn-sm">⬇ Download Certificate (PNG)</button>
+                  <button type="button" data-action="print-doc" data-target="printable-cert" class="btn btn-primary btn-sm">🖨 Print Certificate (A4)</button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <div id="printable-cert" class="cert-frame">
+            <div class="cert-inner stack">
+              <div class="flex flex-wrap items-center justify-between gap-3" style="border-bottom:2px solid var(--saffron-300);padding-bottom:14px;">
+                <div class="flex items-center gap-3">
+                  ${renderTrustLogoHtml(64)}
+                  <div>
+                    <h3 style="font-size:1.25rem;font-weight:800;text-transform:uppercase;">${escapeHtml(publicState.org.name)}</h3>
+                    <div style="font-size:0.78rem;font-weight:700;color:var(--saffron-700);">Reg: ${escapeHtml(publicState.org.regNo)} • PAN: ${escapeHtml(publicState.org.pan)}</div>
+                    <div style="font-size:0.74rem;color:var(--slate-600);">${escapeHtml(publicState.org.address)}</div>
+                  </div>
+                </div>
+                <div class="notice-box notice-orange mono" style="font-size:0.75rem;">
+                  <div><strong>${escapeHtml(cert.certNo)}</strong></div>
+                  <div>ID: ${escapeHtml(m.id)}</div>
+                  <div>Date: ${escapeHtml(cert.issueDate)}</div>
+                </div>
+              </div>
+
+              <div class="text-center stack-sm" style="padding:10px 0;">
+                <span class="badge" style="background:var(--saffron-600);color:#fff;padding:6px 18px;font-size:0.85rem;text-transform:uppercase;">Certificate of ${escapeHtml(cert.certType)}</span>
+                <div style="font-size:0.8rem;color:var(--slate-500);font-style:italic;">This official credential is proudly conferred upon</div>
+                <div style="font-size:1.85rem;font-weight:800;color:var(--slate-900);text-decoration:underline;text-decoration-color:var(--saffron-500);">${escapeHtml(m.name)}</div>
+                <div style="font-size:0.82rem;font-weight:700;color:var(--slate-700);">C/o ${escapeHtml(m.guardian)} • ${escapeHtml(m.village)}, PS: ${escapeHtml(m.policeStation)}, ${escapeHtml(m.district)} (${escapeHtml(m.pin)})</div>
+                <div><span class="badge badge-dark">${escapeHtml(m.designation)} • Blood: ${escapeHtml(m.bloodGroup)}</span></div>
+                <p style="max-width:720px;margin:10px auto 0 auto;font-size:0.9rem;color:var(--slate-700);">${escapeHtml(cert.citation)}</p>
+              </div>
+
+              <div class="grid g-3 items-center" style="border-top:1px solid var(--saffron-200);padding-top:14px;font-size:0.76rem;">
+                <div class="flex items-center gap-2">${qr}<div><strong>QR Verify</strong><br/>Valid: ${escapeHtml(cert.validUpto)}<br/>${escapeHtml(publicState.org.website)}</div></div>
+                <div class="notice-box notice-orange text-center"><strong>Trust Official Contacts</strong><br/>Helpline: ${escapeHtml(publicState.org.phone)}<br/>Email: ${escapeHtml(publicState.org.email)}</div>
+                <div class="text-right"><div class="badge badge-orange" style="margin-bottom:4px;">OFFICIAL TRUST SEAL</div><div style="font-weight:800;font-size:0.9rem;">${escapeHtml(cert.signatory)}</div><div style="color:var(--slate-500);">Authorized Signatory</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function loadImg(src) {
+      return new Promise((resolve) => {
+        if (!src) return resolve(null);
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+        img.src = src;
+      });
+    }
+
+    async function downloadIdCardPng(memberId) {
+      const m = privateState.members.find((x) => x.id === memberId);
+      if (!m) return;
+      const c = document.createElement('canvas'); c.width = 1600; c.height = 560;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#FFF7ED'; ctx.fillRect(0, 0, 1600, 560);
+      const photoObj = m.photoId ? mediaVault.get(m.photoId) : null;
+      const [logoImg, photoImg] = await Promise.all([loadImg(getTrustLogoDataUrl()), loadImg(photoObj ? photoObj.dataUrl : null)]);
+
+      // Front Card
+      ctx.fillStyle = '#FFFFFF'; ctx.fillRect(30, 30, 750, 500);
+      ctx.strokeStyle = '#EA580C'; ctx.lineWidth = 4; ctx.strokeRect(30, 30, 750, 500);
+      ctx.fillStyle = '#EA580C'; ctx.fillRect(30, 30, 750, 100);
+      if (logoImg) ctx.drawImage(logoImg, 48, 42, 76, 76);
+      ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 21px Arial'; ctx.fillText(publicState.org.name.toUpperCase().slice(0, 44), 138, 74);
+      ctx.fillStyle = '#FFEDD5'; ctx.font = '14px Arial'; ctx.fillText(`Reg: ${publicState.org.regNo} | PAN: ${publicState.org.pan}`, 138, 102);
+      ctx.fillStyle = '#0F172A'; ctx.fillRect(30, 130, 750, 32);
+      ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 14px Arial'; ctx.textAlign = 'center'; ctx.fillText('OFFICIAL IDENTITY & AUTHORITY CARD', 405, 151); ctx.textAlign = 'left';
+
+      if (photoImg) {
+        ctx.drawImage(photoImg, 54, 185, 120, 148);
+        ctx.strokeStyle = '#EA580C'; ctx.lineWidth = 3; ctx.strokeRect(54, 185, 120, 148);
+      } else {
+        ctx.fillStyle = '#FFEDD5'; ctx.fillRect(54, 185, 120, 148);
+        ctx.strokeStyle = '#EA580C'; ctx.lineWidth = 3; ctx.strokeRect(54, 185, 120, 148);
+        ctx.fillStyle = '#9A3412'; ctx.font = 'bold 34px Arial'; ctx.textAlign = 'center';
+        ctx.fillText(m.name.slice(0, 2).toUpperCase(), 114, 270); ctx.textAlign = 'left';
+      }
+      ctx.fillStyle = '#E11D48'; ctx.fillRect(54, 344, 120, 28);
+      ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 14px Arial'; ctx.textAlign = 'center'; ctx.fillText(`Blood: ${m.bloodGroup}`, 114, 363); ctx.textAlign = 'left';
+
+      ctx.fillStyle = '#C2410C'; ctx.font = 'bold 16px monospace'; ctx.fillText(m.id, 198, 208);
+      ctx.fillStyle = '#0F172A'; ctx.font = 'bold 26px Arial'; ctx.fillText(m.name, 198, 244);
+      ctx.fillStyle = '#EA580C'; ctx.font = 'bold 17px Arial'; ctx.fillText(m.designation.toUpperCase(), 198, 274);
+      ctx.fillStyle = '#334155'; ctx.font = '15px Arial';
+      ctx.fillText(`Address: ${m.village}, PS: ${m.policeStation}`, 198, 308);
+      ctx.fillText(`District: ${m.district} - ${m.pin}`, 198, 334);
+      ctx.fillText(`Mobile: ${m.mobile}`, 198, 360);
+      ctx.fillStyle = '#FFF7ED'; ctx.fillRect(32, 456, 746, 72);
+      ctx.fillStyle = '#0F172A'; ctx.font = 'bold 14px Arial'; ctx.fillText(`Valid Upto: ${m.validUntil} | Helpline: ${publicState.org.phone}`, 54, 498);
+      ctx.textAlign = 'right'; ctx.fillText('Authorized Signatory', 756, 498); ctx.textAlign = 'left';
+
+      // Back Card
+      ctx.fillStyle = '#FFFFFF'; ctx.fillRect(820, 30, 750, 500);
+      ctx.strokeStyle = '#0F172A'; ctx.lineWidth = 4; ctx.strokeRect(820, 30, 750, 500);
+      ctx.fillStyle = '#0F172A'; ctx.fillRect(820, 30, 750, 54);
+      ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 16px Arial'; ctx.fillText('PUBLIC AUTHORITY & QR VERIFICATION', 846, 63);
+      drawQrOnCanvas(ctx, `BNSS-ID|${m.id}|${m.name}|${m.designation}|Valid:${m.validUntil}|${publicState.org.website}`, 852, 112, 185);
+      ctx.fillStyle = '#0F172A'; ctx.font = 'bold 17px Arial'; ctx.fillText('Trust Official Contacts:', 1065, 145);
+      ctx.fillStyle = '#334155'; ctx.font = '15px Arial';
+      ctx.fillText(`Helpline: ${publicState.org.phone}`, 1065, 178);
+      ctx.fillText(`Email: ${publicState.org.email}`, 1065, 206);
+      ctx.fillText(`Website: ${publicState.org.website}`, 1065, 234);
+      ctx.fillText(`Office: ${publicState.org.address.slice(0, 52)}`, 852, 345);
+      ctx.fillText('Verify authenticity by scanning the QR code on the official portal.', 852, 385);
+
+      const a = document.createElement('a'); a.download = `BNSS_ID_${m.id}.png`; a.href = c.toDataURL('image/png'); a.click();
+      showToast(`Downloaded BNSS_ID_${m.id}.png (1600×560)`);
+    }
+
+    async function downloadCertPng(certNo) {
+      const cert = privateState.certificates.find((x) => x.certNo === certNo);
+      if (!cert) return;
+      const m = privateState.members.find((x) => x.id === cert.memberId);
+      if (!m) return;
+      const c = document.createElement('canvas'); c.width = 1600; c.height = 1130;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#FFF7ED'; ctx.fillRect(0, 0, 1600, 1130);
+      ctx.strokeStyle = '#EA580C'; ctx.lineWidth = 12; ctx.strokeRect(28, 28, 1544, 1074);
+      ctx.strokeStyle = '#0F172A'; ctx.lineWidth = 3; ctx.strokeRect(48, 48, 1504, 1034);
+
+      const logoImg = await loadImg(getTrustLogoDataUrl());
+      if (logoImg) ctx.drawImage(logoImg, 84, 78, 110, 110);
+      ctx.fillStyle = '#0F172A'; ctx.font = 'bold 34px Arial'; ctx.fillText(publicState.org.name.toUpperCase(), 214, 122);
+      ctx.fillStyle = '#C2410C'; ctx.font = 'bold 18px Arial'; ctx.fillText(`Reg: ${publicState.org.regNo}  •  PAN: ${publicState.org.pan}`, 214, 156);
+      ctx.fillStyle = '#475569'; ctx.font = '15px Arial'; ctx.fillText(publicState.org.address, 214, 184);
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#EA580C'; ctx.fillRect(420, 240, 760, 56);
+      ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 23px Arial'; ctx.fillText(`CERTIFICATE OF ${cert.certType.toUpperCase()}`, 800, 276);
+      ctx.fillStyle = '#0F172A'; ctx.font = 'bold 48px Arial'; ctx.fillText(m.name, 800, 395);
+      ctx.fillStyle = '#C2410C'; ctx.font = 'bold 22px Arial'; ctx.fillText(`${m.designation}  •  Member ID: ${m.id}  •  Cert: ${cert.certNo}`, 800, 445);
+      ctx.fillStyle = '#334155'; ctx.font = '19px Arial';
+      ctx.fillText(cert.citation.slice(0, 95), 800, 535);
+      if (cert.citation.length > 95) ctx.fillText(cert.citation.slice(95, 190), 800, 568);
+
+      ctx.textAlign = 'left';
+      drawQrOnCanvas(ctx, `BNSS-CERT|${cert.certNo}|${m.id}|${m.name}|${publicState.org.website}`, 96, 820, 185);
+      ctx.fillStyle = '#0F172A'; ctx.font = 'bold 18px Arial'; ctx.fillText(`Helpline: ${publicState.org.phone}`, 310, 890);
+      ctx.fillText(`Email: ${publicState.org.email}`, 310, 922);
+      ctx.fillText(`Verify Online: ${publicState.org.website}`, 310, 954);
+      ctx.textAlign = 'right'; ctx.font = 'bold 22px Arial'; ctx.fillText(cert.signatory, 1500, 935);
+      ctx.font = '16px Arial'; ctx.fillStyle = '#475569'; ctx.fillText('Authorized Signatory (Official Seal)', 1500, 965);
+
+      const a = document.createElement('a'); a.download = `BNSS_Cert_${cert.certNo}.png`; a.href = c.toDataURL('image/png'); a.click();
+      showToast(`Downloaded BNSS_Cert_${cert.certNo}.png (1600×1130)`);
+    }
+
+    // =========================================================================
+    // 10. ORG, LOGO MANAGER, BRANCHES, DESIGNATIONS, ACCOUNTING, CRUD & REPORTS
+    // =========================================================================
+    function renderWsOrg() {
+      return `
+        <div class="stack">
+          <!-- NEW ADMIN-ONLY TRUST LOGO MANAGER CARD -->
+          ${isAdmin() ? `
+            <div class="card card-highlight stack-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h2 style="font-size:1.15rem;font-weight:800;">Trust Logo Manager (Admin Only)</h2>
+                  <p style="font-size:0.8rem;color:var(--slate-600);">Upload PNG, JPG, JPEG, WEBP, or SVG (max 200 KB). Updates Header, About Us, QR ID Cards, Certificates &amp; Receipts instantly.</p>
+                </div>
+                <span class="badge badge-orange">ADMIN ONLY</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-4" style="padding-top:6px;">
+                <div id="logo-live-preview" style="padding:8px;background:var(--saffron-50);border:1px solid var(--saffron-200);border-radius:12px;">
+                  ${ui.stagedLogoDataUrl ? `<img src="${escapeHtml(ui.stagedLogoDataUrl)}" alt="Preview" style="width:76px;height:76px;object-fit:contain;" />` : renderTrustLogoHtml(76)}
+                </div>
+                <div class="stack-sm" style="flex:1;min-width:220px;">
+                  <input type="file" id="input-trust-logo-file" accept=".png,.jpg,.jpeg,.webp,.svg,image/png,image/jpeg,image/webp,image/svg+xml" data-action="stage-trust-logo" />
+                  <div id="logo-upload-msg" style="font-size:0.76rem;color:var(--slate-600);">${ui.stagedLogoDataUrl ? '✓ New logo staged. Click "Upload & Apply Logo" to publish.' : 'Current active logo shown on the left.'}</div>
+                  <div class="flex flex-wrap gap-2">
+                    <button type="button" data-action="apply-trust-logo" class="btn btn-primary btn-sm">Upload &amp; Apply Logo</button>
+                    <button type="button" data-action="reset-trust-logo" class="btn btn-outline btn-sm" style="color:var(--rose-700);">Reset Default Logo</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ` : ''}
+
+          <div class="grid g-2">
+            <div class="card stack-sm">
+              <h3 style="font-size:1.08rem;font-weight:800;">Organization Profile &amp; Official Contacts</h3>
+              <form id="form-org-settings" class="stack-sm">
+                <div><label class="field-label">Organization Name</label><input name="name" value="${escapeHtml(publicState.org.name)}" ${isAdmin() ? '' : 'disabled'} class="input" /></div>
+                <div class="grid g-2">
+                  <div><label class="field-label">Registration No.</label><input name="regNo" value="${escapeHtml(publicState.org.regNo)}" ${isAdmin() ? '' : 'disabled'} class="input" /></div>
+                  <div><label class="field-label">PAN</label><input name="pan" value="${escapeHtml(publicState.org.pan)}" ${isAdmin() ? '' : 'disabled'} class="input" /></div>
+                </div>
+                <div class="grid g-2">
+                  <div><label class="field-label">Helpline Phone</label><input name="phone" value="${escapeHtml(publicState.org.phone)}" ${isAdmin() ? '' : 'disabled'} class="input" /></div>
+                  <div><label class="field-label">Official Email</label><input name="email" value="${escapeHtml(publicState.org.email)}" ${isAdmin() ? '' : 'disabled'} class="input" /></div>
+                </div>
+                <div class="grid g-2">
+                  <div><label class="field-label">UPI ID</label><input name="upiId" value="${escapeHtml(publicState.org.upiId)}" ${isAdmin() ? '' : 'disabled'} class="input mono" /></div>
+                  <div><label class="field-label">Website URL</label><input name="website" value="${escapeHtml(publicState.org.website)}" ${isAdmin() ? '' : 'disabled'} class="input" /></div>
+                </div>
+                <div><label class="field-label">Head Office Address</label><input name="address" value="${escapeHtml(publicState.org.address)}" ${isAdmin() ? '' : 'disabled'} class="input" /></div>
+                <label class="flex items-center gap-2" style="font-size:0.82rem;font-weight:700;color:var(--emerald-800);"><input type="checkbox" name="is80gVerified" ${publicState.org.is80gVerified ? 'checked' : ''} ${isAdmin() ? '' : 'disabled'} /> Verified Section 80G Approval Active</label>
+                ${isAdmin() ? `<button type="submit" class="btn btn-primary btn-sm">Save Organization Profile</button>` : ''}
+              </form>
+            </div>
+
+            <div class="stack">
+              <div class="card stack-sm">
+                <div class="flex items-center justify-between"><h3 style="font-size:1.05rem;font-weight:800;">Designation Master</h3>${isAdmin() ? `<button data-action="crud-open" data-entity="designation" data-mode="add" class="btn btn-primary btn-sm">+ Add</button>` : ''}</div>
+                ${privateState.designations.map((d) => `<div class="flex items-center justify-between" style="padding:6px 0;border-bottom:1px solid var(--slate-100);font-size:0.84rem;"><span><strong>${escapeHtml(d.title)}</strong> <span style="font-size:0.74rem;color:var(--saffron-700);">(${escapeHtml(d.tier)})</span></span>${isAdmin() ? `<div class="flex gap-2"><button data-action="crud-open" data-entity="designation" data-mode="edit" data-id="${escapeHtml(d.id)}" class="btn btn-outline btn-sm">Edit</button><button data-action="crud-delete" data-entity="designation" data-id="${escapeHtml(d.id)}" data-label="${escapeHtml(d.title)}" class="btn btn-danger btn-sm">Del</button></div>` : ''}</div>`).join('')}
+              </div>
+              <div class="card stack-sm">
+                <div class="flex items-center justify-between"><h3 style="font-size:1.05rem;font-weight:800;">Branch Hierarchy (${privateState.branches.length})</h3>${isAdmin() ? `<button data-action="crud-open" data-entity="branch" data-mode="add" class="btn btn-primary btn-sm">+ Add Branch</button>` : ''}</div>
+                ${privateState.branches.map((b) => `<div class="flex justify-between" style="padding:5px 0;border-bottom:1px solid var(--slate-100);font-size:0.82rem;"><span><strong class="mono">${escapeHtml(b.id)}</strong> — ${escapeHtml(b.name)}</span><span class="badge badge-orange">${escapeHtml(b.level)}</span></div>`).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderWsAccounting() {
+      if (!canViewAccounting()) return `<div class="notice-box notice-red">Restricted: Finance &amp; Executive Roles Only.</div>`;
+      const canApprove = ['ADMIN', 'TREASURER', 'PRESIDENT', 'CHAIRMAN'].includes(auth.role);
+      const coaOpts = privateState.coa.map((c) => `<option value="${escapeHtml(c.code)}">${escapeHtml(c.code)} — ${escapeHtml(c.name)} (${escapeHtml(c.type)})</option>`).join('');
+      const ledger = {};
+      privateState.coa.forEach((c) => { ledger[c.code] = { ...c, dr: 0, cr: 0 }; });
+      privateState.vouchers.filter((v) => v.status === 'POSTED').forEach((v) => {
+        if (ledger[v.debitCode]) ledger[v.debitCode].dr += v.amountPaise;
+        if (ledger[v.creditCode]) ledger[v.creditCode].cr += v.amountPaise;
+      });
+      const rows = Object.values(ledger);
+      const tDr = rows.reduce((s, r) => s + r.dr, 0), tCr = rows.reduce((s, r) => s + r.cr, 0);
+      const inc = rows.filter((r) => r.type === 'Income').reduce((s, r) => s + (r.cr - r.dr), 0);
+      const exp = rows.filter((r) => r.type === 'Expense').reduce((s, r) => s + (r.dr - r.cr), 0);
+      const assets = rows.filter((r) => r.type === 'Asset').reduce((s, r) => s + (r.dr - r.cr), 0);
+      const liab = rows.filter((r) => r.type === 'Liability' || r.type === 'Corpus').reduce((s, r) => s + (r.cr - r.dr), 0) + (inc - exp);
+
+      return `
+        <div class="stack">
+          <div class="grid g-4 tabular-nums">
+            <div class="card"><div style="font-size:0.74rem;font-weight:700;color:var(--slate-500);">Total Income</div><div style="font-size:1.25rem;font-weight:800;color:var(--emerald-700);">${formatINR(inc)}</div></div>
+            <div class="card"><div style="font-size:0.74rem;font-weight:700;color:var(--slate-500);">Total Expenditure</div><div style="font-size:1.25rem;font-weight:800;color:var(--rose-700);">${formatINR(exp)}</div></div>
+            <div class="card"><div style="font-size:0.74rem;font-weight:700;color:var(--slate-500);">Total Assets (BS)</div><div style="font-size:1.25rem;font-weight:800;">${formatINR(assets)}</div></div>
+            <div class="card"><div style="font-size:0.74rem;font-weight:700;color:var(--slate-500);">Liabilities + Surplus</div><div style="font-size:1.25rem;font-weight:800;color:var(--saffron-700);">${formatINR(liab)}</div></div>
+          </div>
+
+          <div class="grid g-2">
+            <div class="card stack-sm">
+              <h3 style="font-size:1rem;font-weight:800;">Add New Account Head (Chart of Accounts)</h3>
+              <form id="form-add-coa" class="stack-sm">
+                <div class="grid g-2">
+                  <input name="code" required maxlength="4" pattern="[0-9]{4}" placeholder="4-Digit Code (5003)" class="input mono" />
+                  <select name="type" class="input"><option>Income</option><option>Expense</option><option>Asset</option><option>Liability</option><option>Corpus</option></select>
+                </div>
+                <input name="name" required placeholder="Account Head Name *" class="input" />
+                <button type="submit" class="btn btn-dark btn-sm">+ Add Account Head</button>
+              </form>
+            </div>
+            <div class="card stack-sm">
+              <h3 style="font-size:1rem;font-weight:800;">Create Double-Entry Voucher (Exact Paise)</h3>
+              <form id="form-new-voucher" class="grid g-2">
+                <select name="type" class="input"><option>Receipt</option><option>Payment</option><option>Journal</option><option>Contra</option></select>
+                <input name="amount" type="number" min="1" step="0.01" required placeholder="Amount ₹ *" class="input" />
+                <select name="debitCode" class="input">${coaOpts}</select>
+                <select name="creditCode" class="input">${coaOpts}</select>
+                <input name="narration" required placeholder="Narration / Bill Ref *" class="input span-2" />
+                <div class="span-2 flex justify-end"><button type="submit" class="btn btn-primary btn-sm">Save Draft Voucher</button></div>
+              </form>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Voucher</th><th>Narration</th><th>Dr / Cr</th><th class="text-right">Amount</th><th>Status</th><th class="text-right">Action</th></tr></thead>
+              <tbody>
+                ${privateState.vouchers.map((v) => `
+                  <tr>
+                    <td class="mono"><strong>${escapeHtml(v.voucherNo)}</strong><div style="font-size:0.72rem;color:var(--slate-500);">${escapeHtml(v.date)}</div></td>
+                    <td>${escapeHtml(v.narration)}</td>
+                    <td class="mono">Dr ${escapeHtml(v.debitCode)} / Cr ${escapeHtml(v.creditCode)}</td>
+                    <td class="text-right tabular-nums"><strong>${formatINR(v.amountPaise)}</strong></td>
+                    <td><span class="badge ${v.status === 'POSTED' ? 'badge-green' : 'badge-amber'}">${escapeHtml(v.status)}</span></td>
+                    <td class="text-right" style="white-space:nowrap;">
+                      ${v.status === 'DRAFT' && canApprove ? `<button data-action="post-voucher" data-id="${escapeHtml(v.id)}" class="btn btn-success btn-sm">Approve &amp; Post</button>` : ''}
+                      ${v.status === 'POSTED' && canApprove ? `<button data-action="reverse-voucher" data-id="${escapeHtml(v.id)}" class="btn btn-outline btn-sm" style="color:var(--rose-700);">Reverse</button>` : ''}
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th colspan="3">Auto-Generated Trial Balance</th><th colspan="2" class="text-right" style="color:var(--emerald-700);">${tDr === tCr ? '✓ Balanced (Dr = Cr)' : 'Unbalanced'}</th></tr><tr><th>Code</th><th>Account Head</th><th>Type</th><th class="text-right">Debit</th><th class="text-right">Credit</th></tr></thead>
+              <tbody class="tabular-nums">
+                ${rows.map((r) => `<tr><td class="mono">${escapeHtml(r.code)}</td><td><strong>${escapeHtml(r.name)}</strong></td><td>${escapeHtml(r.type)}</td><td class="text-right">${formatINR(r.dr)}</td><td class="text-right">${formatINR(r.cr)}</td></tr>`).join('')}
+                <tr style="background:var(--saffron-50);font-weight:800;"><td colspan="3">TOTAL</td><td class="text-right">${formatINR(tDr)}</td><td class="text-right">${formatINR(tCr)}</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderWsProjects() {
+      return `
+        <div class="stack">
+          ${!isAdmin() ? `<div class="notice-box notice-orange">Read-Only: Only ADMIN can Add, Modify, or Delete Projects &amp; Beneficiaries.</div>` : ''}
+          <div class="card stack-sm">
+            <div class="flex items-center justify-between"><h2 style="font-size:1.15rem;font-weight:800;">Projects (${publicState.projects.length})</h2>${isAdmin() ? `<button data-action="crud-open" data-entity="project" data-mode="add" class="btn btn-primary btn-sm">+ Add Project</button>` : ''}</div>
+            <div class="grid g-2">
+              ${publicState.projects.map((p) => `<div class="notice-box notice-orange stack-sm"><strong>${escapeHtml(p.title)}</strong><div style="font-size:0.78rem;">📍 ${escapeHtml(p.location)} • Budget: ${formatINR(p.budgetPaise)}</div>${isAdmin() ? `<div class="flex gap-2"><button data-action="crud-open" data-entity="project" data-mode="edit" data-id="${escapeHtml(p.id)}" class="btn btn-outline btn-sm">Modify</button><button data-action="crud-delete" data-entity="project" data-id="${escapeHtml(p.id)}" data-label="${escapeHtml(p.title)}" class="btn btn-danger btn-sm">Delete</button></div>` : ''}</div>`).join('')}
+            </div>
+          </div>
+          <div class="card stack-sm">
+            <div class="flex items-center justify-between"><h2 style="font-size:1.15rem;font-weight:800;">Beneficiaries (${privateState.beneficiaries.length})</h2>${isAdmin() ? `<button data-action="crud-open" data-entity="beneficiary" data-mode="add" class="btn btn-primary btn-sm">+ Add Beneficiary</button>` : ''}</div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Name</th><th>Area</th><th>Assistance</th><th>Status</th>${isAdmin() ? '<th class="text-right">Actions</th>' : ''}</tr></thead>
+                <tbody>
+                  ${privateState.beneficiaries.map((b) => `<tr><td><strong>${escapeHtml(b.name)}</strong></td><td>${escapeHtml(b.area)}</td><td>${escapeHtml(b.category)}</td><td><span class="badge badge-green">${escapeHtml(b.status)}</span></td>${isAdmin() ? `<td class="text-right"><button data-action="crud-open" data-entity="beneficiary" data-mode="edit" data-id="${escapeHtml(b.id)}" class="btn btn-outline btn-sm">Modify</button> <button data-action="crud-delete" data-entity="beneficiary" data-id="${escapeHtml(b.id)}" data-label="${escapeHtml(b.name)}" class="btn btn-danger btn-sm">Delete</button></td>` : ''}</tr>`).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderWsMeetings() {
+      return `
+        <div class="stack">
+          ${!isAdmin() ? `<div class="notice-box notice-orange">Read-Only: Only ADMIN can Add, Modify, or Delete Meetings &amp; Resolutions.</div>` : ''}
+          <div class="card stack-sm">
+            <div class="flex items-center justify-between"><h2 style="font-size:1.15rem;font-weight:800;">Meetings (${privateState.meetings.length})</h2>${isAdmin() ? `<button data-action="crud-open" data-entity="meeting" data-mode="add" class="btn btn-primary btn-sm">+ Add Meeting</button>` : ''}</div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Title</th><th>Date &amp; Venue</th><th>Status</th>${isAdmin() ? '<th class="text-right">Actions</th>' : ''}</tr></thead>
+                <tbody>
+                  ${privateState.meetings.map((m) => `<tr><td><strong>${escapeHtml(m.title)}</strong></td><td>${escapeHtml(m.date)} • ${escapeHtml(m.venue)}</td><td>${escapeHtml(m.status)}</td>${isAdmin() ? `<td class="text-right"><button data-action="crud-open" data-entity="meeting" data-mode="edit" data-id="${escapeHtml(m.id)}" class="btn btn-outline btn-sm">Modify</button> <button data-action="crud-delete" data-entity="meeting" data-id="${escapeHtml(m.id)}" data-label="${escapeHtml(m.title)}" class="btn btn-danger btn-sm">Delete</button></td>` : ''}</tr>`).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card stack-sm">
+            <div class="flex items-center justify-between"><h2 style="font-size:1.15rem;font-weight:800;">Resolutions (${privateState.resolutions.length})</h2>${isAdmin() ? `<button data-action="crud-open" data-entity="resolution" data-mode="add" class="btn btn-primary btn-sm">+ Add Resolution</button>` : ''}</div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>No.</th><th>Title</th><th>Votes</th><th>Status</th>${isAdmin() ? '<th class="text-right">Actions</th>' : ''}</tr></thead>
+                <tbody>
+                  ${privateState.resolutions.map((r) => `<tr><td class="mono"><strong>${escapeHtml(r.id)}</strong></td><td><strong>${escapeHtml(r.title)}</strong></td><td>${r.votesFor}/${r.votesAgainst}</td><td>${escapeHtml(r.status)}</td>${isAdmin() ? `<td class="text-right"><button data-action="crud-open" data-entity="resolution" data-mode="edit" data-id="${escapeHtml(r.id)}" class="btn btn-outline btn-sm">Modify</button> <button data-action="crud-delete" data-entity="resolution" data-id="${escapeHtml(r.id)}" data-label="${escapeHtml(r.title)}" class="btn btn-danger btn-sm">Delete</button></td>` : ''}</tr>`).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderWsCompliance() {
+      return `
+        <div class="stack">
+          ${!isAdmin() ? `<div class="notice-box notice-orange">Read-Only: Only ADMIN can Add, Modify, or Delete Compliance &amp; Assets.</div>` : ''}
+          <div class="card stack-sm">
+            <div class="flex items-center justify-between"><h2 style="font-size:1.15rem;font-weight:800;">Statutory Compliance (${privateState.compliance.length})</h2>${isAdmin() ? `<button data-action="crud-open" data-entity="compliance" data-mode="add" class="btn btn-primary btn-sm">+ Add Compliance</button>` : ''}</div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Title</th><th>Reg No</th><th>Due Date</th><th>Status</th>${isAdmin() ? '<th class="text-right">Actions</th>' : ''}</tr></thead>
+                <tbody>
+                  ${privateState.compliance.map((c) => `<tr><td><strong>${escapeHtml(c.title)}</strong></td><td class="mono">${escapeHtml(c.regNo)}</td><td class="mono">${escapeHtml(c.dueDate)}</td><td>${escapeHtml(c.status)}</td>${isAdmin() ? `<td class="text-right"><button data-action="crud-open" data-entity="compliance" data-mode="edit" data-id="${escapeHtml(c.id)}" class="btn btn-outline btn-sm">Modify</button> <button data-action="crud-delete" data-entity="compliance" data-id="${escapeHtml(c.id)}" data-label="${escapeHtml(c.title)}" class="btn btn-danger btn-sm">Delete</button></td>` : ''}</tr>`).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card stack-sm">
+            <div class="flex items-center justify-between"><h2 style="font-size:1.15rem;font-weight:800;">Fixed Assets (${privateState.assets.length})</h2>${isAdmin() ? `<button data-action="crud-open" data-entity="asset" data-mode="add" class="btn btn-primary btn-sm">+ Add Asset</button>` : ''}</div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Asset</th><th>Category</th><th class="text-right">Value</th><th>Status</th>${isAdmin() ? '<th class="text-right">Actions</th>' : ''}</tr></thead>
+                <tbody class="tabular-nums">
+                  ${privateState.assets.map((a) => `<tr><td><strong>${escapeHtml(a.name)}</strong></td><td>${escapeHtml(a.category)}</td><td class="text-right"><strong>${formatINR(a.valuePaise)}</strong></td><td>${escapeHtml(a.status)}</td>${isAdmin() ? `<td class="text-right"><button data-action="crud-open" data-entity="asset" data-mode="edit" data-id="${escapeHtml(a.id)}" class="btn btn-outline btn-sm">Modify</button> <button data-action="crud-delete" data-entity="asset" data-id="${escapeHtml(a.id)}" data-label="${escapeHtml(a.name)}" class="btn btn-danger btn-sm">Delete</button></td>` : ''}</tr>`).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderWsReports() {
+      return `
+        <div class="stack">
+          <div class="card stack-sm">
+            <h2 style="font-size:1.15rem;font-weight:800;">Google Apps Script Cloud Sync (Per-Device)</h2>
+            <p style="font-size:0.8rem;color:var(--slate-600);">Stored only on this device — never hardcoded in GitHub source.</p>
+            <form id="form-api-config" class="stack-sm">
+              <input name="apiUrl" value="${escapeHtml(deviceConfig.apiUrl)}" placeholder="https://script.google.com/macros/s/.../exec" class="input mono" />
+              <div class="flex flex-wrap gap-2">
+                <button type="submit" class="btn btn-primary btn-sm">Save Endpoint</button>
+                <button type="button" data-action="test-live-api" class="btn btn-outline btn-sm">Test Connection</button>
+                <button type="button" data-action="export-members-csv" class="btn btn-dark btn-sm">Export Members CSV</button>
+                <button type="button" data-action="export-audit-csv" class="btn btn-soft btn-sm">Export Audit CSV</button>
+              </div>
+            </form>
+          </div>
+          <div class="card stack-sm">
+            <h3 style="font-size:1rem;font-weight:800;">Security Audit Log (${privateState.auditLogs.length})</h3>
+            <div style="max-height:280px;overflow-y:auto;">
+              ${privateState.auditLogs.map((l) => `<div class="flex justify-between gap-2" style="font-size:0.78rem;padding:6px 0;border-bottom:1px solid var(--slate-100);"><span><strong style="color:var(--saffron-700);">[${escapeHtml(l.action)}]</strong> ${escapeHtml(l.detail)} — <em>${escapeHtml(l.actor)}</em></span><span class="mono" style="color:var(--slate-500);">${escapeHtml(l.ts)}</span></div>`).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 11. MODALS: FULL MEMBER EDITOR (ADMIN-ONLY), LOGIN, RECEIPT & CRUD
+    // =========================================================================
+    function openFullMemberEditModal(memberId) {
+      if (!isAdmin()) return showToast('Restricted: Only ADMIN can edit full member info.', 'error');
+      const m = privateState.members.find((x) => x.id === memberId);
+      if (!m) return;
+      ui.editPhotoId = m.photoId || null;
+      ui.editKycId = m.kycId || null;
+      ui.editKycType = m.kycType || 'Aadhaar Card';
+
+      const desOpts = privateState.designations.map((d) => `<option value="${escapeHtml(d.title)}" ${d.title === m.designation ? 'selected' : ''}>${escapeHtml(d.title)}</option>`).join('');
+      const brOpts = privateState.branches.map((b) => `<option value="${escapeHtml(b.id)}" ${b.id === m.branchId ? 'selected' : ''}>${escapeHtml(b.id)} — ${escapeHtml(b.name)}</option>`).join('');
+      const cats = ['Founder Member', 'Life Member', 'General Member', 'Honorary Member', 'Associate Member', 'Volunteer'];
+      const bgs = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
+      const statuses = ['ACTIVE', 'PENDING', 'SUSPENDED', 'TERMINATED'];
+
+      openModal(`
+        <div class="flex items-center justify-between" style="border-bottom:1px solid var(--slate-200);padding-bottom:10px;margin-bottom:14px;">
+          <div>
+            <h3 style="font-size:1.1rem;font-weight:800;">Edit Full Member Information (Admin Only)</h3>
+            <div class="mono" style="font-size:0.76rem;color:var(--saffron-700);font-weight:700;">Member ID: ${escapeHtml(m.id)}</div>
+          </div>
+          <button data-action="close-modal" class="btn btn-outline btn-sm">✕</button>
+        </div>
+        <form id="form-edit-full-member" data-id="${escapeHtml(m.id)}" class="grid g-3">
+          <div><label class="field-label">Full Name *</label><input name="name" required value="${escapeHtml(m.name)}" class="input" /></div>
+          <div><label class="field-label">Guardian Name *</label><input name="guardian" required value="${escapeHtml(m.guardian || '')}" class="input" /></div>
+          <div><label class="field-label">Date of Birth (18+ Only) *</label><input name="dob" type="date" required value="${escapeHtml(m.dob || '')}" class="input" /></div>
+          <div><label class="field-label">Gender *</label><select name="gender" class="input"><option ${m.gender === 'Male' ? 'selected' : ''}>Male</option><option ${m.gender === 'Female' ? 'selected' : ''}>Female</option><option ${m.gender === 'Other' ? 'selected' : ''}>Other</option></select></div>
+          <div><label class="field-label">Mobile Number *</label><input name="mobile" type="tel" required maxlength="10" pattern="[6-9][0-9]{9}" value="${escapeHtml(m.mobile)}" class="input mono" /></div>
+          <div><label class="field-label">Email *</label><input name="email" type="email" required value="${escapeHtml(m.email || '')}" class="input" /></div>
+          <div><label class="field-label">State *</label><input name="state" required value="${escapeHtml(m.state || 'West Bengal')}" class="input" /></div>
+          <div><label class="field-label">District *</label><input name="district" required value="${escapeHtml(m.district || '')}" class="input" /></div>
+          <div><label class="field-label">Block *</label><input name="block" required value="${escapeHtml(m.block || '')}" class="input" /></div>
+          <div><label class="field-label">Village *</label><input name="village" required value="${escapeHtml(m.village || '')}" class="input" /></div>
+          <div><label class="field-label">Post Office *</label><input name="postOffice" required value="${escapeHtml(m.postOffice || '')}" class="input" /></div>
+          <div><label class="field-label">Police Station *</label><input name="policeStation" required value="${escapeHtml(m.policeStation || '')}" class="input" /></div>
+          <div><label class="field-label">PIN Code *</label><input name="pin" required maxlength="6" pattern="[0-9]{6}" value="${escapeHtml(m.pin || '')}" class="input mono" /></div>
+          <div><label class="field-label">Blood Group *</label><select name="bloodGroup" class="input">${bgs.map((g) => `<option ${g === m.bloodGroup ? 'selected' : ''}>${g}</option>`).join('')}</select></div>
+          <div><label class="field-label">Willing to Donate Blood? *</label><select name="willingBlood" class="input"><option value="Yes" ${m.willingBlood === 'Yes' ? 'selected' : ''}>Yes</option><option value="No" ${m.willingBlood === 'No' ? 'selected' : ''}>No</option></select></div>
+          <div><label class="field-label">Occupation</label><input name="occupation" value="${escapeHtml(m.occupation || '')}" class="input" /></div>
+          <div><label class="field-label">Education</label><input name="education" value="${escapeHtml(m.education || '')}" class="input" /></div>
+          <div><label class="field-label">Emergency Contact</label><input name="emergencyContact" maxlength="10" value="${escapeHtml(m.emergencyContact || '')}" class="input mono" /></div>
+          <div><label class="field-label">Membership Category</label><select name="category" class="input">${cats.map((c) => `<option ${c === m.category ? 'selected' : ''}>${c}</option>`).join('')}</select></div>
+          <div><label class="field-label">Designation</label><select name="designation" class="input">${desOpts}</select></div>
+          <div><label class="field-label">Branch / Unit</label><select name="branchId" class="input">${brOpts}</select></div>
+          <div><label class="field-label">Membership Status</label><select name="status" class="input">${statuses.map((s) => `<option ${s === m.status ? 'selected' : ''}>${s}</option>`).join('')}</select></div>
+          <div><label class="field-label">Joining Date</label><input name="joiningDate" type="date" value="${escapeHtml(m.joiningDate || '')}" class="input" /></div>
+          <div><label class="field-label">Validity Date</label><input name="validUntil" type="date" value="${escapeHtml(m.validUntil || '')}" class="input" /></div>
+
+          <div class="span-3 grid g-2 notice-box notice-orange">
+            <div>
+              <label class="field-label">Replace Passport Photo (Optional, ≤ 50 KB JPG/JPEG)</label>
+              <input type="file" accept=".jpg,.jpeg,image/jpeg" data-action="validate-edit-photo" />
+              <div id="edit-photo-status" style="font-size:0.74rem;margin-top:4px;">${m.photoId ? '✓ Existing photo stored' : 'No photo uploaded yet'}</div>
+            </div>
+            <div>
+              <label class="field-label">Replace KYC ID Proof (Optional, ≤ 300 KB PDF)</label>
+              <div class="flex gap-2 items-center">
+                <select id="edit-kyc-type" class="input" style="width:auto;min-height:34px;padding:4px 8px;"><option ${m.kycType === 'Aadhaar Card' ? 'selected' : ''}>Aadhaar Card</option><option ${m.kycType === 'Voter ID Card' ? 'selected' : ''}>Voter ID Card</option></select>
+                <input type="file" accept=".pdf,application/pdf" data-action="validate-edit-kyc" />
+              </div>
+              <div id="edit-kyc-status" style="font-size:0.74rem;margin-top:4px;">${m.kycId ? '✓ Existing KYC PDF stored' : 'No KYC PDF uploaded yet'}</div>
+            </div>
+          </div>
+
+          <div class="span-3 flex justify-end gap-2">
+            <button type="button" data-action="close-modal" class="btn btn-outline">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save All Member Changes</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function openReceiptModal(d) {
+      const qr = generateQrSvg(`BNSS-REC|${d.receiptNo}|${d.donorName}|${formatINR(d.amountPaise)}|${d.utr}`, 96);
+      openModal(`
+        <div class="flex items-center justify-between" style="border-bottom:1px solid var(--slate-200);padding-bottom:10px;margin-bottom:14px;">
+          <h3 style="font-size:1.1rem;font-weight:800;">Official Donation Receipt</h3>
+          <button data-action="close-modal" class="btn btn-outline btn-sm">✕</button>
+        </div>
+        <div id="printable-receipt" class="card" style="border:2px solid var(--saffron-600);">
+          <div class="flex justify-between items-center gap-3" style="border-bottom:1px solid var(--saffron-200);padding-bottom:10px;margin-bottom:10px;">
+            <div class="flex items-center gap-3">
+              ${renderTrustLogoHtml(52)}
+              <div><strong>${escapeHtml(publicState.org.name)}</strong><div style="font-size:0.74rem;color:var(--slate-600);">${escapeHtml(publicState.org.address)}</div><div style="font-size:0.74rem;color:var(--saffron-700);font-weight:700;">Reg: ${escapeHtml(publicState.org.regNo)} • PAN: ${escapeHtml(publicState.org.pan)}</div></div>
+            </div>
+            ${qr}
+          </div>
+          <div class="grid g-2" style="font-size:0.82rem;margin-bottom:10px;">
+            <div>Receipt No: <strong class="mono">${escapeHtml(d.receiptNo)}</strong></div>
+            <div class="text-right">Date: <strong>${escapeHtml(d.date)}</strong></div>
+            <div>Donor: <strong>${escapeHtml(d.donorName)}</strong></div>
+            <div class="text-right">Mode / UTR: <strong>${escapeHtml(d.mode)} / ${escapeHtml(d.utr)}</strong></div>
+          </div>
+          <div class="notice-box notice-orange flex justify-between items-center" style="margin-bottom:10px;">
+            <span>Purpose: <strong>${escapeHtml(d.purpose)}</strong></span>
+            <span class="tabular-nums" style="font-size:1.15rem;font-weight:800;color:var(--saffron-700);">${formatINR(d.amountPaise)}</span>
+          </div>
+          <div style="font-size:0.76rem;color:var(--slate-600);">${d.is80g ? '✓ Eligible for deduction under Section 80G of the Income Tax Act, 1961.' : 'Standard Trust Contribution Receipt.'}</div>
+        </div>
+        <div class="flex justify-end gap-2" style="margin-top:14px;">
+          <button data-action="close-modal" class="btn btn-outline btn-sm">Close</button>
+          <button data-action="print-doc" data-target="printable-receipt" class="btn btn-primary btn-sm">Print Receipt</button>
+        </div>
+      `);
+    }
+
+    function openLoginModal() {
+      const isLive = deviceConfig.mode === 'LIVE';
+      openModal(`
+        <div class="flex items-center justify-between" style="border-bottom:1px solid var(--slate-200);padding-bottom:10px;margin-bottom:14px;">
+          <h3 style="font-size:1.1rem;font-weight:800;">${isLive ? 'Live Encrypted API Login' : 'Local UI Sandbox Login'}</h3>
+          <button data-action="close-modal" class="btn btn-outline btn-sm">✕</button>
+        </div>
+        ${isLive ? `
+          <form id="form-live-login" class="stack-sm">
+            <input name="apiUrl" type="url" required value="${escapeHtml(deviceConfig.apiUrl)}" placeholder="Apps Script /exec URL *" class="input mono" />
+            <input name="mobile" type="tel" required maxlength="10" placeholder="10-Digit Mobile *" class="input" />
+            <input name="password" type="password" required placeholder="Password *" class="input" />
+            <div class="flex justify-end gap-2"><button type="button" data-action="close-modal" class="btn btn-outline btn-sm">Cancel</button><button type="submit" class="btn btn-primary btn-sm">Sign In (Live)</button></div>
+          </form>
+        ` : `
+          <form id="form-sandbox-login" class="stack-sm">
+            <div class="notice-box notice-orange"><strong>Local UI Sandbox Mode:</strong> Uses synthetic placeholder records only (zero real PII).</div>
+            <div>
+              <label class="field-label">Select Role</label>
+              <select name="role" class="input" style="font-weight:700;">
+                <option value="ADMIN">ADMIN (Trust Logo + Full Member Editor + All CRUD)</option>
+                <option value="PRESIDENT">PRESIDENT</option>
+                <option value="CHAIRMAN">CHAIRMAN</option>
+                <option value="GENERAL_SECRETARY">GENERAL_SECRETARY</option>
+                <option value="TREASURER">TREASURER</option>
+                <option value="ACCOUNTANT">ACCOUNTANT</option>
+                <option value="BRANCH_ADMIN">BRANCH_ADMIN</option>
+                <option value="MEMBER">MEMBER</option>
+              </select>
+            </div>
+            <div class="flex justify-end gap-2"><button type="button" data-action="close-modal" class="btn btn-outline btn-sm">Cancel</button><button type="submit" class="btn btn-primary btn-sm">Enter Sandbox</button></div>
+          </form>
+        `}
+      `);
+    }
+
+    function openCrudModal(entity, mode, id = '') {
+      if (!isAdmin()) return showToast('Admin role required.', 'error');
+      const isEdit = mode === 'edit';
+      const map = { designation: privateState.designations, branch: privateState.branches, project: publicState.projects, beneficiary: privateState.beneficiaries, meeting: privateState.meetings, resolution: privateState.resolutions, compliance: privateState.compliance, asset: privateState.assets };
+      const it = isEdit ? (map[entity] || []).find((x) => x.id === id) : null;
+      let fields = '';
+      if (entity === 'designation') fields = `<input name="title" required value="${escapeHtml(it?.title || '')}" placeholder="Designation Title *" class="input" /><select name="tier" class="input"><option>Governing Body</option><option>Executive</option><option>Branch</option><option>General</option></select>`;
+      else if (entity === 'branch') fields = `<input name="name" required value="${escapeHtml(it?.name || '')}" placeholder="Branch / Unit Name *" class="input" /><select name="level" class="input"><option>State</option><option>District</option><option>Block</option><option>Area</option><option>Unit</option></select>`;
+      else if (entity === 'project') fields = `<input name="title" required value="${escapeHtml(it?.title || '')}" placeholder="Project Title *" class="input" /><div class="grid g-2"><input name="category" required value="${escapeHtml(it?.category || 'Healthcare')}" class="input" /><input name="location" required value="${escapeHtml(it?.location || '')}" placeholder="Location *" class="input" /><input name="budget" type="number" step="0.01" required value="${it ? it.budgetPaise / 100 : ''}" placeholder="Budget ₹ *" class="input" /><input name="utilized" type="number" step="0.01" required value="${it ? it.utilizedPaise / 100 : 0}" placeholder="Utilized ₹" class="input" /></div><textarea name="description" required placeholder="Description *" class="input">${escapeHtml(it?.description || '')}</textarea>`;
+      else if (entity === 'beneficiary') fields = `<div class="grid g-2"><input name="name" required value="${escapeHtml(it?.name || '')}" placeholder="Name *" class="input" /><input name="area" required value="${escapeHtml(it?.area || '')}" placeholder="Area *" class="input" /><input name="category" required value="${escapeHtml(it?.category || 'Relief Kit')}" placeholder="Assistance *" class="input" /><select name="status" class="input"><option>VERIFIED</option><option>DELIVERED</option></select></div>`;
+      else if (entity === 'meeting') fields = `<input name="title" required value="${escapeHtml(it?.title || '')}" placeholder="Meeting Title *" class="input" /><div class="grid g-2"><input name="date" type="date" required value="${escapeHtml(it?.date || '2026-12-25')}" class="input" /><input name="venue" required value="${escapeHtml(it?.venue || '')}" placeholder="Venue *" class="input" /></div>`;
+      else if (entity === 'resolution') fields = `<input name="title" required value="${escapeHtml(it?.title || '')}" placeholder="Resolution Title *" class="input" /><div class="grid g-3"><input name="votesFor" type="number" value="${it?.votesFor || 10}" class="input" /><input name="votesAgainst" type="number" value="${it?.votesAgainst || 0}" class="input" /><select name="status" class="input"><option>PASSED</option><option>IMPLEMENTED</option></select></div>`;
+      else if (entity === 'compliance') fields = `<input name="title" required value="${escapeHtml(it?.title || '')}" placeholder="Compliance Title *" class="input" /><div class="grid g-2"><input name="regNo" required value="${escapeHtml(it?.regNo || '')}" placeholder="Reg No *" class="input" /><input name="dueDate" type="date" required value="${escapeHtml(it?.dueDate || '2027-03-31')}" class="input" /></div>`;
+      else if (entity === 'asset') fields = `<input name="name" required value="${escapeHtml(it?.name || '')}" placeholder="Asset Name *" class="input" /><div class="grid g-2"><input name="category" required value="${escapeHtml(it?.category || 'Equipment')}" class="input" /><input name="value" type="number" step="0.01" required value="${it ? it.valuePaise / 100 : ''}" placeholder="Value ₹ *" class="input" /></div>`;
+
+      openModal(`
+        <div class="flex items-center justify-between" style="border-bottom:1px solid var(--slate-200);padding-bottom:10px;margin-bottom:14px;"><h3 style="font-size:1.1rem;font-weight:800;text-transform:capitalize;">${isEdit ? 'Modify' : 'Add'} ${escapeHtml(entity)}</h3><button data-action="close-modal" class="btn btn-outline btn-sm">✕</button></div>
+        <form id="form-crud-submit" data-entity="${escapeHtml(entity)}" data-mode="${escapeHtml(mode)}" data-id="${escapeHtml(id)}" class="stack-sm">${fields}<div class="flex justify-end gap-2"><button type="button" data-action="close-modal" class="btn btn-outline btn-sm">Cancel</button><button type="submit" class="btn btn-primary btn-sm">Save</button></div></form>
+      `);
+    }
+
+    // =========================================================================
+    // 12. CENTRALIZED EVENT DELEGATION (ZERO INLINE HANDLERS)
+    // =========================================================================
+    ['click', 'keydown', 'touchstart'].forEach((ev) => document.addEventListener(ev, resetInactivityTimer, { passive: true }));
+
+    document.addEventListener('click', async (e) => {
+      const btn = e.target.closest('[data-action]');
+      if (!btn) return;
+      const act = btn.getAttribute('data-action');
+
+      if (act === 'toggle-drawer') { ui.drawerOpen = !ui.drawerOpen; renderApp(); }
+      else if (act === 'toggle-mode') {
+        deviceConfig.mode = deviceConfig.mode === 'LIVE' ? 'SANDBOX' : 'LIVE';
+        saveDeviceConfig();
+        performLogout(`Switched to ${deviceConfig.mode === 'LIVE' ? 'Live Encrypted API Mode' : 'Local UI Sandbox Mode'}.`);
+      } else if (act === 'open-login') openLoginModal();
+      else if (act === 'logout') performLogout();
+      else if (act === 'close-modal') closeModal();
+      else if (act === 'pub-nav') { ui.publicPage = btn.getAttribute('data-page'); renderApp(); }
+      else if (act === 'ws-nav') { ui.wsTab = btn.getAttribute('data-tab'); ui.drawerOpen = false; renderApp(); }
+      else if (act === 'filter-news') { ui.newsFilter = btn.getAttribute('data-cat'); renderApp(); }
+      else if (act === 'view-news') {
+        const n = publicState.news.find((x) => x.id === btn.getAttribute('data-id'));
+        if (n) openModal(`<div class="flex justify-between items-center" style="border-bottom:1px solid var(--slate-200);padding-bottom:10px;margin-bottom:12px;"><span class="badge badge-orange">${escapeHtml(n.category)}</span><button data-action="close-modal" class="btn btn-outline btn-sm">✕</button></div><h3 style="font-size:1.2rem;font-weight:800;margin-bottom:6px;">${escapeHtml(n.title)}</h3><div style="font-size:0.78rem;color:var(--saffron-700);font-weight:700;margin-bottom:10px;">📍 ${escapeHtml(n.location)} • ${escapeHtml(n.date)} • ${escapeHtml(n.author)}</div><p style="font-size:0.9rem;color:var(--slate-700);">${escapeHtml(n.summary)}</p>`);
+      } else if (act === 'copy-upi') {
+        const inp = document.createElement('input'); inp.value = publicState.org.upiId; document.body.appendChild(inp); inp.select(); document.execCommand('copy'); document.body.removeChild(inp);
+        showToast('Copied UPI ID: ' + publicState.org.upiId);
+      } else if (act === 'apply-trust-logo') {
+        if (!isAdmin()) return showToast('Admin role required.', 'error');
+        if (!ui.stagedLogoDataUrl) return showToast('Select a valid logo image (≤ 200 KB) first.', 'warn');
+        publicState.org.logoDataUrl = ui.stagedLogoDataUrl;
+        ui.stagedLogoDataUrl = null;
+        addAudit('UPDATE_TRUST_LOGO', 'Uploaded and applied new custom Trust Logo');
+        renderApp();
+        showToast('Trust Logo updated across Header, About Us, ID Cards, Certificates & Receipts!');
+      } else if (act === 'reset-trust-logo') {
+        if (!isAdmin()) return showToast('Admin role required.', 'error');
+        publicState.org.logoDataUrl = '';
+        ui.stagedLogoDataUrl = null;
+        addAudit('RESET_TRUST_LOGO', 'Reset Trust Logo to default BNSS vector emblem');
+        renderApp();
+        showToast('Trust Logo reset to default BNSS emblem.');
+      } else if (act === 'open-edit-member') openFullMemberEditModal(btn.getAttribute('data-id'));
+      else if (act === 'open-quick-add-member') {
+        if (!isAdmin()) return;
+        openModal(`<div class="flex justify-between items-center" style="border-bottom:1px solid var(--slate-200);padding-bottom:10px;margin-bottom:12px;"><h3 style="font-size:1.1rem;font-weight:800;">Quick Add Member</h3><button data-action="close-modal" class="btn btn-outline btn-sm">✕</button></div><form id="form-quick-add-member" class="grid g-2"><input name="name" required placeholder="Full Name *" class="input" /><input name="mobile" required maxlength="10" pattern="[6-9][0-9]{9}" placeholder="10-Digit Mobile *" class="input mono" /><input name="village" required placeholder="Village *" class="input" /><input name="district" required value="Paschim Medinipur" class="input" /><select name="bloodGroup" class="input"><option>O+</option><option>A+</option><option>B+</option><option>AB+</option><option>O-</option></select><select name="willingBlood" class="input"><option value="Yes">Blood Donor: Yes</option><option value="No">Blood Donor: No</option></select><div class="span-2 flex justify-end gap-2"><button type="button" data-action="close-modal" class="btn btn-outline btn-sm">Cancel</button><button type="submit" class="btn btn-primary btn-sm">Add Member</button></div></form>`);
+      } else if (act === 'allow-mobile' || act === 'deny-mobile') {
+        if (!canManageAllowedList()) return;
+        const r = privateState.allowedList.find((x) => x.id === btn.getAttribute('data-id'));
+        if (r) { r.status = act === 'allow-mobile' ? 'ALLOWED' : 'DENIED'; r.approvedBy = auth.role; addAudit('ALLOWED_LIST', `${r.mobile} -> ${r.status}`); renderApp(); showToast(`Marked ${r.status}`); }
+      } else if (act === 'approve-app') {
+        if (!isAdmin()) return;
+        const idx = privateState.pendingApps.findIndex((x) => x.id === btn.getAttribute('data-id'));
+        if (idx !== -1) {
+          const app = privateState.pendingApps[idx];
+          const newId = `BNSS-2026-${String(privateState.members.length + 1).padStart(3, '0')}`;
+          const m = { ...app, id: newId, role: 'MEMBER', designation: 'Active Volunteer Member', branchId: 'BR-HQ', status: 'ACTIVE', joiningDate: new Date().toISOString().slice(0, 10), validUntil: '2028-12-31' };
+          privateState.members.push(m);
+          syncMemberToPublicViews(m);
+          privateState.pendingApps.splice(idx, 1);
+          addAudit('APPROVE_MEMBER', `Approved ${app.name} as ${newId}`);
+          renderApp(); showToast(`Approved as ${newId}`);
+        }
+      } else if (act === 'reject-app') {
+        if (!isAdmin()) return;
+        privateState.pendingApps = privateState.pendingApps.filter((x) => x.id !== btn.getAttribute('data-id'));
+        addAudit('REJECT_APP', 'Rejected pending application'); renderApp(); showToast('Application rejected', 'warn');
+      } else if (act === 'toggle-member-status') {
+        if (!isAdmin()) return;
+        const m = privateState.members.find((x) => x.id === btn.getAttribute('data-id'));
+        if (m) { m.status = m.status === 'ACTIVE' ? 'TERMINATED' : 'ACTIVE'; syncMemberToPublicViews(m); addAudit('MEMBER_STATUS', `${m.id} -> ${m.status}`); renderApp(); showToast(`${m.id} -> ${m.status}`); }
+      } else if (act === 'open-qr-studio') {
+        ui.selectedQrMemberId = btn.getAttribute('data-id'); ui.qrSubTab = btn.getAttribute('data-sub') || 'idcard'; ui.wsTab = 'qrcerts'; ui.drawerOpen = false; renderApp();
+      } else if (act === 'qr-subtab') { ui.qrSubTab = btn.getAttribute('data-sub'); renderApp(); }
+      else if (act === 'download-idcard-png') downloadIdCardPng(btn.getAttribute('data-id'));
+      else if (act === 'download-cert-png') downloadCertPng(btn.getAttribute('data-cert'));
+      else if (act === 'print-doc') printElementById(btn.getAttribute('data-target'));
+      else if (act === 'view-kyc') {
+        const k = mediaVault.get(btn.getAttribute('data-id'));
+        if (!k) return showToast('KYC PDF not in current session memory.', 'warn');
+        openModal(`<div class="flex justify-between items-center" style="border-bottom:1px solid var(--slate-200);padding-bottom:10px;margin-bottom:12px;"><strong>${escapeHtml(btn.getAttribute('data-title'))}</strong><button data-action="close-modal" class="btn btn-outline btn-sm">✕</button></div><iframe src="${k.dataUrl}" style="width:100%;height:420px;border:1px solid var(--slate-300);border-radius:10px;"></iframe>`);
+      } else if (act === 'filter-blood') { ui.bloodFilter = btn.getAttribute('data-group'); renderApp(); }
+      else if (act === 'open-blood-alert') {
+        const d = privateState.members.find((x) => x.id === btn.getAttribute('data-id'));
+        if (d) openModal(`<div class="flex justify-between items-center" style="border-bottom:1px solid var(--slate-200);padding-bottom:10px;margin-bottom:12px;"><h3 style="font-size:1.05rem;font-weight:800;color:var(--rose-700);">Emergency Blood Alert — ${escapeHtml(d.name)} (${escapeHtml(d.bloodGroup)})</h3><button data-action="close-modal" class="btn btn-outline btn-sm">✕</button></div><form id="form-send-blood-alert" data-id="${escapeHtml(d.id)}" class="stack-sm"><input name="hospital" required placeholder="Hospital / Blood Bank *" class="input" /><div class="grid g-2"><input name="when" type="datetime-local" required class="input" /><input name="units" type="number" min="1" value="1" required class="input" /></div><input name="contact" required maxlength="10" placeholder="Attendant Contact *" class="input mono" /><div class="flex justify-end gap-2"><button type="button" data-action="close-modal" class="btn btn-outline btn-sm">Cancel</button><button type="submit" class="btn btn-success btn-sm">Send WhatsApp Alert</button></div></form>`);
+      } else if (act === 'post-voucher') {
+        const v = privateState.vouchers.find((x) => x.id === btn.getAttribute('data-id'));
+        if (v) { v.status = 'POSTED'; v.approvedBy = auth.user?.name || auth.role; addAudit('POST_VOUCHER', v.voucherNo); renderApp(); showToast(`Posted ${v.voucherNo}`); }
+      } else if (act === 'reverse-voucher') {
+        const o = privateState.vouchers.find((x) => x.id === btn.getAttribute('data-id'));
+        if (o) {
+          privateState.vouchers.unshift({ id: 'VCH-' + Date.now(), voucherNo: 'REV-' + o.voucherNo, type: 'Journal', date: new Date().toISOString().slice(0, 10), narration: `Reversal of ${o.voucherNo}`, debitCode: o.creditCode, creditCode: o.debitCode, amountPaise: o.amountPaise, status: 'POSTED', createdBy: auth.user?.name || auth.role, approvedBy: auth.user?.name || auth.role });
+          addAudit('REVERSE_VOUCHER', o.voucherNo); renderApp(); showToast('Reversal entry posted');
+        }
+      } else if (act === 'crud-open') openCrudModal(btn.getAttribute('data-entity'), btn.getAttribute('data-mode'), btn.getAttribute('data-id') || '');
+      else if (act === 'crud-delete') {
+        if (!isAdmin()) return;
+        const entity = btn.getAttribute('data-entity'), id = btn.getAttribute('data-id'), label = btn.getAttribute('data-label');
+        openModal(`<div class="stack-sm"><h3 style="font-size:1.1rem;font-weight:800;color:var(--rose-700);">Confirm Deletion</h3><p>Delete <strong>${escapeHtml(label)}</strong>?</p><div class="flex justify-end gap-2"><button data-action="close-modal" class="btn btn-outline btn-sm">Cancel</button><button data-action="crud-confirm-delete" data-entity="${escapeHtml(entity)}" data-id="${escapeHtml(id)}" class="btn btn-danger btn-sm">Delete</button></div></div>`);
+      } else if (act === 'crud-confirm-delete') {
+        if (!isAdmin()) return;
+        const entity = btn.getAttribute('data-entity'), id = btn.getAttribute('data-id');
+        if (entity === 'project') publicState.projects = publicState.projects.filter((x) => x.id !== id);
+        else if (entity === 'beneficiary') privateState.beneficiaries = privateState.beneficiaries.filter((x) => x.id !== id);
+        else if (entity === 'meeting') privateState.meetings = privateState.meetings.filter((x) => x.id !== id);
+        else if (entity === 'resolution') privateState.resolutions = privateState.resolutions.filter((x) => x.id !== id);
+        else if (entity === 'compliance') privateState.compliance = privateState.compliance.filter((x) => x.id !== id);
+        else if (entity === 'asset') privateState.assets = privateState.assets.filter((x) => x.id !== id);
+        else if (entity === 'designation') privateState.designations = privateState.designations.filter((x) => x.id !== id);
+        addAudit('DELETE_' + entity.toUpperCase(), id); closeModal(); renderApp(); showToast('Record deleted');
+      } else if (act === 'test-live-api') {
+        try { await liveApiPost('health'); showToast('Live API Connected!'); } catch (err) { showToast(err.message, 'error'); }
+      } else if (act === 'export-members-csv') {
+        const rows = [['ID', 'Name', 'Designation', 'Mobile', 'District', 'Blood', 'Status'], ...privateState.members.map((m) => [m.id, m.name, m.designation, m.mobile, m.district, m.bloodGroup, m.status])];
+        const csv = rows.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n');
+        const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'bnss_members.csv'; a.click();
+        showToast('Exported bnss_members.csv');
+      } else if (act === 'export-audit-csv') {
+        const rows = [['Timestamp', 'Actor', 'Role', 'Action', 'Detail'], ...privateState.auditLogs.map((l) => [l.ts, l.actor, l.role, l.action, l.detail])];
+        const csv = rows.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n');
+        const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'bnss_audit_logs.csv'; a.click();
+        showToast('Exported bnss_audit_logs.csv');
+      }
+    });
+
+    document.addEventListener('change', (e) => {
+      const el = e.target, act = el.getAttribute('data-action');
+      if (act === 'switch-role') enterSandboxRole(el.value);
+      else if (act === 'switch-lang') { ui.lang = el.value; renderApp(); }
+      else if (act === 'select-qr-member') { ui.selectedQrMemberId = el.value; renderApp(); }
+      else if (act === 'change-member-desig') {
+        if (!isAdmin()) return;
+        const m = privateState.members.find((x) => x.id === el.getAttribute('data-id'));
+        if (m) { m.designation = el.value; syncMemberToPublicViews(m); addAudit('UPDATE_DESIG', `${m.id} -> ${m.designation}`); showToast('Designation updated'); }
+      } else if (act === 'stage-trust-logo') {
+        if (!isAdmin()) return;
+        const f = el.files?.[0];
+        if (!f) return;
+        const validType = /\.(png|jpg|jpeg|webp|svg)$/i.test(f.name) || ['image/png', 'image/jpeg', 'image/webp', 'image/svg+xml'].includes(f.type);
+        if (!validType) { el.value = ''; return showToast('Allowed formats: PNG, JPG, JPEG, WEBP, SVG only.', 'error'); }
+        if (f.size > 200 * 1024) { el.value = ''; return showToast('Logo must be ≤ 200 KB.', 'error'); }
+        const r = new FileReader();
+        r.onload = () => {
+          ui.stagedLogoDataUrl = r.result;
+          const prev = document.getElementById('logo-live-preview');
+          const msg = document.getElementById('logo-upload-msg');
+          if (prev) prev.innerHTML = `<img src="${r.result}" alt="Preview" style="width:76px;height:76px;object-fit:contain;" />`;
+          if (msg) msg.textContent = `✓ Staged ${f.name} (${(f.size / 1024).toFixed(1)} KB). Click "Upload & Apply Logo".`;
+        };
+        r.readAsDataURL(f);
+      } else if (act === 'cascade-state') {
+        const dists = Object.keys(INDIA_LOCATIONS[el.value] || {});
+        const dSel = document.getElementById('apply-district'), bSel = document.getElementById('apply-block');
+        if (dSel) dSel.innerHTML = dists.map((d) => `<option>${escapeHtml(d)}</option>`).join('');
+        if (bSel) bSel.innerHTML = ((INDIA_LOCATIONS[el.value] && INDIA_LOCATIONS[el.value][dists[0]]) || []).map((b) => `<option>${escapeHtml(b)}</option>`).join('');
+      } else if (act === 'cascade-district') {
+        const st = document.getElementById('apply-state')?.value || 'West Bengal';
+        const bSel = document.getElementById('apply-block');
+        if (bSel) bSel.innerHTML = ((INDIA_LOCATIONS[st] && INDIA_LOCATIONS[st][el.value]) || []).map((b) => `<option>${escapeHtml(b)}</option>`).join('');
+      } else if (act === 'validate-photo' || act === 'validate-edit-photo') {
+        const f = el.files?.[0], isEdit = act === 'validate-edit-photo';
+        const st = document.getElementById(isEdit ? 'edit-photo-status' : 'photo-upload-status');
+        if (!f) return;
+        if (!(f.type === 'image/jpeg' || /\.(jpg|jpeg)$/i.test(f.name))) { el.value = ''; if (st) st.textContent = '✕ Only JPG/JPEG allowed.'; return showToast('Photo must be JPG/JPEG.', 'error'); }
+        if (f.size > 50 * 1024) { el.value = ''; if (st) st.textContent = '✕ Exceeds 50 KB limit.'; return showToast('Photo must be ≤ 50 KB.', 'error'); }
+        const r = new FileReader();
+        r.onload = () => {
+          const id = 'PHO-' + Date.now();
+          mediaVault.set(id, { dataUrl: r.result });
+          if (isEdit) ui.editPhotoId = id; else ui.stagedPhotoId = id;
+          if (st) st.textContent = `✓ Accepted (${(f.size / 1024).toFixed(1)} KB)`;
+        };
+        r.readAsDataURL(f);
+      } else if (act === 'validate-kyc' || act === 'validate-edit-kyc') {
+        const f = el.files?.[0], isEdit = act === 'validate-edit-kyc';
+        const st = document.getElementById(isEdit ? 'edit-kyc-status' : 'kyc-upload-status');
+        if (!f) return;
+        if (!(f.type === 'application/pdf' || /\.pdf$/i.test(f.name))) { el.value = ''; if (st) st.textContent = '✕ Only PDF allowed.'; return showToast('KYC must be PDF.', 'error'); }
+        if (f.size > 300 * 1024) { el.value = ''; if (st) st.textContent = '✕ Exceeds 300 KB limit.'; return showToast('KYC PDF must be ≤ 300 KB.', 'error'); }
+        const r = new FileReader();
+        r.onload = () => {
+          const id = 'KYC-' + Date.now();
+          mediaVault.set(id, { dataUrl: r.result });
+          if (isEdit) { ui.editKycId = id; ui.editKycType = document.getElementById('edit-kyc-type')?.value || 'Aadhaar Card'; }
+          else { ui.stagedKycId = id; ui.stagedKycType = document.getElementById('select-kyc-type')?.value || 'Aadhaar Card'; }
+          if (st) st.textContent = `✓ Accepted (${(f.size / 1024).toFixed(1)} KB)`;
+        };
+        r.readAsDataURL(f);
+      }
+    });
+
+    document.addEventListener('input', (e) => {
+      const act = e.target.getAttribute('data-action');
+      if (act === 'member-search') { ui.memberSearch = e.target.value; renderApp(); const i = document.getElementById('member-search-input'); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }
+      else if (act === 'blood-search') { ui.bloodSearch = e.target.value; renderApp(); const i = document.getElementById('blood-search-input'); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }
+    });
+
+    document.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const form = e.target, fd = new FormData(form);
+
+      if (form.id === 'form-sandbox-login') { closeModal(); enterSandboxRole(String(fd.get('role'))); }
+      else if (form.id === 'form-live-login') {
+        deviceConfig.apiUrl = String(fd.get('apiUrl')).trim(); saveDeviceConfig();
+        try {
+          const res = await liveApiPost('login', { mobile: String(fd.get('mobile')).trim(), password: String(fd.get('password')) });
+          auth = { authenticated: true, token: res.token, role: res.user.role, user: res.user };
+          sessionStore.set(auth); privateState = buildSyntheticSandboxPrivateState();
+          closeModal(); startSessionTimer(); renderApp(); showToast('Signed in via Live API');
+        } catch (err) { showToast(err.message, 'error'); }
+      } else if (form.id === 'form-edit-full-member') {
+        if (!isAdmin()) return showToast('Restricted: Only ADMIN can edit member info.', 'error');
+        const id = form.getAttribute('data-id');
+        const m = privateState.members.find((x) => x.id === id);
+        if (!m) return;
+        const dob = String(fd.get('dob'));
+        const age = (Date.now() - new Date(dob).getTime()) / (365.25 * 24 * 3600 * 1000);
+        if (!Number.isFinite(age) || age < 18) return showToast('Member must be 18+ years old.', 'error');
+        Object.assign(m, {
+          name: String(fd.get('name')).trim(), guardian: String(fd.get('guardian')).trim(), dob,
+          gender: String(fd.get('gender')), mobile: String(fd.get('mobile')).trim(), email: String(fd.get('email')).trim(),
+          state: String(fd.get('state')).trim(), district: String(fd.get('district')).trim(), block: String(fd.get('block')).trim(),
+          village: String(fd.get('village')).trim(), postOffice: String(fd.get('postOffice')).trim(), policeStation: String(fd.get('policeStation')).trim(),
+          pin: String(fd.get('pin')).trim(), bloodGroup: String(fd.get('bloodGroup')), willingBlood: String(fd.get('willingBlood')),
+          occupation: String(fd.get('occupation') || '').trim(), education: String(fd.get('education') || '').trim(),
+          emergencyContact: String(fd.get('emergencyContact') || '').trim(), category: String(fd.get('category')),
+          designation: String(fd.get('designation')), branchId: String(fd.get('branchId')), status: String(fd.get('status')),
+          joiningDate: String(fd.get('joiningDate') || ''), validUntil: String(fd.get('validUntil') || ''),
+          photoId: ui.editPhotoId, kycId: ui.editKycId, kycType: ui.editKycType
+        });
+        syncMemberToPublicViews(m);
+        addAudit('EDIT_MEMBER_FULL', `Admin updated full profile of ${m.id} (${m.name})`);
+        closeModal(); renderApp(); showToast(`Updated all information for ${m.name}!`);
+      } else if (form.id === 'form-quick-add-member') {
+        if (!isAdmin()) return;
+        const newId = `BNSS-2026-${String(privateState.members.length + 1).padStart(3, '0')}`;
+        const m = {
+          id: newId, name: String(fd.get('name')).trim(), guardian: 'N/A', dob: '1990-01-01', gender: 'Male',
+          mobile: String(fd.get('mobile')).trim(), email: 'member@example.org', state: 'West Bengal', district: String(fd.get('district')).trim(),
+          block: 'Medinipur Sadar', village: String(fd.get('village')).trim(), postOffice: 'Local PO', policeStation: 'Local PS', pin: '721101',
+          bloodGroup: String(fd.get('bloodGroup')), willingBlood: String(fd.get('willingBlood')), occupation: '', education: '', emergencyContact: '',
+          category: 'General Member', role: 'MEMBER', designation: 'Active Volunteer Member', branchId: 'BR-HQ',
+          status: 'ACTIVE', joiningDate: new Date().toISOString().slice(0, 10), validUntil: '2028-12-31', photoId: null, kycId: null, kycType: 'Aadhaar Card'
+        };
+        privateState.members.push(m); syncMemberToPublicViews(m);
+        addAudit('QUICK_ADD_MEMBER', `${newId} (${m.name})`); closeModal(); renderApp(); showToast(`Added ${newId}`);
+      } else if (form.id === 'form-allotment-req') {
+        if (Number(fd.get('captcha')) !== ui.captchaA + ui.captchaB) { regenCaptcha(); renderApp(); return showToast('Wrong CAPTCHA', 'error'); }
+        regenCaptcha(); form.reset(); renderApp(); showToast('Allotment request submitted for leadership review!');
+      } else if (form.id === 'form-unlock-allowed') {
+        const mob = String(fd.get('mobile')).trim();
+        const ok = mob === '9000001122' || (privateState && privateState.allowedList.some((a) => a.mobile === mob && a.status === 'ALLOWED'));
+        if (!ok) return showToast('Mobile is not yet ALLOWED in Membership Allowed List.', 'error');
+        ui.unlockedAllowedMobile = mob; renderApp(); showToast('18+ Form Unlocked!');
+      } else if (form.id === 'form-full-membership') {
+        const age = (Date.now() - new Date(String(fd.get('dob'))).getTime()) / (365.25 * 24 * 3600 * 1000);
+        if (!Number.isFinite(age) || age < 18) return showToast('Applicant must be 18+ years old.', 'error');
+        if (!ui.stagedPhotoId || !ui.stagedKycId) return showToast('Upload valid Photo (≤50KB JPG) and KYC PDF (≤300KB).', 'error');
+        ui.unlockedAllowedMobile = null; ui.stagedPhotoId = null; ui.stagedKycId = null;
+        renderApp(); showToast('18+ Membership Application submitted!');
+      } else if (form.id === 'form-public-donate') {
+        const amt = toPaise(fd.get('amount')), pan = String(fd.get('pan') || '').trim().toUpperCase();
+        const recNo = `BNSS-REC-2026-${String(publicState.publicVerifyReceipts.length + 1).padStart(3, '0')}`;
+        const d = { receiptNo: recNo, donorName: String(fd.get('donorName')).trim(), amountPaise: amt, mode: String(fd.get('mode')), utr: String(fd.get('utr')).trim(), purpose: String(fd.get('purpose')), date: new Date().toISOString().slice(0, 10), is80g: publicState.org.is80gVerified && pan.length === 10 };
+        publicState.publicVerifyReceipts.unshift(d);
+        form.reset(); openReceiptModal(d);
+      } else if (form.id === 'form-verify-receipt') {
+        const q = String(fd.get('receiptNo')).trim().toUpperCase();
+        const f = publicState.publicVerifyReceipts.find((r) => r.receiptNo.toUpperCase() === q);
+        document.getElementById('verify-receipt-result').innerHTML = f ? `<div class="notice-box notice-green"><strong>✓ Authentic Receipt:</strong> ${escapeHtml(f.receiptNo)} • ${escapeHtml(f.donorName)} • <strong>${formatINR(f.amountPaise)}</strong> (${escapeHtml(f.date)})</div>` : `<div class="notice-box notice-red">✕ Receipt not found.</div>`;
+      } else if (form.id === 'form-verify-member') {
+        const q = String(fd.get('memberId')).trim().toUpperCase();
+        const m = publicState.publicVerifyMembers.find((x) => x.id.toUpperCase() === q);
+        const c = publicState.publicVerifyCerts.find((x) => x.certNo.toUpperCase() === q);
+        document.getElementById('verify-member-result').innerHTML = m ? `<div class="notice-box notice-green"><strong>✓ Verified Member (${escapeHtml(m.status)}):</strong> ${escapeHtml(m.name)} • ${escapeHtml(m.designation)} • Valid: ${escapeHtml(m.validUntil)}</div>` : c ? `<div class="notice-box notice-green"><strong>✓ Verified Certificate:</strong> ${escapeHtml(c.certNo)} • ${escapeHtml(c.memberName)} (${escapeHtml(c.certType)})</div>` : `<div class="notice-box notice-red">✕ ID / Certificate not found.</div>`;
+      } else if (form.id === 'form-direct-allow') {
+        const mob = String(fd.get('mobile')).trim();
+        privateState.allowedList.unshift({ id: 'ALW-' + Date.now(), name: String(fd.get('name')).trim(), district: String(fd.get('district')).trim(), block: String(fd.get('block')).trim(), village: String(fd.get('village')).trim(), mobile: mob, status: 'ALLOWED', approvedBy: auth.role, date: new Date().toISOString().slice(0, 10) });
+        addAudit('DIRECT_ALLOW', mob); renderApp(); showToast(`Allowed ${mob}`);
+      } else if (form.id === 'form-publish-news') {
+        publicState.news.unshift({ id: 'NWS-' + Date.now(), title: String(fd.get('title')).trim(), category: String(fd.get('category')), location: String(fd.get('location')).trim(), date: new Date().toISOString().slice(0, 10), summary: String(fd.get('summary')).trim(), author: auth.user?.name || auth.role });
+        addAudit('PUBLISH_NEWS', String(fd.get('title'))); form.reset(); showToast('Published to News Center!');
+      } else if (form.id === 'form-send-blood-alert') {
+        const d = privateState.members.find((x) => x.id === form.getAttribute('data-id'));
+        if (d) {
+          const hospital = String(fd.get('hospital')).trim(), when = String(fd.get('when')).replace('T', ' '), units = String(fd.get('units')), contact = String(fd.get('contact')).trim();
+          privateState.bloodAlerts.unshift({ id: 'BLD-' + Date.now(), donorName: d.name, bloodGroup: d.bloodGroup, hospital, when, units, contact, sentAt: new Date().toISOString().slice(0, 16).replace('T', ' ') });
+          addAudit('BLOOD_ALERT', `${d.name} (${d.bloodGroup})`); closeModal(); renderApp();
+          window.open(`https://wa.me/91${d.mobile}?text=${encodeURIComponent(`URGENT BNSS BLOOD ALERT: Dear ${d.name}, ${units} unit(s) of ${d.bloodGroup} needed at ${hospital} on ${when}. Contact: ${contact}`)}`, '_blank', 'noopener');
+        }
+      } else if (form.id === 'form-add-coa') {
+        const code = String(fd.get('code')).trim();
+        if (privateState.coa.some((c) => c.code === code)) return showToast('Code already exists', 'error');
+        privateState.coa.push({ code, name: String(fd.get('name')).trim(), type: String(fd.get('type')) });
+        addAudit('ADD_COA', code); renderApp(); showToast('Account Head added');
+      } else if (form.id === 'form-new-voucher') {
+        const dr = String(fd.get('debitCode')), cr = String(fd.get('creditCode'));
+        if (dr === cr) return showToast('Debit and Credit must differ', 'error');
+        privateState.vouchers.unshift({ id: 'VCH-' + Date.now(), voucherNo: 'JV-' + String(privateState.vouchers.length + 1).padStart(3, '0'), type: String(fd.get('type')), date: new Date().toISOString().slice(0, 10), narration: String(fd.get('narration')).trim(), debitCode: dr, creditCode: cr, amountPaise: toPaise(fd.get('amount')), status: 'DRAFT', createdBy: auth.user?.name || auth.role, approvedBy: '' });
+        addAudit('DRAFT_VOUCHER', String(fd.get('narration'))); renderApp(); showToast('Draft voucher saved');
+      } else if (form.id === 'form-org-settings') {
+        if (!isAdmin()) return;
+        publicState.org.name = String(fd.get('name')).trim(); publicState.org.regNo = String(fd.get('regNo')).trim(); publicState.org.pan = String(fd.get('pan')).trim().toUpperCase();
+        publicState.org.phone = String(fd.get('phone')).trim(); publicState.org.email = String(fd.get('email')).trim(); publicState.org.upiId = String(fd.get('upiId')).trim();
+        publicState.org.website = String(fd.get('website')).trim(); publicState.org.address = String(fd.get('address')).trim(); publicState.org.is80gVerified = Boolean(fd.get('is80gVerified'));
+        addAudit('ORG_UPDATE', 'Updated Organization Profile'); renderApp(); showToast('Organization Profile saved');
+      } else if (form.id === 'form-generate-cert') {
+        const m = privateState.members.find((x) => x.id === form.getAttribute('data-member-id'));
+        if (m) {
+          let cert = privateState.certificates.find((c) => c.certNo === ui.activeCertNo && c.memberId === m.id);
+          if (!cert) { cert = { certNo: `BNSS-CERT-2026-${String(privateState.certificates.length + 1).padStart(3, '0')}`, memberId: m.id, memberName: m.name, designation: m.designation, validUpto: m.validUntil }; privateState.certificates.unshift(cert); }
+          cert.certType = String(fd.get('certType')); cert.issueDate = String(fd.get('issueDate')); cert.signatory = String(fd.get('signatory')).trim(); cert.citation = String(fd.get('citation')).trim();
+          if (!publicState.publicVerifyCerts.some((x) => x.certNo === cert.certNo)) publicState.publicVerifyCerts.unshift({ certNo: cert.certNo, memberId: m.id, memberName: m.name, certType: cert.certType, validUpto: cert.validUpto });
+          addAudit('ISSUE_CERT', cert.certNo); renderApp(); showToast(`Registered ${cert.certNo}`);
+        }
+      } else if (form.id === 'form-api-config') {
+        deviceConfig.apiUrl = String(fd.get('apiUrl') || '').trim(); saveDeviceConfig(); showToast('Apps Script Endpoint saved on this device');
+      } else if (form.id === 'form-crud-submit') {
+        if (!isAdmin()) return;
+        const entity = form.getAttribute('data-entity'), mode = form.getAttribute('data-mode'), id = form.getAttribute('data-id');
+        if (entity === 'designation') {
+          if (mode === 'add') privateState.designations.push({ id: 'DES-' + Date.now(), title: String(fd.get('title')).trim(), tier: String(fd.get('tier')) });
+          else { const it = privateState.designations.find((x) => x.id === id); if (it) { it.title = String(fd.get('title')).trim(); it.tier = String(fd.get('tier')); } }
+        } else if (entity === 'branch') {
+          privateState.branches.push({ id: 'BR-' + Math.floor(100 + Math.random() * 900), name: String(fd.get('name')).trim(), level: String(fd.get('level')), parentId: 'BR-HQ' });
+        } else if (entity === 'project') {
+          const p = { title: String(fd.get('title')).trim(), category: String(fd.get('category')).trim(), location: String(fd.get('location')).trim(), budgetPaise: toPaise(fd.get('budget')), utilizedPaise: toPaise(fd.get('utilized')), targetBeneficiaries: 300, actualBeneficiaries: 80, description: String(fd.get('description')).trim(), status: 'ACTIVE' };
+          if (mode === 'add') publicState.projects.unshift({ id: 'PRJ-' + String(publicState.projects.length + 1).padStart(2, '0'), ...p });
+          else { const it = publicState.projects.find((x) => x.id === id); if (it) Object.assign(it, p); }
+        } else if (entity === 'beneficiary') {
+          const p = { name: String(fd.get('name')).trim(), area: String(fd.get('area')).trim(), category: String(fd.get('category')).trim(), status: String(fd.get('status')) };
+          if (mode === 'add') privateState.beneficiaries.unshift({ id: 'BEN-' + Date.now(), ...p });
+          else { const it = privateState.beneficiaries.find((x) => x.id === id); if (it) Object.assign(it, p); }
+        } else if (entity === 'meeting') {
+          const p = { title: String(fd.get('title')).trim(), date: String(fd.get('date')), venue: String(fd.get('venue')).trim(), attendees: 12, status: 'SCHEDULED' };
+          if (mode === 'add') privateState.meetings.unshift({ id: 'MTG-' + Date.now(), ...p });
+          else { const it = privateState.meetings.find((x) => x.id === id); if (it) Object.assign(it, p); }
+        } else if (entity === 'resolution') {
+          const p = { title: String(fd.get('title')).trim(), votesFor: Number(fd.get('votesFor')), votesAgainst: Number(fd.get('votesAgainst')), status: String(fd.get('status')) };
+          if (mode === 'add') privateState.resolutions.unshift({ id: 'RES-2026-' + (privateState.resolutions.length + 1), ...p });
+          else { const it = privateState.resolutions.find((x) => x.id === id); if (it) Object.assign(it, p); }
+        } else if (entity === 'compliance') {
+          const p = { title: String(fd.get('title')).trim(), regNo: String(fd.get('regNo')).trim(), dueDate: String(fd.get('dueDate')), status: 'ACTIVE' };
+          if (mode === 'add') privateState.compliance.unshift({ id: 'CMP-' + Date.now(), ...p });
+          else { const it = privateState.compliance.find((x) => x.id === id); if (it) Object.assign(it, p); }
+        } else if (entity === 'asset') {
+          const p = { name: String(fd.get('name')).trim(), category: String(fd.get('category')).trim(), valuePaise: toPaise(fd.get('value')), location: 'BR-HQ', status: 'IN_USE' };
+          if (mode === 'add') privateState.assets.unshift({ id: 'AST-' + Date.now(), ...p });
+          else { const it = privateState.assets.find((x) => x.id === id); if (it) Object.assign(it, p); }
+        }
+        addAudit(`${mode.toUpperCase()}_${entity.toUpperCase()}`, 'Saved record'); closeModal(); renderApp(); showToast('Saved!');
+      }
+    });
+
+    // =========================================================================
+    // 13. MAIN RENDER ENTRY POINT
+    // =========================================================================
+    function renderApp() {
+      document.getElementById('hdr-org-name').textContent = publicState.org.name;
+      document.getElementById('hdr-logo-box').innerHTML = renderTrustLogoHtml(38);
+
+      const badge = document.getElementById('hdr-mode-badge');
+      const modeBtn = document.getElementById('btn-mode-toggle');
+      const roleWrap = document.getElementById('sandbox-role-wrap');
+      if (deviceConfig.mode === 'LIVE') {
+        badge.textContent = 'LIVE ENCRYPTED API';
+        badge.className = 'badge badge-green';
+        modeBtn.textContent = 'Mode: Live API';
+        roleWrap.classList.add('hidden');
+      } else {
+        badge.textContent = 'SANDBOX DEMO';
+        badge.className = 'badge badge-amber';
+        modeBtn.textContent = 'Mode: Sandbox';
+        roleWrap.classList.remove('hidden');
+      }
+
+      const drawerBtn = document.getElementById('btn-mobile-drawer');
+      const authBtn = document.getElementById('btn-auth-action');
+      if (auth.authenticated) {
+        drawerBtn.classList.remove('hidden');
+        authBtn.textContent = 'Logout';
+        authBtn.setAttribute('data-action', 'logout');
+        authBtn.className = 'btn btn-dark btn-sm';
+      } else {
+        drawerBtn.classList.add('hidden');
+        authBtn.textContent = t('btn_login');
+        authBtn.setAttribute('data-action', 'open-login');
+        authBtn.className = 'btn btn-primary btn-sm';
+      }
+
+      updateTimerDisplay();
+      document.getElementById('app-root').innerHTML = auth.authenticated ? renderWorkspace() : renderPublicPortal();
+      document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.getAttribute('data-i18n')); });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      regenCaptcha();
+      if (auth.authenticated) {
+        if (!privateState) privateState = buildSyntheticSandboxPrivateState();
+        startSessionTimer();
+      }
+      renderApp();
+    });
+  </script>
+</body>
+</html>

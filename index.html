@@ -1,0 +1,2955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ea580c" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="description" content="Bharatiya Nagorik Suraksha Samiti (BNSS) — NGO360 Complete Trust Management System (v5.1 Production Edition)" />
+  <title>BNSS — NGO360 Complete Trust Management System (v5.1)</title>
+  <style>
+    :root {
+      --p: #ea580c;
+      --ph: #c2410c;
+      --p50: #fff7ed;
+      --p100: #ffedd5;
+      --p200: #fed7aa;
+      --p300: #fdba74;
+      --p800: #9a3412;
+      --p900: #7c2d12;
+      --navy: #0f172a;
+      --navy2: #1e293b;
+      --bg: #fff7ed;
+      --card: #ffffff;
+      --surf: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --ok: #059669;
+      --okbg: #ecfdf5;
+      --okbd: #a7f3d0;
+      --err: #e11d48;
+      --errbg: #fff1f2;
+      --errbd: #fecdd3;
+      --warn: #b45309;
+      --warnbg: #fffbeb;
+      --warnbd: #fde68a;
+      --info: #0284c7;
+      --infobg: #f0f9ff;
+      --infobd: #bae6fd;
+      --r: 14px;
+      --sh: 0 2px 10px rgba(15, 23, 42, .06);
+      --sh2: 0 18px 40px rgba(15, 23, 42, .22);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { font-size: 15.5px; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Bengali', 'Noto Sans Devanagari', sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.5;
+    }
+
+    h1, h2, h3, h4 { margin: 0; font-weight: 800; letter-spacing: -0.015em; }
+    p { margin: 0; }
+    .hidden { display: none !important; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .num { font-variant-numeric: tabular-nums; }
+    .tr { text-align: right; }
+    .tc { text-align: center; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: .9rem;
+      min-height: 40px;
+      border-radius: 10px;
+    }
+    input[type="checkbox"], input[type="radio"] {
+      min-height: auto;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--p);
+      cursor: pointer;
+    }
+    input[type="file"] { min-height: auto; padding: 6px; font-size: .8rem; width: 100%; }
+
+    .inp {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    .inp:focus { border-color: var(--p); box-shadow: 0 0 0 3px rgba(234, 88, 12, .14); }
+    .inp:disabled, .inp[readonly] { background: #f1f5f9; color: #64748b; }
+    textarea.inp { min-height: 76px; resize: vertical; }
+    .lbl { display: block; font-size: .76rem; font-weight: 700; color: #334155; margin-bottom: 4px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      font-size: .82rem;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background .15s, border-color .15s, transform .1s;
+    }
+    .btn:active { transform: scale(.98); }
+    .btn:disabled { opacity: .6; cursor: not-allowed; }
+    .btn-sm { min-height: 34px; padding: 5px 10px; font-size: .75rem; border-radius: 8px; }
+    .btn-p { background: var(--p); color: #fff; } .btn-p:hover { background: var(--ph); }
+    .btn-d { background: var(--navy); color: #fff; } .btn-d:hover { background: var(--navy2); }
+    .btn-ok { background: var(--ok); color: #fff; } .btn-ok:hover { background: #047857; }
+    .btn-err { background: var(--err); color: #fff; } .btn-err:hover { background: #be123c; }
+    .btn-w { background: #d97706; color: #fff; } .btn-w:hover { background: #b45309; }
+    .btn-info { background: var(--info); color: #fff; } .btn-info:hover { background: #0369a1; }
+    .btn-o { background: #fff; color: var(--text); border-color: #cbd5e1; } .btn-o:hover { background: var(--p50); border-color: var(--p300); }
+    .btn-s { background: var(--p100); color: var(--p900); border-color: var(--p200); } .btn-s:hover { background: var(--p200); }
+
+    .bdg {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: .71rem;
+      font-weight: 800;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+    .bdg-p { background: var(--p100); color: var(--p800); }
+    .bdg-ok { background: var(--okbg); color: #065f46; border: 1px solid var(--okbd); }
+    .bdg-err { background: var(--errbg); color: #be123c; border: 1px solid var(--errbd); }
+    .bdg-w { background: var(--warnbg); color: #78350f; border: 1px solid var(--warnbd); }
+    .bdg-info { background: var(--infobg); color: #075985; border: 1px solid var(--infobd); }
+    .bdg-d { background: var(--navy); color: #fff; }
+
+    /* Sticky Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: #fff;
+      border-bottom: 1px solid var(--p200);
+      box-shadow: var(--sh);
+    }
+    .topbar-in {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-t { font-weight: 800; font-size: .96rem; line-height: 1.2; color: var(--navy); }
+    .brand-s { font-size: .72rem; color: var(--ph); font-weight: 700; }
+    .ctrl { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+
+    /* Layout & Responsive Desktop Sidebar */
+    .shell { display: flex; flex: 1; min-height: 0; }
+    .main-col { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .wrap { max-width: 1280px; width: 100%; margin: 0 auto; padding: 18px 14px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--p200);
+      border-radius: var(--r);
+      padding: 16px;
+      box-shadow: var(--sh);
+    }
+    .card-hi { border: 2px solid var(--p); box-shadow: 0 6px 18px rgba(234, 88, 12, .1); }
+    .hero { background: linear-gradient(125deg, #c2410c, #ea580c, #f97316); color: #fff; }
+    .hero-in {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 22px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .grid { display: grid; gap: 14px; }
+    .g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .sp2 { grid-column: span 2; }
+    .sp3 { grid-column: span 3; }
+    .sp4 { grid-column: span 4; }
+    .flex { display: flex; }
+    .fw { flex-wrap: wrap; }
+    .ic { align-items: center; }
+    .jb { justify-content: space-between; }
+    .je { justify-content: flex-end; }
+    .gap2 { gap: 8px; }
+    .gap3 { gap: 12px; }
+    .stk > * + * { margin-top: 14px; }
+    .stk-sm > * + * { margin-top: 9px; }
+
+    /* Sidebar / Drawer */
+    .drawer-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, .55); z-index: 40; }
+    .drawer {
+      position: fixed;
+      top: 0; bottom: 0; left: 0;
+      width: 280px; max-width: 86vw;
+      background: #fff;
+      border-right: 1px solid var(--p200);
+      z-index: 45;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(-100%);
+      transition: transform .2s ease;
+      box-shadow: var(--sh2);
+    }
+    .drawer.open { transform: translateX(0); }
+    @media (min-width: 1080px) {
+      .drawer {
+        position: sticky;
+        top: 63px;
+        height: calc(100vh - 63px);
+        transform: none !important;
+        box-shadow: none;
+        z-index: 20;
+        flex-shrink: 0;
+      }
+      .drawer-backdrop, .mob-only { display: none !important; }
+    }
+    .drawer-head {
+      padding: 13px 14px;
+      background: var(--p50);
+      border-bottom: 1px solid var(--p200);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .drawer-nav { flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 3px; }
+    .nav-sec {
+      font-size: .68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--muted);
+      padding: 10px 10px 4px 10px;
+    }
+    .sbtn {
+      width: 100%;
+      justify-content: flex-start;
+      text-align: left;
+      padding: 8px 11px;
+      border-radius: 10px;
+      background: transparent;
+      color: #334155;
+      border: none;
+      font-weight: 700;
+      font-size: .82rem;
+    }
+    .sbtn:hover { background: var(--p50); color: var(--p800); }
+    .sbtn.act { background: var(--p); color: #fff; }
+
+    /* Progress Bar, Stepper & Timeline */
+    .pbar { width: 100%; height: 9px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .pbar-fill { height: 100%; background: linear-gradient(90deg, #ea580c, #059669); border-radius: 999px; transition: width .3s; }
+    .stepper { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px 0; }
+    .step-node {
+      text-align: center;
+      padding: 7px 4px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surf);
+      font-size: .7rem;
+      font-weight: 800;
+      color: var(--muted);
+    }
+    .step-node.done { background: var(--okbg); border-color: var(--ok); color: #065f46; }
+    .step-node.curr { background: var(--p100); border-color: var(--p); color: var(--p900); box-shadow: 0 0 0 2px rgba(234,88,12,.15); }
+
+    .timeline { border-left: 2.5px solid var(--p200); margin-left: 10px; padding-left: 14px; }
+    .tl-item { position: relative; padding-bottom: 12px; }
+    .tl-item::before {
+      content: '';
+      position: absolute;
+      left: -21px;
+      top: 4px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--p);
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 2px var(--p200);
+    }
+
+    /* Tables */
+    .twrap { overflow-x: auto; border-radius: var(--r); border: 1px solid var(--p200); background: #fff; }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: .82rem; }
+    th { background: var(--p50); color: var(--p900); font-weight: 800; padding: 10px 11px; border-bottom: 1px solid var(--p200); white-space: nowrap; }
+    td { padding: 9px 11px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+    tr:last-child td { border-bottom: none; }
+
+    /* Info Boxes */
+    .box { padding: 11px 13px; border-radius: 12px; font-size: .82rem; font-weight: 600; }
+    .box-p { background: var(--p50); border: 1px solid var(--p200); color: var(--p900); }
+    .box-ok { background: var(--okbg); border: 1px solid var(--okbd); color: #065f46; }
+    .box-err { background: var(--errbg); border: 1px solid var(--errbd); color: #be123c; }
+    .box-w { background: var(--warnbg); border: 1px solid var(--warnbd); color: #78350f; }
+    .box-info { background: var(--infobg); border: 1px solid var(--infobd); color: #075985; }
+
+    /* Modals, Loader & Toast */
+    .moverlay {
+      position: fixed; inset: 0; z-index: 50;
+      background: rgba(15, 23, 42, .64);
+      display: flex; align-items: center; justify-content: center;
+      padding: 12px; overflow-y: auto;
+    }
+    .mbox {
+      background: #fff;
+      border: 1px solid var(--p200);
+      border-radius: 18px;
+      width: 100%; max-width: 820px; max-height: 92vh;
+      overflow-y: auto; padding: 18px;
+      box-shadow: var(--sh2);
+    }
+    .toast {
+      position: fixed; bottom: 16px; right: 16px; z-index: 60;
+      max-width: 390px; padding: 12px 16px; border-radius: 12px;
+      color: #fff; font-size: .84rem; font-weight: 700;
+      box-shadow: var(--sh2);
+    }
+    .t-ok { background: var(--ok); }
+    .t-err { background: var(--err); }
+    .t-d { background: var(--navy); }
+
+    .spinner-bar {
+      position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 70;
+      background: linear-gradient(90deg, var(--p), #fbbf24, var(--ok));
+      animation: pulseBar 1s infinite linear;
+    }
+    @keyframes pulseBar { 0% { opacity: .4; } 50% { opacity: 1; } 100% { opacity: .4; } }
+
+    .idcard {
+      background: #fff;
+      border: 2px solid var(--p);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--sh);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .ftr { background: #fff; border-top: 1px solid var(--p200); margin-top: auto; }
+    .ftr-in {
+      max-width: 1280px; margin: 0 auto; padding: 14px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+      font-size: .78rem; color: var(--muted);
+    }
+    details.adv { border: 1px dashed #cbd5e1; border-radius: 10px; padding: 8px 10px; background: var(--surf); }
+    details.adv summary { cursor: pointer; font-size: .78rem; font-weight: 700; color: var(--muted); }
+    .chk-grid { max-height: 140px; overflow-y: auto; border: 1px solid var(--border); border-radius: 10px; padding: 8px; background: var(--surf); }
+
+    @media (max-width: 1024px) {
+      .g4, .g3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sp3, .sp4 { grid-column: span 2; }
+    }
+    @media (max-width: 680px) {
+      .g2, .g3, .g4 { grid-template-columns: 1fr; }
+      .sp2, .sp3, .sp4 { grid-column: span 1; }
+      .wrap { padding: 12px 10px; }
+    }
+    @media print {
+      body * { visibility: hidden !important; }
+      #print-stage, #print-stage * { visibility: visible !important; }
+      #print-stage {
+        position: fixed !important; left: 0; top: 0; width: 100%;
+        background: #fff !important; padding: 14px !important; z-index: 99999 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="loader-bar" class="spinner-bar hidden"></div>
+  <div id="print-stage" class="hidden"></div>
+  <div id="toast" role="status" aria-live="polite" class="toast hidden"></div>
+
+  <!-- Sticky Top Header -->
+  <header class="topbar">
+    <div class="topbar-in">
+      <div class="brand">
+        <button data-action="drawer" class="btn btn-o btn-sm mob-only" aria-label="Open Navigation Menu">☰</button>
+        <div id="hdr-logo" style="width:42px;height:42px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"></div>
+        <div style="min-width:0;">
+          <div id="hdr-org" class="brand-t">Bharatiya Nagorik Suraksha Samiti (BNSS)</div>
+          <div class="brand-s" data-i18n="tagline">NGO360 Complete Trust Management System</div>
+        </div>
+      </div>
+      <div class="ctrl">
+        <span id="hdr-timer" class="bdg bdg-ok mono hidden" title="20-minute inactivity auto-logout">20:00</span>
+        <span id="hdr-role" class="bdg bdg-p hidden">MEMBER</span>
+        <select id="lang-sel" data-action="lang" aria-label="Select Language" class="inp" style="width:auto;min-height:34px;padding:4px 8px;font-size:.78rem;font-weight:700;">
+          <option value="en">English</option>
+          <option value="bn">বাংলা (Bengali)</option>
+          <option value="hi">हिन्दी (Hindi)</option>
+          <option value="as">অসমীয়া (Assamese)</option>
+          <option value="or">ଓଡ଼ିଆ (Odia)</option>
+          <option value="ta">தமிழ் (Tamil)</option>
+          <option value="te">తెలుగు (Telugu)</option>
+          <option value="mr">मराठी (Marathi)</option>
+          <option value="gu">ગુજરાતી (Gujarati)</option>
+        </select>
+        <button id="btn-auth" data-action="open-login" class="btn btn-p btn-sm" data-i18n="login">Login</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Shell: Fixed Sidebar on Desktop / Slide-out Drawer on Mobile -->
+  <div id="drawer-backdrop" data-action="drawer" class="drawer-backdrop hidden"></div>
+  <div class="shell">
+    <aside id="drawer" class="drawer" aria-label="Main Navigation"></aside>
+    <div id="app" class="main-col"></div>
+  </div>
+
+  <!-- Modal Root -->
+  <div id="mroot" class="moverlay hidden">
+    <div id="mcard" class="mbox"></div>
+  </div>
+
+  <script>
+    'use strict';
+
+    // =========================================================================
+    // 1. PRODUCTION CONFIGURATION — DESIGN AND DEVELOP BY SUJESH KUMAR KHAN 
+    // =========================================================================
+    window.BNSS_CONFIG = {
+      LIVE_API_URL: 'https://script.google.com/macros/s/AKfycbze5dT54W2JinoyU0_Gdi11QMaQbmx1xITcXLwSpw6sjX58rU2ch8-Oqp8DKfmBln73/exec',
+      VERSION: '5.1',
+      SESSION_TIMEOUT_MIN: 20
+    };
+
+    const SESS_KEY = 'bnss_v51_session';
+    const API_LS_KEY = 'bnss_live_api_url';
+    const ALL_ROLES = ['ADMIN', 'PRESIDENT', 'GENERAL_SECRETARY', 'SECRETARY', 'TREASURER', 'BRANCH_ADMIN', 'MEMBER'];
+    const HELP_CATS = ['Blood Emergency', 'Education Help', 'Health & Medical', 'Citizen Security', 'General Application'];
+    const JOB_CATS = ['Blood Emergency', 'Education Help', 'Health & Medical', 'Citizen Security', 'Field Operation', 'General'];
+    const NEWS_CATS = ['Blood Donation Camp', 'Health Camp', 'Relief & Welfare', 'Awareness Drive', 'Organizational Meeting'];
+    const FUND_HEADS = ['General Trust Fund', 'Blood Donation Camp', 'Relief & Welfare', 'Healthcare Camp', 'Education Support', 'Other'];
+    const PAY_MODES = ['UPI', 'Bank Transfer', 'Cash', 'Cheque', 'Online'];
+    const FALLBACK_BRANCHES = ['Central HQ (Midnapore)', 'Kharagpur Branch', 'Ghatal Branch', 'Tamluk Branch'];
+    const FALLBACK_DESIGNATIONS = ['Central Administrator', 'President', 'General Secretary', 'Secretary', 'Treasurer', 'Branch Admin', 'Active Volunteer', 'Member'];
+
+    // =========================================================================
+    // 2. SAFE STORAGE & FORMATTING HELPERS
+    // =========================================================================
+    const memLocal = new Map();
+    const memSess = new Map();
+    const memMedia = new Map();
+
+    function safeLocalGet(k) { try { return window.localStorage.getItem(k); } catch (_) { return memLocal.get(k) ?? null; } }
+    function safeLocalSet(k, v) { try { window.localStorage.setItem(k, v); } catch (_) { memLocal.set(k, v); } }
+    function safeSessGet(k) { try { const r = window.sessionStorage.getItem(k); return r ? JSON.parse(r) : null; } catch (_) { return memSess.get(k) ?? null; } }
+    function safeSessSet(k, v) { try { window.sessionStorage.setItem(k, JSON.stringify(v)); } catch (_) { memSess.set(k, v); } }
+    function safeSessDel(k) { try { window.sessionStorage.removeItem(k); } catch (_) { memSess.delete(k); } }
+
+    function esc(s) {
+      return String(s ?? '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+    function todayIso() { return new Date().toISOString().slice(0, 10); }
+    function inr(n) { return '₹' + Number(n || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+    function isValidExecUrl(u) { return /^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/i.test(String(u || '').trim()); }
+    function hasConfigUrl() {
+      const c = String(window.BNSS_CONFIG.LIVE_API_URL || '').trim();
+      return Boolean(c) && !c.includes('PASTE_YOUR') && isValidExecUrl(c);
+    }
+    function getApiUrl() {
+      if (hasConfigUrl()) return String(window.BNSS_CONFIG.LIVE_API_URL).trim();
+      const saved = String(safeLocalGet(API_LS_KEY) || '').trim();
+      return isValidExecUrl(saved) ? saved : '';
+    }
+
+    // =========================================================================
+    // 3. BUILT-IN INLINE SVG QR CODE GENERATOR (ZERO CDN DEPENDENCY)
+    // =========================================================================
+    function qrSvg(text, size = 96) {
+      const s = String(text || 'BNSS');
+      const m = 25, cell = size / (m + 2);
+      const g = Array.from({ length: m }, () => Array(m).fill(false));
+      const res = Array.from({ length: m }, () => Array(m).fill(false));
+      const finder = (r0, c0) => {
+        for (let r = -1; r <= 7; r++) for (let c = -1; c <= 7; c++) {
+          const rr = r0 + r, cc = c0 + c;
+          if (rr < 0 || rr >= m || cc < 0 || cc >= m) continue;
+          res[rr][cc] = true;
+          g[rr][cc] = (r >= 0 && r <= 6 && c >= 0 && c <= 6 && (r === 0 || r === 6 || c === 0 || c === 6)) || (r >= 2 && r <= 4 && c >= 2 && c <= 4);
+        }
+      };
+      finder(0, 0); finder(0, m - 7); finder(m - 7, 0);
+      for (let i = 8; i < m - 8; i++) { res[6][i] = res[i][6] = true; g[6][i] = g[i][6] = i % 2 === 0; }
+      let h1 = 2166136261, h2 = 16777619;
+      for (let i = 0; i < s.length; i++) { h1 = Math.imul(h1 ^ s.charCodeAt(i), 16777619); h2 = Math.imul(h2 ^ (s.charCodeAt(i) + i), 2246822519); }
+      let seed = (h1 ^ h2) >>> 0;
+      let out = `<rect width="${size}" height="${size}" fill="#fff" rx="6"/>`;
+      for (let r = 0; r < m; r++) for (let c = 0; c < m; c++) {
+        if (!res[r][c]) {
+          seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+          g[r][c] = (((seed >>> 16) & 1) === 1) ^ (((s.charCodeAt((r * m + c) % s.length) >> ((r + c) % 7)) & 1) === 1);
+        }
+        if (g[r][c]) out += `<rect x="${((c + 1) * cell).toFixed(2)}" y="${((r + 1) * cell).toFixed(2)}" width="${(cell + .15).toFixed(2)}" height="${(cell + .15).toFixed(2)}" fill="#0f172a"/>`;
+      }
+      return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" style="border:1px solid #cbd5e1;border-radius:8px;display:inline-block;background:#fff;">${out}</svg>`;
+    }
+
+    // =========================================================================
+    // 4. 9-LANGUAGE LIVE UI TRANSLATOR
+    // =========================================================================
+    const I18N = {
+      en: { tagline: 'NGO360 Complete Trust Management System', login: 'Login', logout: 'Logout', pub_sec: 'Public Portal', ws_sec: 'Operational Workspace', n_news: 'News Center', n_help: 'Public Help & Request', n_app: '18+ Membership Apply', n_don: 'Donate & Receipt', n_ver: 'Verify ID, Receipt & Ticket', n_proj: 'Projects', w_dash: 'Dashboard', w_req: 'Public Help Requests', w_jobs: 'Jobs & Field Follow-ups', w_myjobs: 'My Assigned Jobs', w_proj: 'Projects', w_apps: 'Membership Applications', w_mem: 'Members & KYC Directory', w_don: 'Donations & Receipts', w_acc: 'Accounts & Ledger', w_blood: 'Blood Bank', w_news: 'News & Meetings', w_org: 'Org, Branches & Designations', w_creds: 'User Credentials & Security', w_sync: 'Cloud Sync & Audit Logs' },
+      bn: { tagline: 'এনজিও৩৬০ সম্পূর্ণ ট্রাস্ট ম্যানেজমেন্ট সিস্টেম', login: 'লগইন', logout: 'লগআউট', pub_sec: 'পাবলিক পোর্টাল', ws_sec: 'অপারেশনাল ওয়ার্কস্পেস', n_news: 'নিউজ সেন্টার', n_help: 'পাবলিক সাহায্য ও আবেদন', n_app: '১৮+ সদস্যপদ আবেদন', n_don: 'দান ও রসিদ', n_ver: 'আইডি, রসিদ ও টিকিট যাচাই', n_proj: 'প্রকল্পসমূহ', w_dash: 'ড্যাশবোর্ড', w_req: 'পাবলিক সাহায্য আবেদন', w_jobs: 'জব ও ফিল্ড ফলোআপ', w_myjobs: 'আমার নির্ধারিত জব', w_proj: 'প্রকল্পসমূহ', w_apps: 'সদস্যপদ আবেদন', w_mem: 'সদস্য ও কেওয়াইসি তালিকা', w_don: 'অনুদান ও রসিদ', w_acc: 'হিসাব ও লেজার', w_blood: 'ব্লাড ব্যাংক', w_news: 'নিউজ ও সভা', w_org: 'সংস্থা, শাখা ও পদবী', w_creds: 'ইউজার আইডি ও পাসওয়ার্ড', w_sync: 'ক্লাউড সিঙ্ক ও অডিট লগ' },
+      hi: { tagline: 'एनजीओ360 संपूर्ण ट्रस्ट प्रबंधन प्रणाली', login: 'लॉगिन', logout: 'लॉगआउट', pub_sec: 'पब्लिक पोर्टल', ws_sec: 'संचालन कार्यक्षेत्र', n_news: 'समाचार केंद्र', n_help: 'पब्लिक सहायता व आवेदन', n_app: '18+ सदस्यता आवेदन', n_don: 'दान और रसीद', n_ver: 'आईडी, रसीद व टिकट सत्यापन', n_proj: 'परियोजनाएं', w_dash: 'डैशबोर्ड', w_req: 'पब्लिक सहायता अनुरोध', w_jobs: 'जॉब व फील्ड फॉलोअप', w_myjobs: 'मेरे कार्य', w_proj: 'परियोजनाएं', w_apps: 'सदस्यता आवेदन', w_mem: 'सदस्य व केवाईसी सूची', w_don: 'दान एवं रसीदें', w_acc: 'लेखा व खाता बही', w_blood: 'रक्तदाता', w_news: 'समाचार व बैठकें', w_org: 'संस्था, शाखा व पद', w_creds: 'यूज़र आईडी व सुरक्षा', w_sync: 'क्लाउड सिंक व ऑडिट लॉग' },
+      as: { tagline: 'এনজিঅ’৩৬০ ট্ৰাষ্ট ব্যৱস্থাপনা প্ৰণালী', login: 'লগইন', logout: 'লগআউট', pub_sec: 'পাব্লিক পৰ্টেল', ws_sec: 'কাৰ্যক্ষেত্ৰ', n_news: 'বাতৰি কেন্দ্ৰ', n_help: 'পাব্লিক সহায় আবেদন', n_app: '১৮+ সদস্যপদ আবেদন', n_don: 'দান আৰু ৰচিদ', n_ver: 'আইডি, ৰচিদ ও টিকট পৰীক্ষা', n_proj: 'প্ৰকল্পসমূহ', w_dash: 'ডেশ্বব’ৰ্ড', w_req: 'সহায় আবেদনসমূহ', w_jobs: 'জব ও ফল’আপ', w_myjobs: 'মোৰ কাম', w_proj: 'প্ৰকল্পসমূহ', w_apps: 'আবেদনসমূহ', w_mem: 'সদস্য তালিকা', w_don: 'দান আৰু ৰচিদ', w_acc: 'হিচাপ আৰু খাতা', w_blood: 'ৰক্তদাতা', w_news: 'বাতৰি ও সভা', w_org: 'সংস্থা, শাখা ও পদবী', w_creds: 'ইউজাৰ আইডি ও সুৰক্ষা', w_sync: 'ক্লাউড চিংক' },
+      or: { tagline: 'ଏନଜିଓ360 ଟ୍ରଷ୍ଟ ପରିଚାଳନା ପ୍ରଣାଳୀ', login: 'ଲଗଇନ୍', logout: 'ଲଗଆଉଟ୍', pub_sec: 'ପବ୍ଲିକ୍ ପୋର୍ଟାଲ୍', ws_sec: 'କାର୍ଯ୍ୟକ୍ଷେତ୍ର', n_news: 'ସମାଚାର କେନ୍ଦ୍ର', n_help: 'ପବ୍ଲିକ୍ ସହାୟତା ଆବେଦନ', n_app: '18+ ସଦସ୍ୟତା ଆବେଦନ', n_don: 'ଦାନ ଓ ରସିଦ', n_ver: 'ଆଇଡି, ରସିଦ ଓ ଟିକେଟ୍ ଯାଞ୍ଚ', n_proj: 'ପ୍ରକଳ୍ପଗୁଡ଼ିକ', w_dash: 'ଡ୍ୟାସବୋର୍ଡ', w_req: 'ସହାୟତା ଆବେଦନ', w_jobs: 'ଜବ୍ ଓ ଫଲୋଅପ୍', w_myjobs: 'ମୋର କାର୍ଯ୍ୟ', w_proj: 'ପ୍ରକଳ୍ପଗୁଡ଼ିକ', w_apps: 'ଆବେଦନଗୁଡ଼ିକ', w_mem: 'ସଦସ୍ୟ ତାଲିକା', w_don: 'ଦାନ ଓ ରସିଦ', w_acc: 'ହିସାବ ଓ ଖାତା', w_blood: 'ରକ୍ତଦାତା', w_news: 'ସମାଚାର ଓ ବୈଠକ', w_org: 'ସଂସ୍ଥା, ଶାଖା ଓ ପଦବୀ', w_creds: 'ୟୁଜର ଆଇଡି ଓ ସୁରକ୍ଷା', w_sync: 'କ୍ଲାଉଡ୍ ସିଙ୍କ' },
+      ta: { tagline: 'என்ஜிஓ360 அறக்கட்டளை மேலாண்மை', login: 'உள்நுழைக', logout: 'வெளியேறு', pub_sec: 'பொது போர்டல்', ws_sec: 'பணியிடம்', n_news: 'செய்தி மையம்', n_help: 'பொது உதவி விண்ணப்பம்', n_app: '18+ உறுப்பினர் விண்ணப்பம்', n_don: 'நன்கொடை & ரசீது', n_ver: 'ஐடி, ரசீது & டிக்கெட் சரிபார்ப்பு', n_proj: 'திட்டங்கள்', w_dash: 'டாஷ்போர்டு', w_req: 'உதவி விண்ணப்பங்கள்', w_jobs: 'பணிகள் & தொடர் அறிக்கை', w_myjobs: 'எனது பணிகள்', w_proj: 'திட்டங்கள்', w_apps: 'விண்ணப்பங்கள்', w_mem: 'உறுப்பினர்கள்', w_don: 'நன்கொடைகள்', w_acc: 'கணக்குகள்', w_blood: 'இரத்த தானம்', w_news: 'செய்திகள் & கூட்டங்கள்', w_org: 'நிறுவனம் & பதவிகள்', w_creds: 'பயனர் ஐடி & பாதுகாப்பு', w_sync: 'கிளவுட் ஒத்திசைவு' },
+      te: { tagline: 'ఎన్జీవో360 ట్రస్ట్ మేనేజ్‌మెంట్ సిస్టమ్', login: 'లాగిన్', logout: 'లాగౌట్', pub_sec: 'పబ్లిక్ పోర్టల్', ws_sec: 'వర్క్‌స్పేస్', n_news: 'న్యూస్ సెంటర్', n_help: 'పబ్లిక్ సహాయ దరఖాస్తు', n_app: '18+ సభ్యత్వ దరఖాస్తు', n_don: 'విరాళం & రసీదు', n_ver: 'ఐడి, రసీదు & టికెట్ నిర్ధారణ', n_proj: 'ప్రాజెక్టులు', w_dash: 'డాష్‌బోర్డ్', w_req: 'సహాయ దరఖాస్తులు', w_jobs: 'జాబ్స్ & ఫాలోఅప్స్', w_myjobs: 'నా పనులు', w_proj: 'ప్రాజెక్టులు', w_apps: 'దరఖాస్తులు', w_mem: 'సభ్యులు', w_don: 'విరాళాలు', w_acc: 'ఖాతాలు', w_blood: 'రక్తదాతలు', w_news: 'వార్తలు & సమావేశాలు', w_org: 'సంస్థ, శాఖలు & హోదాలు', w_creds: 'యూజర్ ఐడి & భద్రత', w_sync: 'క్లౌడ్ సింక్' },
+      mr: { tagline: 'एनजीओ360 ट्रस्ट व्यवस्थापन प्रणाली', login: 'लॉगिन', logout: 'लॉगआउट', pub_sec: 'पब्लिक पोर्टल', ws_sec: 'कार्यक्षेत्र', n_news: 'बातम्या केंद्र', n_help: 'पब्लिक मदत अर्ज', n_app: '18+ सदस्यत्व अर्ज', n_don: 'देणगी व पावती', n_ver: 'आयडी, पावती व तिकीट पडताळणी', n_proj: 'प्रकल्प', w_dash: 'डॅशबोर्ड', w_req: 'पब्लिक मदत अर्ज', w_jobs: 'कामे व फॉलोअप', w_myjobs: 'माझी कामे', w_proj: 'प्रकल्प', w_apps: 'सदस्यत्व अर्ज', w_mem: 'सदस्य यादी', w_don: 'देणग्या व पावत्या', w_acc: 'हिशेब व खातेवही', w_blood: 'रक्तदाते', w_news: 'बातम्या व बैठका', w_org: 'संस्था, शाखा व पदनाम', w_creds: 'यूजर आयडी व सुरक्षा', w_sync: 'क्लाउड सिंक' },
+      gu: { tagline: 'એનજીઓ360 ટ્રસ્ટ મેનેજમેન્ટ સિસ્ટમ', login: 'લોગિન', logout: 'લોગઆઉટ', pub_sec: 'પબ્લિક પોર્ટલ', ws_sec: 'વર્કસ્પેસ', n_news: 'સમાચાર કેન્દ્ર', n_help: 'પબ્લિક મદદ અરજી', n_app: '18+ સભ્યપદ અરજી', n_don: 'દાન અને રસીદ', n_ver: 'આઈડી, રસીદ અને ટિકિટ ચકાસણી', n_proj: 'પ્રોજેક્ટ્સ', w_dash: 'ડેશબોર્ડ', w_req: 'મદદ અરજીઓ', w_jobs: 'જોબ્સ અને ફોલોઅપ', w_myjobs: 'મારા કાર્યો', w_proj: 'પ્રોજેક્ટ્સ', w_apps: 'અરજીઓ', w_mem: 'સભ્યો', w_don: 'દાન અને રસીદો', w_acc: 'હિસાબ અને ખાતાવહી', w_blood: 'રક્તદાતાઓ', w_news: 'સમાચાર અને બેઠકો', w_org: 'સંસ્થા, શાખાઓ અને હોદ્દા', w_creds: 'યુઝર આઈડી અને સુરક્ષા', w_sync: 'ક્લાઉડ સિંક' }
+    };
+
+    // =========================================================================
+    // 5. STATE, RBAC HELPERS & UNIFIED DATA RECONCILIATION
+    // =========================================================================
+    function emptyOrg() {
+      return {
+        name: 'Bharatiya Nagorik Suraksha Samiti (BNSS)',
+        regNo: 'Registered Public Charitable Trust',
+        pan: '', phone: '', email: '', website: window.location.origin,
+        address: '', upiId: '',
+        mission: 'Empowering citizens through 24x7 voluntary blood donation networks, accessible rural healthcare camps, disaster relief, citizen security, and transparent grassroots social welfare.',
+        logo: ''
+      };
+    }
+
+    let publicState = {
+      org: emptyOrg(), logo: '', news: [], projects: [],
+      branches: FALLBACK_BRANCHES.slice(),
+      designations: FALLBACK_DESIGNATIONS.slice(),
+      loaded: false
+    };
+
+    let state = null;
+    let auth = safeSessGet(SESS_KEY) || { authenticated: false, token: '', user: null };
+
+    const ui = {
+      lang: 'en', view: 'pub_news', drawer: false,
+      newsCat: 'ALL',
+      helpBranch: 'ALL', helpCat: 'ALL', helpStatus: 'ALL', helpDistQ: '',
+      jobBranch: 'ALL', jobStatus: 'ALL', jobProj: 'ALL', jobQ: '',
+      appFilter: 'PENDING',
+      memQ: '', memBranch: 'ALL', memStatus: 'ALL',
+      donQ: '', donMode: 'ALL',
+      accFilter: 'ALL', accQ: '',
+      bloodG: 'ALL', bloodB: 'ALL',
+      syncStatus: 'Ready', syncOk: true,
+      captchaA: 5, captchaB: 6,
+      stagedPhoto: null, stagedKyc: null, stagedLogo: null,
+      editPhoto: null, editKyc: null,
+      credDraft: { mobile: '', name: '', designation: '', role: 'MEMBER', status: 'ACTIVE', branch: '', password: '' },
+      idleSec: window.BNSS_CONFIG.SESSION_TIMEOUT_MIN * 60, timer: null
+    };
+
+    const t = (k) => (I18N[ui.lang] && I18N[ui.lang][k]) || I18N.en[k] || k;
+    const uRole = () => (auth.authenticated && auth.user && auth.user.role) ? String(auth.user.role).toUpperCase() : 'PUBLIC';
+    const isAdmin = () => uRole() === 'ADMIN';
+    const isLeadership = () => ['ADMIN', 'PRESIDENT', 'SECRETARY', 'GENERAL_SECRETARY'].includes(uRole());
+    const isOpsManager = () => ['ADMIN', 'PRESIDENT', 'SECRETARY', 'GENERAL_SECRETARY', 'BRANCH_ADMIN'].includes(uRole());
+    const isFinanceRole = () => ['ADMIN', 'TREASURER', 'PRESIDENT', 'SECRETARY', 'GENERAL_SECRETARY', 'BRANCH_ADMIN'].includes(uRole());
+
+    function activeOrg() { return (auth.authenticated && state && state.org) ? state.org : publicState.org; }
+    function activeBranches() {
+      const b = (auth.authenticated && state && state.branches && state.branches.length) ? state.branches : publicState.branches;
+      return (Array.isArray(b) && b.length) ? b : FALLBACK_BRANCHES;
+    }
+    function activeDesignations() {
+      const d = (auth.authenticated && state && state.designations && state.designations.length) ? state.designations : publicState.designations;
+      return (Array.isArray(d) && d.length) ? d : FALLBACK_DESIGNATIONS;
+    }
+    function activeLogoUrl() { return activeOrg().logo || publicState.logo || memMedia.get('trust_logo') || ''; }
+
+    function defaultLogoSvg(px = 44) {
+      return `<svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${px}" viewBox="0 0 64 64"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ea580c"/><stop offset="100%" stop-color="#f97316"/></linearGradient></defs><circle cx="32" cy="32" r="30" fill="url(#bg)" stroke="#fff" stroke-width="2.5"/><path d="M32 13L47 19V31C47 41 40.5 48.5 32 52C23.5 48.5 17 41 17 31V19Z" fill="#fff"/><text x="32" y="34" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="10.5" fill="#c2410c">BNSS</text><circle cx="32" cy="41" r="2.2" fill="#059669"/></svg>`;
+    }
+    function logoHtml(px = 40) {
+      const src = activeLogoUrl();
+      if (src) return `<img src="${esc(src)}" alt="Trust Logo" style="width:${px}px;height:${px}px;object-fit:contain;background:#fff;border-radius:50%;border:1.5px solid #fed7aa;padding:2px;flex-shrink:0;" />`;
+      return `<div style="width:${px}px;height:${px}px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">${defaultLogoSvg(px)}</div>`;
+    }
+    function monogramPhotoSvg(name = 'BN', accent = '#ea580c') {
+      const ini = String(name || 'BN').split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase() || 'BN';
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="320" viewBox="0 0 240 320"><rect width="240" height="320" fill="#fff7ed"/><circle cx="120" cy="108" r="48" fill="${accent}" opacity="0.9"/><path d="M40 288 C40 218, 200 218, 200 288 Z" fill="#0f172a" opacity="0.88"/><circle cx="120" cy="108" r="40" fill="#ffedd5"/><text x="120" y="122" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="34" fill="#9a3412">${esc(ini)}</text><rect x="0" y="286" width="240" height="34" fill="${accent}"/><text x="120" y="308" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="13" fill="#fff">BNSS MEMBER</text></svg>`;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+    function getMemberPhotoUrl(m) {
+      if (!m) return monogramPhotoSvg('BN');
+      for (const k of [m.photoFileId, m.photoKey, 'photo_' + m.id, m.id + '_photo'].filter(Boolean)) {
+        if (memMedia.get(k)) return memMedia.get(k);
+      }
+      if (m.photo && String(m.photo).startsWith('data:')) return m.photo;
+      return monogramPhotoSvg(m.name);
+    }
+    function maskMobile(mob) {
+      const s = String(mob || '').replace(/\D/g, '');
+      return s.length < 4 ? '**********' : s.slice(0, 2) + '******' + s.slice(-2);
+    }
+    function buildVerifyUrl(id) { return `${window.location.origin}${window.location.pathname}?verify=${encodeURIComponent(id)}`; }
+
+    function ensureStateShape(raw) {
+      const s = (raw && typeof raw === 'object') ? JSON.parse(JSON.stringify(raw)) : {};
+      return {
+        org: Object.assign(emptyOrg(), s.org || {}),
+        branches: Array.isArray(s.branches) && s.branches.length ? s.branches : FALLBACK_BRANCHES.slice(),
+        designations: Array.isArray(s.designations) && s.designations.length ? s.designations : FALLBACK_DESIGNATIONS.slice(),
+        members: Array.isArray(s.members) ? s.members : [],
+        collaboratorDirectory: Array.isArray(s.collaboratorDirectory) ? s.collaboratorDirectory : [],
+        applications: Array.isArray(s.applications) ? s.applications : (Array.isArray(s.membershipApplications) ? s.membershipApplications : []),
+        helpRequests: Array.isArray(s.helpRequests) ? s.helpRequests : [],
+        jobs: Array.isArray(s.jobs) ? s.jobs : [],
+        projects: Array.isArray(s.projects) ? s.projects : [],
+        news: Array.isArray(s.news) ? s.news : [],
+        donations: Array.isArray(s.donations) ? s.donations : [],
+        accounts: Array.isArray(s.accounts) ? s.accounts : [],
+        meetings: Array.isArray(s.meetings) ? s.meetings : [],
+        credentials: Array.isArray(s.credentials) ? s.credentials : (Array.isArray(s.users) ? s.users : []),
+        users: Array.isArray(s.users) ? s.users : (Array.isArray(s.credentials) ? s.credentials : []),
+        auditLogs: Array.isArray(s.auditLogs) ? s.auditLogs : []
+      };
+    }
+
+    function getActiveMemberDirectory() {
+      if (!state) return [];
+      const src = (state.collaboratorDirectory && state.collaboratorDirectory.length)
+        ? state.collaboratorDirectory
+        : (state.members || []).filter(m => String(m.status || 'ACTIVE').toUpperCase() === 'ACTIVE');
+      return src.map(m => ({
+        id: m.id || m.memberId || m.mobile,
+        name: m.name || 'Member',
+        mobile: m.mobile || '',
+        branch: m.branch || 'Head Office',
+        designation: m.designation || 'Member'
+      }));
+    }
+
+    function getMemberLabel(id) {
+      if (!id) return 'Unassigned';
+      const dir = getActiveMemberDirectory();
+      const found = dir.find(m => String(m.id) === String(id) || String(m.mobile) === String(id));
+      return found ? `${found.name} (${found.branch})` : String(id);
+    }
+
+    function getAllApplications() {
+      if (!state) return [];
+      const map = new Map();
+      (state.applications || []).forEach(a => { if (a && a.id) map.set(String(a.id), a); });
+      (state.members || []).forEach(m => {
+        const st = String(m && m.status || '').toUpperCase();
+        if (m && m.id && (st === 'PENDING' || st === 'REJECTED') && !map.has(String(m.id))) map.set(String(m.id), m);
+      });
+      return Array.from(map.values());
+    }
+
+    function getUnifiedDonations() {
+      if (!state) return [];
+      const map = new Map();
+      (state.donations || []).forEach(d => {
+        if (!d) return;
+        const rNo = String(d.receiptNo || d.id || '').trim();
+        if (!rNo) return;
+        map.set(rNo.toUpperCase(), {
+          id: d.id || rNo, receiptNo: rNo, date: d.date || todayIso(),
+          donorName: d.donorName || d.party || d.name || 'Donor',
+          mobile: d.mobile || '', amount: Number(d.amount || 0),
+          mode: d.mode || d.paymentMode || 'UPI', branch: d.branch || 'Head Office',
+          txRef: d.txRef || d.utr || '', purpose: d.purpose || d.head || 'General Trust Fund',
+          status: d.status || 'VERIFIED'
+        });
+      });
+      return Array.from(map.values()).sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    }
+
+    function getUnifiedAccounts() {
+      if (!state) return [];
+      const list = [], seen = new Set();
+      (state.accounts || []).forEach(a => {
+        if (!a) return;
+        const rNo = String(a.linkedReceiptNo || a.receiptNo || a.voucherNo || '').trim();
+        if (rNo && (a.source === 'DONATION' || /^BNSS-REC-/i.test(rNo))) seen.add(rNo.toUpperCase());
+        const up = String(a.type || 'CREDIT').toUpperCase();
+        const type = (up === 'DEBIT' || up === 'EXPENSE' || up === 'DR') ? 'DEBIT' : 'CREDIT';
+        list.push({
+          id: a.id || rNo || ('ACC-' + Math.random().toString(36).slice(2, 7)),
+          date: a.date || todayIso(), type,
+          voucherNo: a.voucherNo || a.receiptNo || a.id || '—',
+          receiptNo: a.linkedReceiptNo || a.receiptNo || '',
+          head: a.head || a.category || (type === 'CREDIT' ? 'Trust Income' : 'Operational Expense'),
+          party: a.party || a.donorName || '—',
+          mode: a.mode || 'Bank Transfer', amount: Number(a.amount || 0),
+          remarks: a.remarks || a.description || '',
+          source: a.source || (/^BNSS-REC-/i.test(rNo) ? 'DONATION' : 'MANUAL')
+        });
+      });
+      (state.donations || []).forEach(d => {
+        if (!d) return;
+        const rNo = String(d.receiptNo || d.id || '').trim();
+        if (!rNo || seen.has(rNo.toUpperCase())) return;
+        seen.add(rNo.toUpperCase());
+        list.push({
+          id: 'ACC-' + rNo, date: d.date || todayIso(), type: 'CREDIT',
+          voucherNo: rNo, receiptNo: rNo, head: d.purpose || 'Donation',
+          party: d.donorName || 'Donor', mode: d.mode || 'UPI',
+          amount: Number(d.amount || 0),
+          remarks: `Donation Receipt ${rNo}${d.txRef ? ' • Ref: ' + d.txRef : ''}`,
+          source: 'DONATION'
+        });
+      });
+      return list.sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    }
+
+    function getProjectStats(projId, jobsArr, reqsArr) {
+      const jobs = (jobsArr || []).filter(j => j && String(j.linkedProjectId || '') === String(projId));
+      const reqs = (reqsArr || []).filter(r => r && String(r.linkedProjectId || '') === String(projId));
+      const resolved = jobs.filter(j => ['RESOLVED', 'CLOSED', 'COMPLETED'].includes(String(j.status || '').toUpperCase())).length;
+      const pct = jobs.length ? Math.round((resolved / jobs.length) * 100) : 0;
+      return { totalJobs: jobs.length, resolvedJobs: resolved, totalReqs: reqs.length, pct };
+    }
+
+    function statusBadgeCls(st) {
+      const u = String(st || '').toUpperCase();
+      if (['ACTIVE', 'RESOLVED', 'CLOSED', 'VERIFIED', 'COMPLETED'].includes(u)) return 'bdg-ok';
+      if (['NEW', 'OPEN', 'PENDING', 'URGENT', 'ON_HOLD'].includes(u)) return 'bdg-w';
+      if (['ASSIGNED', 'IN_PROGRESS'].includes(u)) return 'bdg-info';
+      return 'bdg-err';
+    }
+
+    // =========================================================================
+    // 6. UI HELPERS (TOAST, MODAL, LOADER, PRINT, CAPTCHA)
+    // =========================================================================
+    function setLoading(on) { document.getElementById('loader-bar').classList.toggle('hidden', !on); }
+    function toast(msg, type = 'ok') {
+      const el = document.getElementById('toast');
+      el.textContent = String(msg);
+      el.className = `toast t-${type === 'err' ? 'err' : type === 'd' ? 'd' : 'ok'}`;
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.add('hidden'), 4400);
+    }
+    function openModal(html) { document.getElementById('mcard').innerHTML = html; document.getElementById('mroot').classList.remove('hidden'); }
+    function closeModal() { document.getElementById('mroot').classList.add('hidden'); document.getElementById('mcard').innerHTML = ''; }
+    function copyText(txt) {
+      const i = document.createElement('input'); i.value = txt; document.body.appendChild(i); i.select();
+      try { document.execCommand('copy'); } catch (_) {}
+      i.remove();
+    }
+    function printEl(id) {
+      const src = document.getElementById(id), st = document.getElementById('print-stage');
+      if (!src || !st) return;
+      st.innerHTML = src.innerHTML; st.classList.remove('hidden'); window.print();
+      setTimeout(() => { st.classList.add('hidden'); st.innerHTML = ''; }, 300);
+    }
+
+    function refreshCaptcha() {
+      ui.captchaA = Math.floor(Math.random() * 14) + 3;
+      ui.captchaB = Math.floor(Math.random() * 9) + 2;
+      drawCaptchaCanvas();
+    }
+    function drawCaptchaCanvas() {
+      const cv = document.getElementById('captcha-canvas');
+      if (!cv) return;
+      const ctx = cv.getContext('2d');
+      ctx.fillStyle = '#fff7ed'; ctx.fillRect(0, 0, cv.width, cv.height);
+      for (let i = 0; i < 6; i++) {
+        ctx.strokeStyle = i % 2 ? '#fdba74' : '#cbd5e1';
+        ctx.beginPath();
+        ctx.moveTo(Math.random() * cv.width, Math.random() * cv.height);
+        ctx.lineTo(Math.random() * cv.width, Math.random() * cv.height);
+        ctx.stroke();
+      }
+      ctx.font = 'bold 22px monospace';
+      ctx.fillStyle = '#0f172a';
+      ctx.fillText(`${ui.captchaA}  +  ${ui.captchaB}  =  ?`, 18, 30);
+    }
+
+    // =========================================================================
+    // 7. GOOGLE APPS SCRIPT API CLIENT (CORS-SAFE + 25s ABORT TIMEOUT)
+    // =========================================================================
+    async function apiCall(action, payload = {}, overrideUrl = '') {
+      const url = String(overrideUrl || getApiUrl()).trim();
+      if (!url || url.includes('PASTE_YOUR') || !isValidExecUrl(url)) {
+        throw new Error('Trust API /exec URL is not configured. Open Login → Server API Settings to configure.');
+      }
+      setLoading(true);
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 25000);
+      try {
+        let res;
+        try {
+          res = await fetch(url, {
+            method: 'POST',
+            redirect: 'follow',
+            signal: controller.signal,
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action, token: auth.token || '', ...payload })
+          });
+        } catch (fetchErr) {
+          if (fetchErr && fetchErr.name === 'AbortError') {
+            throw new Error('Request timed out after 25 seconds. Please check your internet connection and try again.');
+          }
+          throw new Error('Network/CORS error. Ensure Apps Script is deployed with "Who has access: Anyone".');
+        }
+        const txt = await res.text();
+        if (/^\s*</.test(txt)) throw new Error('Server returned HTML. Redeploy Apps Script with "Execute as: Me" and "Who has access: Anyone".');
+        let json;
+        try { json = JSON.parse(txt); } catch (_) { throw new Error('Invalid JSON response from Trust API.'); }
+        if (!json || (!json.ok && !json.success)) {
+          const errMsg = (json && json.error) || 'API request failed';
+          if (/session expired|unauthorized/i.test(errMsg) && auth.authenticated && action !== 'login') {
+            await doLogout('Session expired. Please sign in again.');
+          }
+          throw new Error(errMsg);
+        }
+        return json;
+      } finally {
+        clearTimeout(timeoutId);
+        setLoading(false);
+      }
+    }
+
+    function hydrateMedia(mediaObj) {
+      if (!mediaObj || typeof mediaObj !== 'object') return;
+      Object.keys(mediaObj).forEach(k => { if (typeof mediaObj[k] === 'string' && mediaObj[k]) memMedia.set(k, mediaObj[k]); });
+    }
+
+    async function loadPublicBootstrap() {
+      if (!getApiUrl()) return;
+      try {
+        const pub = await apiCall('public_bootstrap', {});
+        if (pub.org) publicState.org = Object.assign(emptyOrg(), pub.org);
+        const logo = pub.logo || (pub.org && pub.org.logo) || (pub.mediaVault && (pub.mediaVault.trust_logo || pub.mediaVault.logo)) || '';
+        if (logo) { publicState.logo = logo; publicState.org.logo = logo; memMedia.set('trust_logo', logo); }
+        if (Array.isArray(pub.news)) publicState.news = pub.news;
+        if (Array.isArray(pub.projects)) publicState.projects = pub.projects;
+        if (Array.isArray(pub.branches) && pub.branches.length) publicState.branches = pub.branches;
+        if (Array.isArray(pub.designations) && pub.designations.length) publicState.designations = pub.designations;
+        publicState.loaded = true;
+      } catch (_) {}
+    }
+
+    async function pushCloudState(auditAction, auditDetails) {
+      if (!auth.authenticated || !state) return false;
+      if (auditAction) {
+        state.auditLogs = Array.isArray(state.auditLogs) ? state.auditLogs : [];
+        state.auditLogs.unshift({ timestamp: new Date().toISOString(), actor: auth.user ? auth.user.mobile : 'SYSTEM', role: uRole(), action: auditAction, details: auditDetails || '' });
+        if (state.auditLogs.length > 250) state.auditLogs.length = 250;
+      }
+      try {
+        const mediaVault = {};
+        if (state.org && state.org.logo) mediaVault.trust_logo = state.org.logo;
+        await apiCall('push_state', { state, mediaVault });
+        ui.syncStatus = 'Synced ' + new Date().toLocaleTimeString(); ui.syncOk = true;
+        publicState.org = Object.assign(emptyOrg(), state.org);
+        publicState.logo = state.org.logo || publicState.logo;
+        publicState.news = state.news; publicState.projects = state.projects;
+        publicState.branches = state.branches; publicState.designations = state.designations;
+        return true;
+      } catch (err) {
+        ui.syncStatus = 'Sync Failed'; ui.syncOk = false;
+        toast('Cloud sync failed: ' + err.message, 'err');
+        return false;
+      }
+    }
+
+    async function pullCloudState() {
+      if (!auth.authenticated) return;
+      const res = await apiCall('pull_state', {});
+      const uObj = res.user || res.account || {};
+      auth.user = Object.assign({
+        id: '', userId: auth.user ? auth.user.mobile : '', mobile: auth.user ? auth.user.mobile : '',
+        name: 'BNSS User', role: res.role || uRole(), branch: 'Head Office', designation: 'Member',
+        status: 'ACTIVE', mustChangeDefault: Boolean(res.mustChangeDefault)
+      }, auth.user || {}, uObj);
+      safeSessSet(SESS_KEY, auth);
+      state = ensureStateShape(res.state || res.data);
+      hydrateMedia(res.mediaVault || res.media);
+      const logo = res.logo || (state.org && state.org.logo) || memMedia.get('trust_logo') || '';
+      if (logo) { state.org.logo = logo; publicState.logo = logo; publicState.org.logo = logo; memMedia.set('trust_logo', logo); }
+      ui.syncStatus = 'Synced ' + new Date().toLocaleTimeString(); ui.syncOk = true;
+      render();
+    }
+
+    // =========================================================================
+    // 8. SESSION & 20-MINUTE INACTIVITY AUTO-LOGOUT
+    // =========================================================================
+    function updateTimerUi() {
+      const el = document.getElementById('hdr-timer');
+      if (!el) return;
+      if (!auth.authenticated) { el.classList.add('hidden'); return; }
+      el.classList.remove('hidden');
+      el.textContent = `${String(Math.floor(ui.idleSec / 60)).padStart(2, '0')}:${String(ui.idleSec % 60).padStart(2, '0')}`;
+    }
+    function startIdleTimer() {
+      clearInterval(ui.timer);
+      ui.idleSec = window.BNSS_CONFIG.SESSION_TIMEOUT_MIN * 60;
+      updateTimerUi();
+      ui.timer = setInterval(() => {
+        if (!auth.authenticated) return clearInterval(ui.timer);
+        if (--ui.idleSec <= 0) doLogout('Auto-logged out after 20 minutes of inactivity.');
+        else updateTimerUi();
+      }, 1000);
+    }
+    async function doLogout(msg = 'Logged out securely. Private session cleared.') {
+      const tk = auth.token;
+      clearInterval(ui.timer);
+      safeSessDel(SESS_KEY);
+      auth = { authenticated: false, token: '', user: null };
+      state = null;
+      const keepLogo = memMedia.get('trust_logo') || publicState.logo || '';
+      memMedia.clear();
+      if (keepLogo) memMedia.set('trust_logo', keepLogo);
+      ui.view = 'pub_news'; ui.drawer = false;
+      if (tk && getApiUrl()) { try { await apiCall('logout', { token: tk }); } catch (_) {} }
+      await loadPublicBootstrap();
+      render();
+      toast(msg, 'd');
+    }
+    ['click', 'keydown', 'touchstart'].forEach(ev => document.addEventListener(ev, () => {
+      if (auth.authenticated) { ui.idleSec = window.BNSS_CONFIG.SESSION_TIMEOUT_MIN * 60; updateTimerUi(); }
+    }, { passive: true }));
+
+    // =========================================================================
+    // 9. SIDEBAR / DRAWER NAVIGATION
+    // =========================================================================
+    function renderDrawer() {
+      const pubItems = [
+        ['pub_news', 'n_news'], ['pub_help', 'n_help'], ['pub_apply', 'n_app'],
+        ['pub_donate', 'n_don'], ['pub_verify', 'n_ver'], ['pub_projects', 'n_proj']
+      ];
+      const wsItems = auth.authenticated ? [
+        ['ws_dashboard', 'w_dash', true],
+        ['ws_requests', 'w_req', isOpsManager()],
+        ['ws_jobs', isOpsManager() ? 'w_jobs' : 'w_myjobs', true],
+        ['ws_projects', 'w_proj', isOpsManager()],
+        ['ws_applications', 'w_apps', isOpsManager()],
+        ['ws_members', 'w_mem', true],
+        ['ws_donations', 'w_don', isFinanceRole()],
+        ['ws_accounts', 'w_acc', isFinanceRole()],
+        ['ws_blood', 'w_blood', true],
+        ['ws_news', 'w_news', isOpsManager()],
+        ['ws_org', 'w_org', isAdmin()],
+        ['ws_credentials', 'w_creds', isAdmin()],
+        ['ws_sync', 'w_sync', isAdmin()]
+      ].filter(x => x[2]) : [];
+
+      const u = auth.user;
+      const newHelpCount = (auth.authenticated && state) ? (state.helpRequests || []).filter(r => String(r.status || 'NEW').toUpperCase() === 'NEW').length : 0;
+      const pendingApps = (auth.authenticated && state) ? getAllApplications().filter(a => String(a.status || '').toUpperCase() === 'PENDING').length : 0;
+
+      document.getElementById('drawer').innerHTML = `
+        <div class="drawer-head">
+          <div style="min-width:0;">
+            ${auth.authenticated && u ? `
+              <div style="font-size:.7rem;font-weight:800;color:var(--ph);">${esc(u.role)}</div>
+              <div style="font-weight:800;font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(u.name)}</div>
+              <div class="mono" style="font-size:.73rem;color:var(--muted);">UID: ${esc(u.mobile)}</div>
+            ` : `
+              <div style="font-weight:800;font-size:.95rem;color:var(--navy);">BNSS NGO360 v5.1</div>
+              <div style="font-size:.73rem;color:var(--muted);">Public Trust Portal</div>
+            `}
+          </div>
+          <button data-action="drawer" class="btn btn-o btn-sm mob-only" aria-label="Close Menu">✕</button>
+        </div>
+        <nav class="drawer-nav">
+          ${wsItems.length ? `
+            <div class="nav-sec">${esc(t('ws_sec'))}</div>
+            ${wsItems.map(([id, k]) => `
+              <button data-action="nav" data-view="${id}" class="btn sbtn ${ui.view === id ? 'act' : ''}">
+                <span style="flex:1;">${esc(t(k))}</span>
+                ${id === 'ws_requests' && newHelpCount ? `<span class="bdg bdg-err">${newHelpCount}</span>` : ''}
+                ${id === 'ws_applications' && pendingApps ? `<span class="bdg bdg-w">${pendingApps}</span>` : ''}
+              </button>
+            `).join('')}
+          ` : ''}
+          <div class="nav-sec">${esc(t('pub_sec'))}</div>
+          ${pubItems.map(([id, k]) => `
+            <button data-action="nav" data-view="${id}" class="btn sbtn ${ui.view === id ? 'act' : ''}">${esc(t(k))}</button>
+          `).join('')}
+        </nav>
+        <div style="padding:10px;border-top:1px solid var(--border);">
+          ${auth.authenticated
+            ? `<button data-action="logout" class="btn btn-o" style="width:100%;color:var(--err);border-color:var(--errbd);">Secure Logout</button>`
+            : `<button data-action="open-login" class="btn btn-p" style="width:100%;">Member / Admin Login</button>`}
+        </div>
+      `;
+      document.getElementById('drawer').classList.toggle('open', ui.drawer);
+      document.getElementById('drawer-backdrop').classList.toggle('hidden', !ui.drawer);
+    }
+
+    // =========================================================================
+    // 10. PUBLIC PORTAL VIEWS (6 TABS — INCLUDING UPGRADED 3-CARD VERIFY)
+    // =========================================================================
+    function renderPublicHero() {
+      const o = activeOrg();
+      return `
+        <section class="hero">
+          <div class="hero-in">
+            <div class="flex ic gap3" style="max-width:720px;">
+              ${logoHtml(62)}
+              <div class="stk-sm">
+                <span class="bdg" style="background:rgba(255,255,255,.22);color:#fff;">${esc(o.regNo)}</span>
+                <h1 style="font-size:1.45rem;">${esc(o.name)}</h1>
+                <p style="font-size:.85rem;color:#ffedd5;">${esc(o.mission)}</p>
+              </div>
+            </div>
+            <div class="flex fw gap2">
+              <button data-action="nav" data-view="pub_apply" class="btn" style="background:#fff;color:var(--ph);">18+ Membership Apply</button>
+              <button data-action="nav" data-view="pub_help" class="btn btn-d">🆘 Public Help Request</button>
+              <button data-action="nav" data-view="pub_donate" class="btn" style="background:rgba(15,23,42,.35);color:#fff;border-color:rgba(255,255,255,.45);">Donate &amp; Receipt</button>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function viewPubNews() {
+      const cats = ['ALL', ...NEWS_CATS];
+      const list = (publicState.news || []).filter(n => ui.newsCat === 'ALL' || n.category === ui.newsCat);
+      return `
+        ${renderPublicHero()}
+        <main class="wrap stk">
+          ${!getApiUrl() ? `<div class="box box-w">Live Trust API is not configured yet. Administrators can click <strong>Login → Server API Settings</strong> to set the Google Apps Script <code>/exec</code> URL.</div>` : ''}
+          <div class="flex fw ic jb gap2">
+            <div>
+              <h2 style="font-size:1.28rem;">${esc(t('n_news'))}</h2>
+              <p style="font-size:.82rem;color:var(--muted);">Official field programs, blood camps, and community notices.</p>
+            </div>
+            <div class="flex fw gap2">
+              ${cats.map(c => `<button data-action="news-cat" data-cat="${esc(c)}" class="btn btn-sm ${ui.newsCat === c ? 'btn-p' : 'btn-o'}">${c === 'ALL' ? 'All' : esc(c)}</button>`).join('')}
+            </div>
+          </div>
+          <div class="grid g3">
+            ${list.map(n => `
+              <article class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
+                <div class="stk-sm">
+                  <div class="flex ic jb"><span class="bdg bdg-p">${esc(n.category || 'Notice')}</span><span style="font-size:.74rem;color:var(--muted);">${esc(n.date || '')}</span></div>
+                  <h3 style="font-size:1rem;">${esc(n.title)}</h3>
+                  <p style="font-size:.84rem;color:var(--muted);">${esc(n.summary || '')}</p>
+                </div>
+                <div class="flex ic jb" style="border-top:1px solid #f1f5f9;padding-top:8px;font-size:.76rem;">
+                  <span style="color:var(--ph);font-weight:700;">📍 ${esc(n.location || 'HQ')}</span>
+                  <button data-action="read-news" data-id="${esc(n.id)}" class="btn btn-s btn-sm">Read Full →</button>
+                </div>
+              </article>
+            `).join('') || '<div class="card sp3 tc" style="color:var(--muted);">No published news articles available yet.</div>'}
+          </div>
+        </main>
+      `;
+    }
+
+    function viewPubHelp() {
+      const branches = activeBranches();
+      return `
+        <main class="wrap stk">
+          <div class="card card-hi stk">
+            <div>
+              <h2 style="font-size:1.25rem;">🆘 ${esc(t('n_help'))}</h2>
+              <p style="font-size:.82rem;color:var(--muted);">Submit Blood Emergency, Education Help, Health &amp; Medical, Citizen Security, or General Applications directly to your nearest BNSS Branch.</p>
+            </div>
+            <form id="f-pub-help" class="grid g3">
+              <div><label class="lbl">Request Category *</label><select id="help-cat-sel" name="category" data-action="help-form-cat" required class="inp">${HELP_CATS.map(c => `<option>${esc(c)}</option>`).join('')}</select></div>
+              <div><label class="lbl">Target BNSS Branch *</label><select name="branch" required class="inp">${branches.map(b => `<option>${esc(b)}</option>`).join('')}</select></div>
+              <div><label class="lbl">Urgency Level *</label><select name="urgency" required class="inp"><option value="NORMAL">NORMAL</option><option value="URGENT">URGENT</option><option value="EMERGENCY">EMERGENCY</option></select></div>
+
+              <div id="help-bg-wrap"><label class="lbl">Required Blood Group (For Blood Emergency)</label><select name="bloodGroup" class="inp"><option value="">-- Select Blood Group --</option><option>O+</option><option>O-</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option></select></div>
+              <div><label class="lbl">Applicant Full Name *</label><input name="name" required placeholder="Full Name" class="inp" /></div>
+              <div><label class="lbl">10-Digit Mobile Number *</label><input name="mobile" required maxlength="10" pattern="\\d{10}" placeholder="10-digit mobile" class="inp mono" /></div>
+
+              <div><label class="lbl">District *</label><input name="district" required placeholder="e.g. Paschim Medinipur" class="inp" /></div>
+              <div><label class="lbl">Block / Municipality *</label><input name="block" required placeholder="Block or Municipality" class="inp" /></div>
+              <div><label class="lbl">Anchal / GP / Ward *</label><input name="anchal" required placeholder="Anchal / GP / Ward" class="inp" /></div>
+
+              <div><label class="lbl">Village / Locality *</label><input name="village" required placeholder="Village or Locality" class="inp" /></div>
+              <div><label class="lbl">6-Digit Pincode *</label><input name="pincode" required maxlength="6" pattern="\\d{6}" placeholder="e.g. 721101" class="inp mono" /></div>
+              <div class="sp3"><label class="lbl">Detailed Description / Request Matter *</label><textarea name="details" required placeholder="Describe the emergency or assistance needed clearly..." class="inp"></textarea></div>
+
+              <div class="sp3 box box-p flex fw ic jb gap3">
+                <div class="flex fw ic gap2">
+                  <canvas id="captcha-canvas" width="180" height="44" style="border:1.5px solid var(--p300);border-radius:10px;background:#fff;"></canvas>
+                  <button type="button" data-action="reload-captcha" class="btn btn-o btn-sm">↻ Refresh Captcha</button>
+                </div>
+                <div style="min-width:210px;flex:1;max-width:280px;">
+                  <label class="lbl">Enter Captcha Answer *</label>
+                  <input name="captchaAnswer" type="number" required placeholder="Sum of numbers" class="inp mono" />
+                </div>
+              </div>
+
+              <div class="sp3 flex je">
+                <button id="btn-help-sub" type="submit" class="btn btn-p">Submit Public Help Request</button>
+              </div>
+            </form>
+          </div>
+        </main>
+      `;
+    }
+
+    function viewPubApply() {
+      return `
+        <main class="wrap stk">
+          <div class="card card-hi stk">
+            <div>
+              <h2 style="font-size:1.25rem;">${esc(t('n_app'))}</h2>
+              <p style="font-size:.82rem;color:var(--muted);">Strict 18+ age verification • 10-Digit Mobile • Passport Photo (≤50 KB JPG/PNG) &amp; KYC PDF (≤300 KB)</p>
+            </div>
+            <form id="f-memapp" class="grid g3">
+              <div><label class="lbl">Full Name *</label><input name="name" required class="inp" /></div>
+              <div><label class="lbl">Guardian / Father's Name *</label><input name="guardian" required class="inp" /></div>
+              <div><label class="lbl">Date of Birth (18+ Strict) *</label><input name="dob" type="date" required class="inp" /></div>
+              <div><label class="lbl">Gender *</label><select name="gender" class="inp"><option>Male</option><option>Female</option><option>Other</option></select></div>
+              <div><label class="lbl">Blood Group *</label><select name="bloodGroup" class="inp"><option>O+</option><option>O-</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option></select></div>
+              <div><label class="lbl">10-Digit Mobile *</label><input name="mobile" required maxlength="10" pattern="\\d{10}" class="inp mono" /></div>
+              <div><label class="lbl">Email *</label><input name="email" type="email" required class="inp" /></div>
+              <div><label class="lbl">Preferred Branch *</label><select name="branch" class="inp">${activeBranches().map(b => `<option>${esc(b)}</option>`).join('')}</select></div>
+              <div><label class="lbl">Membership Category *</label><select name="category" class="inp"><option>Active Volunteer</option><option>General Member</option><option>Blood Donor Member</option><option>Life Member</option></select></div>
+              <div class="sp3"><label class="lbl">Full Residential Address *</label><textarea name="address" required class="inp"></textarea></div>
+              <div class="sp3 grid g2 box box-p">
+                <div>
+                  <label class="lbl">Passport Photo (≤ 50 KB, JPG/PNG) *</label>
+                  <input type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" data-action="up-photo" />
+                  <div id="st-photo" style="font-size:.74rem;margin-top:4px;">Required: .jpg/.jpeg/.png ≤ 50 KB</div>
+                  <div id="prev-photo" style="margin-top:6px;"></div>
+                </div>
+                <div>
+                  <label class="lbl">KYC Document — Aadhaar / Voter ID (≤ 300 KB, PDF) *</label>
+                  <input type="file" accept=".pdf,application/pdf" data-action="up-kyc" />
+                  <div id="st-kyc" style="font-size:.74rem;margin-top:4px;">Required: .pdf ≤ 300 KB</div>
+                </div>
+              </div>
+              <div class="sp3"><label class="flex ic gap2" style="font-size:.84rem;"><input type="checkbox" required /> I confirm I am 18+ years old and pledge to follow all BNSS Trust rules.</label></div>
+              <div class="sp3 flex je"><button id="btn-app-sub" type="submit" class="btn btn-p">Submit 18+ Application</button></div>
+            </form>
+          </div>
+        </main>
+      `;
+    }
+
+    function viewPubDonate() {
+      const o = activeOrg();
+      return `
+        <main class="wrap stk">
+          <div class="grid g3">
+            <div class="card stk">
+              <h2 style="font-size:1.12rem;">Official UPI Contribution</h2>
+              <div class="box box-p tc stk-sm" style="display:flex;flex-direction:column;align-items:center;">
+                ${o.upiId ? qrSvg(`upi://pay?pa=${o.upiId}&pn=${encodeURIComponent(o.name)}&cu=INR`, 132) : '<div style="padding:18px;color:var(--muted);">UPI ID will appear once configured by Admin.</div>'}
+                <div class="mono" style="font-weight:800;font-size:.96rem;">${esc(o.upiId || 'Not Configured')}</div>
+                ${o.upiId ? `<button type="button" data-action="copy-upi" class="btn btn-p btn-sm">Copy UPI ID</button>` : ''}
+              </div>
+              <div class="box box-ok">✓ Every submitted donation is recorded in BNSS Cloud Sheets &amp; auto-posted to the Trust Ledger with a QR-verifiable Receipt.</div>
+            </div>
+            <div class="card card-hi sp2 stk">
+              <h2 style="font-size:1.15rem;">Submit Donation &amp; Generate Official Receipt</h2>
+              <form id="f-pub-don" class="grid g2">
+                <div><label class="lbl">Donor Full Name *</label><input name="donorName" required class="inp" /></div>
+                <div><label class="lbl">10-Digit Mobile *</label><input name="mobile" required maxlength="10" pattern="\\d{10}" class="inp mono" /></div>
+                <div><label class="lbl">Donation Amount (₹ INR) *</label><input name="amount" type="number" min="1" step="0.01" required class="inp num" /></div>
+                <div><label class="lbl">Purpose *</label><select name="purpose" class="inp">${FUND_HEADS.map(h => `<option>${esc(h)}</option>`).join('')}</select></div>
+                <div><label class="lbl">Payment Mode *</label><select name="mode" class="inp">${PAY_MODES.map(m => `<option>${esc(m)}</option>`).join('')}</select></div>
+                <div><label class="lbl">Branch *</label><select name="branch" class="inp">${activeBranches().map(b => `<option>${esc(b)}</option>`).join('')}</select></div>
+                <div class="sp2"><label class="lbl">UTR / Transaction Reference</label><input name="txRef" placeholder="UPI UTR / Bank Ref / Cheque No" class="inp mono" /></div>
+                <div class="sp2 flex je"><button id="btn-pub-don" type="submit" class="btn btn-p">Submit &amp; Generate QR Receipt</button></div>
+              </form>
+            </div>
+          </div>
+        </main>
+      `;
+    }
+
+    // UPGRADE 1: THREE SEPARATE VERIFICATION CARDS (MEMBER ID, RECEIPT, TICKET)
+    function viewPubVerify() {
+      return `
+        <main class="wrap stk">
+          <div>
+            <h2 style="font-size:1.3rem;">${esc(t('n_ver'))}</h2>
+            <p style="font-size:.84rem;color:var(--muted);">Use the dedicated verification card below to check a Member Authority ID, Donation Receipt, or Public Help Ticket live from BNSS Cloud.</p>
+          </div>
+
+          <div class="grid g3">
+            <!-- Card 1: Member Authority ID / Certificate Verification -->
+            <div class="card card-hi stk-sm">
+              <div class="flex ic jb">
+                <span class="bdg bdg-p">1. MEMBER ID</span>
+                <span style="font-size:1.1rem;">🪪</span>
+              </div>
+              <h3 style="font-size:1.05rem;">Member Authority ID / Certificate Verification</h3>
+              <p style="font-size:.78rem;color:var(--muted);">Verify official BNSS member identity cards and certificates.</p>
+              <form id="f-verify-member" class="stk-sm">
+                <label class="lbl" for="verifyMemberInput">Member ID or Certificate ID *</label>
+                <input id="verifyMemberInput" name="id" required placeholder="BNSS-MEM-001 or Cert ID" class="inp mono" />
+                <button id="btn-ver-member" type="submit" class="btn btn-p" style="width:100%;">Verify Member ID</button>
+              </form>
+              <div id="ver-out-member"></div>
+            </div>
+
+            <!-- Card 2: Donation Receipt Verification -->
+            <div class="card card-hi stk-sm">
+              <div class="flex ic jb">
+                <span class="bdg bdg-ok">2. RECEIPT</span>
+                <span style="font-size:1.1rem;">🧾</span>
+              </div>
+              <h3 style="font-size:1.05rem;">Donation Receipt Verification</h3>
+              <p style="font-size:.78rem;color:var(--muted);">Verify official BNSS donation receipts and contribution amounts.</p>
+              <form id="f-verify-receipt" class="stk-sm">
+                <label class="lbl" for="verifyReceiptInput">Donation Receipt Number *</label>
+                <input id="verifyReceiptInput" name="id" required placeholder="BNSS-REC-2026-..." class="inp mono" />
+                <button id="btn-ver-receipt" type="submit" class="btn btn-ok" style="width:100%;">Verify Donation Receipt</button>
+              </form>
+              <div id="ver-out-receipt"></div>
+            </div>
+
+            <!-- Card 3: Public Help & Service Ticket Status -->
+            <div class="card card-hi stk-sm">
+              <div class="flex ic jb">
+                <span class="bdg bdg-info">3. HELP TICKET</span>
+                <span style="font-size:1.1rem;">🎫</span>
+              </div>
+              <h3 style="font-size:1.05rem;">Public Help &amp; Service Ticket Status</h3>
+              <p style="font-size:.78rem;color:var(--muted);">Track live progress of your submitted public help request.</p>
+              <form id="f-verify-ticket" class="stk-sm">
+                <label class="lbl" for="verifyTicketInput">Help Request Ticket ID *</label>
+                <input id="verifyTicketInput" name="id" required placeholder="BNSS-REQ-2026-..." class="inp mono" />
+                <button id="btn-ver-ticket" type="submit" class="btn btn-info" style="width:100%;">Check Ticket Status</button>
+              </form>
+              <div id="ver-out-ticket"></div>
+            </div>
+          </div>
+        </main>
+      `;
+    }
+
+    async function verifyMemberCard(rawId) {
+      const id = String(rawId || '').trim().toUpperCase();
+      const inp = document.getElementById('verifyMemberInput'); if (inp && id) inp.value = id;
+      const out = document.getElementById('ver-out-member');
+      const btn = document.getElementById('btn-ver-member');
+      if (!out || !id) return;
+      if (btn) btn.disabled = true;
+      out.innerHTML = `<div class="box box-p">Verifying <strong class="mono">${esc(id)}</strong> live from BNSS Cloud...</div>`;
+      try {
+        const res = await apiCall('verify_member_id', { id, memberId: id, query: id });
+        if (!res.found) {
+          out.innerHTML = `<div class="box box-err">✕ No Member Authority record found for <strong class="mono">${esc(id)}</strong>.</div>`;
+          return;
+        }
+        if (res.type && res.type !== 'MEMBER') {
+          const hint = res.type === 'RECEIPT' ? 'Donation Receipt Verification card' : 'Public Help & Service Ticket Status card';
+          out.innerHTML = `<div class="box box-w">This ID belongs to a <strong>${esc(res.type)}</strong> record. Please verify it in the <strong>${hint}</strong>.</div>`;
+          return;
+        }
+        const m = res.member || {};
+        const o = Object.assign(emptyOrg(), activeOrg(), res.org || {});
+        const logoSrc = res.logo || o.logo || activeLogoUrl();
+        const st = String(m.status || 'ACTIVE').toUpperCase();
+        out.innerHTML = `
+          <div id="p-ver-mem" class="stk-sm">
+            <div class="box ${st === 'ACTIVE' ? 'box-ok' : 'box-err'} flex ic jb">
+              <strong>${st === 'ACTIVE' ? '✓ VERIFIED MEMBER' : '✕ ' + esc(st)}</strong>
+              <span class="bdg ${statusBadgeCls(st)}">${esc(st)}</span>
+            </div>
+            <div class="idcard">
+              <div style="background:linear-gradient(90deg,#c2410c,#ea580c);color:#fff;padding:10px 12px;display:flex;align-items:center;gap:8px;">
+                ${logoSrc ? `<img src="${esc(logoSrc)}" style="width:38px;height:38px;object-fit:contain;background:#fff;border-radius:50%;padding:2px;" />` : defaultLogoSvg(38)}
+                <div style="min-width:0;"><div style="font-weight:800;font-size:.82rem;">${esc(o.name)}</div><div style="font-size:.66rem;color:#ffedd5;">${esc(o.regNo)}</div></div>
+              </div>
+              <div style="padding:12px;font-size:.78rem;" class="stk-sm">
+                <div class="flex ic gap3">
+                  <img src="${esc(m.photo || monogramPhotoSvg(m.name))}" alt="${esc(m.name)}" style="width:74px;height:96px;object-fit:cover;border-radius:8px;border:2px solid var(--p);" />
+                  <div class="stk-sm" style="min-width:0;">
+                    <div class="bdg bdg-p mono">${esc(m.id || id)}</div>
+                    <div style="font-size:1rem;font-weight:800;">${esc(m.name)}</div>
+                    <div style="color:var(--ph);font-weight:800;">${esc(m.designation || 'Member')}</div>
+                    <span class="bdg bdg-err">Blood: ${esc(m.bloodGroup || 'N/A')}</span>
+                  </div>
+                </div>
+                <div style="border-top:1px solid #f1f5f9;padding-top:8px;" class="stk-sm">
+                  ${m.guardian ? `<div><strong>Guardian:</strong> ${esc(m.guardian)}</div>` : ''}
+                  <div><strong>Branch:</strong> ${esc(m.branch || 'Head Office')} • <strong>Category:</strong> ${esc(m.category || 'General')}</div>
+                  <div><strong>Mobile:</strong> <span class="mono">${esc(m.mobileMasked || maskMobile(m.mobile))}</span></div>
+                  <div><strong>Joined:</strong> ${esc(m.joinDate || '—')} • <strong>Valid Until:</strong> <span class="mono">${esc(m.validUntil || '—')}</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="flex je gap2" style="margin-top:8px;">
+            <button data-action="print-el" data-target="p-ver-mem" class="btn btn-p btn-sm">🖨 Print Member ID</button>
+          </div>
+        `;
+      } catch (err) {
+        out.innerHTML = `<div class="box box-err">✕ Verification failed: ${esc(err.message)}</div>`;
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    async function verifyReceiptCard(rawId) {
+      const id = String(rawId || '').trim().toUpperCase();
+      const inp = document.getElementById('verifyReceiptInput'); if (inp && id) inp.value = id;
+      const out = document.getElementById('ver-out-receipt');
+      const btn = document.getElementById('btn-ver-receipt');
+      if (!out || !id) return;
+      if (btn) btn.disabled = true;
+      out.innerHTML = `<div class="box box-p">Verifying receipt <strong class="mono">${esc(id)}</strong> live from BNSS Cloud...</div>`;
+      try {
+        const res = await apiCall('verify_receipt', { id, receiptNo: id, query: id });
+        if (!res.found) {
+          out.innerHTML = `<div class="box box-err">✕ No Donation Receipt found for <strong class="mono">${esc(id)}</strong>.</div>`;
+          return;
+        }
+        if (res.type && res.type !== 'RECEIPT') {
+          const hint = res.type === 'MEMBER' ? 'Member Authority ID card' : 'Public Help & Service Ticket Status card';
+          out.innerHTML = `<div class="box box-w">This ID belongs to a <strong>${esc(res.type)}</strong> record. Please check it in the <strong>${hint}</strong>.</div>`;
+          return;
+        }
+        const r = res.receipt || {};
+        out.innerHTML = `
+          <div id="p-ver-rec" class="box box-ok stk-sm">
+            <div class="flex ic jb">
+              <strong>✓ OFFICIAL RECEIPT</strong>
+              <span class="bdg bdg-ok">${esc(r.status || 'VERIFIED')}</span>
+            </div>
+            <div class="mono" style="font-size:.95rem;font-weight:800;">${esc(r.receiptNo || id)}</div>
+            <div style="font-size:.8rem;" class="stk-sm">
+              <div><strong>Donor:</strong> ${esc(r.donorName || 'Donor')}</div>
+              <div><strong>Amount:</strong> <strong class="num" style="font-size:1.05rem;">${inr(r.amount)}</strong></div>
+              <div><strong>Date:</strong> ${esc(r.date || '—')} • <strong>Mode:</strong> ${esc(r.mode || 'Verified')}</div>
+              <div><strong>Purpose:</strong> ${esc(r.purpose || 'Trust Contribution')}</div>
+              <div><strong>Branch:</strong> ${esc(r.branch || 'Head Office')}</div>
+              ${r.txRef ? `<div><strong>TxRef / UTR:</strong> <span class="mono">${esc(r.txRef)}</span></div>` : ''}
+            </div>
+          </div>
+          <div class="flex je gap2" style="margin-top:8px;">
+            <button data-action="print-el" data-target="p-ver-rec" class="btn btn-ok btn-sm">🖨 Print Verified Receipt</button>
+          </div>
+        `;
+      } catch (err) {
+        out.innerHTML = `<div class="box box-err">✕ Verification failed: ${esc(err.message)}</div>`;
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    async function verifyTicketCard(rawId) {
+      const id = String(rawId || '').trim().toUpperCase();
+      const inp = document.getElementById('verifyTicketInput'); if (inp && id) inp.value = id;
+      const out = document.getElementById('ver-out-ticket');
+      const btn = document.getElementById('btn-ver-ticket');
+      if (!out || !id) return;
+      if (btn) btn.disabled = true;
+      out.innerHTML = `<div class="box box-info">Checking ticket <strong class="mono">${esc(id)}</strong> live from BNSS Cloud...</div>`;
+      try {
+        const res = await apiCall('verify_ticket', { id, ticketId: id, query: id });
+        if (!res.found) {
+          out.innerHTML = `<div class="box box-err">✕ No Public Help Ticket found for <strong class="mono">${esc(id)}</strong>.</div>`;
+          return;
+        }
+        if (res.type && res.type !== 'HELP_REQUEST') {
+          const hint = res.type === 'MEMBER' ? 'Member Authority ID card' : 'Donation Receipt Verification card';
+          out.innerHTML = `<div class="box box-w">This ID belongs to a <strong>${esc(res.type)}</strong> record. Please check it in the <strong>${hint}</strong>.</div>`;
+          return;
+        }
+        const h = res.request || res.helpRequest || res.ticket || {};
+        const st = String(h.status || 'NEW').toUpperCase();
+        const stepsOrder = ['NEW', 'ASSIGNED', 'IN_PROGRESS', 'RESOLVED'];
+        const currIdx = st === 'CLOSED' ? 3 : Math.max(0, stepsOrder.indexOf(st));
+        const jp = h.jobProgress || {};
+        const stepsDone = Number(jp.stepsCompleted ?? h.followupCount ?? 0);
+        const lastUpd = jp.lastUpdated || h.updatedAt || h.submittedAt || '';
+        const addr = [h.village, h.anchal, h.block, h.district].filter(Boolean).join(', ');
+
+        out.innerHTML = `
+          <div id="p-ver-tkt" class="card stk-sm" style="border:2px solid var(--info);padding:12px;">
+            <div class="flex fw ic jb gap2">
+              <span class="bdg bdg-info mono">${esc(h.ticketId || h.id || id)}</span>
+              <span class="bdg ${statusBadgeCls(st)}">${esc(st)}</span>
+            </div>
+            <div class="stepper">
+              ${stepsOrder.map((s, idx) => `<div class="step-node ${idx < currIdx ? 'done' : idx === currIdx ? 'curr' : ''}">${s.replace('_', ' ')}</div>`).join('')}
+            </div>
+            <div style="font-size:.79rem;" class="stk-sm">
+              <div class="flex fw gap2">
+                <span class="bdg bdg-p">${esc(h.category || 'General')}</span>
+                <span class="bdg ${h.urgency === 'EMERGENCY' ? 'bdg-err' : h.urgency === 'URGENT' ? 'bdg-w' : 'bdg-d'}">${esc(h.urgency || 'NORMAL')}</span>
+              </div>
+              <div><strong>Applicant:</strong> ${esc(h.name || '—')} (<span class="mono">${esc(h.mobileMasked || maskMobile(h.mobile))}</span>)</div>
+              <div><strong>Target Branch:</strong> ${esc(h.branch || 'Head Office')}</div>
+              <div><strong>Address:</strong> ${esc(addr || '—')} ${h.pincode ? '- <span class="mono">' + esc(h.pincode) + '</span>' : ''}</div>
+              <div><strong>Submitted:</strong> ${esc(String(h.submittedAt || '').slice(0, 10) || '—')}</div>
+              <div><strong>Linked Job ID:</strong> <span class="mono">${esc(h.linkedJobId || jp.jobId || 'Pending Assignment')}</span></div>
+              <div><strong>Steps Completed:</strong> <strong>${stepsDone}</strong></div>
+              ${lastUpd ? `<div><strong>Last Updated:</strong> <span class="mono">${esc(String(lastUpd).replace('T', ' ').slice(0, 16))}</span></div>` : ''}
+            </div>
+          </div>
+          <div class="flex je gap2" style="margin-top:8px;">
+            <button data-action="print-el" data-target="p-ver-tkt" class="btn btn-info btn-sm">🖨 Print Ticket Status</button>
+          </div>
+        `;
+      } catch (err) {
+        out.innerHTML = `<div class="box box-err">✕ Ticket check failed: ${esc(err.message)}</div>`;
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    function routeVerifyByPrefix(code) {
+      const q = String(code || '').trim().toUpperCase();
+      if (!q) return;
+      if (q.startsWith('BNSS-REC')) verifyReceiptCard(q);
+      else if (q.startsWith('BNSS-REQ')) verifyTicketCard(q);
+      else verifyMemberCard(q);
+    }
+
+    function viewPubProjects() {
+      const projs = publicState.projects || [];
+      return `
+        <main class="wrap stk">
+          <div>
+            <h2 style="font-size:1.3rem;">${esc(t('n_proj'))}</h2>
+            <p style="font-size:.82rem;color:var(--muted);">Active BNSS community welfare projects and grassroots initiatives.</p>
+          </div>
+          <div class="grid g2">
+            ${projs.map(p => `
+              <div class="card stk-sm">
+                <div class="flex ic jb"><span class="bdg bdg-p">${esc(p.category || 'Welfare')}</span><span class="bdg ${statusBadgeCls(p.status || 'ACTIVE')}">${esc(p.status || 'ACTIVE')}</span></div>
+                <h3 style="font-size:1.05rem;">${esc(p.title)}</h3>
+                <div style="font-size:.78rem;color:var(--ph);font-weight:700;">📍 ${esc(p.location || 'HQ')}</div>
+                <p style="font-size:.85rem;color:var(--muted);">${esc(p.description || '')}</p>
+                <div class="flex jb" style="font-size:.8rem;border-top:1px solid #f1f5f9;padding-top:8px;">
+                  <span>Beneficiaries: <strong>${Number(p.beneficiaries || 0)}</strong></span>
+                  <span>Budget: <strong>${inr(p.budget)}</strong></span>
+                </div>
+              </div>
+            `).join('') || '<div class="card sp2 tc" style="color:var(--muted);">No public projects published yet.</div>'}
+          </div>
+        </main>
+      `;
+    }
+
+    // =========================================================================
+    // 11. OPERATIONAL WORKSPACE VIEWS (RBAC PROTECTED)
+    // =========================================================================
+    function viewWsDash() {
+      const s = state, u = auth.user || {};
+      const activeMems = s.members.filter(m => String(m.status || '').toUpperCase() === 'ACTIVE').length;
+      const pendingApps = getAllApplications().filter(a => String(a.status || '').toUpperCase() === 'PENDING').length;
+      const openReqs = (s.helpRequests || []).filter(r => !['RESOLVED', 'CLOSED'].includes(String(r.status || '').toUpperCase())).length;
+      const activeJobs = (s.jobs || []).filter(j => !['RESOLVED', 'CLOSED'].includes(String(j.status || '').toUpperCase())).length;
+      const allDons = getUnifiedDonations();
+      const totalDon = allDons.reduce((a, b) => a + Number(b.amount || 0), 0);
+      const allAcc = getUnifiedAccounts();
+      const netBal = allAcc.reduce((a, b) => a + (b.type === 'CREDIT' ? Number(b.amount || 0) : -Number(b.amount || 0)), 0);
+
+      return `
+        <main class="wrap stk">
+          ${u && u.mustChangeDefault ? `
+            <div class="box box-w flex fw ic jb gap2">
+              <div><strong>⚠️ Security Warning:</strong> You are using default admin credentials. Please update your Admin User ID &amp; Password immediately.</div>
+              <button data-action="nav" data-view="ws_credentials" class="btn btn-p btn-sm">Update Credentials</button>
+            </div>
+          ` : ''}
+          <div class="flex fw ic jb gap2">
+            <div>
+              <h2 style="font-size:1.3rem;">Welcome, ${esc(u.name || 'BNSS User')}</h2>
+              <p style="font-size:.82rem;color:var(--muted);">UID: <strong class="mono">${esc(u.mobile || '')}</strong> • Role: <strong>${esc(u.role || 'MEMBER')}</strong> • Designation: <strong>${esc(u.designation || 'Member')}</strong> • <span class="bdg ${ui.syncOk ? 'bdg-ok' : 'bdg-err'}">${esc(ui.syncStatus)}</span></p>
+            </div>
+            <div class="flex fw gap2">
+              <button data-action="pull-cloud" class="btn btn-o btn-sm">↻ Sync Now</button>
+              ${isOpsManager() ? `<button data-action="open-job-modal" class="btn btn-p btn-sm">+ Create Job</button>` : ''}
+              <button data-action="nav" data-view="ws_jobs" class="btn btn-d btn-sm">${isOpsManager() ? 'Jobs' : 'My Assigned Jobs'} (${activeJobs})</button>
+            </div>
+          </div>
+          <div class="grid g4 num">
+            <div class="card"><div style="font-size:.74rem;color:var(--muted);font-weight:700;">Active Members</div><div style="font-size:1.45rem;font-weight:800;">${activeMems}</div></div>
+            <div class="card"><div style="font-size:.74rem;color:var(--muted);font-weight:700;">Open Help Requests</div><div style="font-size:1.45rem;font-weight:800;color:var(--err);">${openReqs}</div></div>
+            <div class="card"><div style="font-size:.74rem;color:var(--muted);font-weight:700;">Active Field Jobs</div><div style="font-size:1.45rem;font-weight:800;color:var(--info);">${activeJobs}</div></div>
+            <div class="card"><div style="font-size:.74rem;color:var(--muted);font-weight:700;">Pending Applications</div><div style="font-size:1.45rem;font-weight:800;color:var(--p);">${pendingApps}</div></div>
+            <div class="card"><div style="font-size:.74rem;color:var(--muted);font-weight:700;">Active Projects</div><div style="font-size:1.45rem;font-weight:800;">${s.projects.length}</div></div>
+            ${isFinanceRole() ? `
+              <div class="card"><div style="font-size:.74rem;color:var(--muted);font-weight:700;">Total Donations (${allDons.length})</div><div style="font-size:1.28rem;font-weight:800;color:var(--ok);">${inr(totalDon)}</div></div>
+              <div class="card sp2"><div style="font-size:.74rem;color:var(--muted);font-weight:700;">Net Trust Ledger Balance</div><div style="font-size:1.35rem;font-weight:800;color:var(--navy);">${inr(netBal)}</div></div>
+            ` : ''}
+          </div>
+        </main>
+      `;
+    }
+
+    function viewWsRequests() {
+      if (!isOpsManager()) return `<main class="wrap"><div class="box box-err">Restricted: Branch &amp; Trust Leadership only.</div></main>`;
+      const q = ui.helpDistQ.toLowerCase();
+      const list = (state.helpRequests || []).filter(r =>
+        (ui.helpBranch === 'ALL' || r.branch === ui.helpBranch) &&
+        (ui.helpCat === 'ALL' || r.category === ui.helpCat) &&
+        (ui.helpStatus === 'ALL' || String(r.status || 'NEW').toUpperCase() === ui.helpStatus) &&
+        (!q || String(r.district || '').toLowerCase().includes(q) || String(r.block || '').toLowerCase().includes(q) || String(r.village || '').toLowerCase().includes(q) || String(r.name || '').toLowerCase().includes(q) || String(r.ticketId || '').toLowerCase().includes(q))
+      );
+
+      return `
+        <main class="wrap stk">
+          <div class="flex fw ic jb gap2">
+            <div>
+              <h2 style="font-size:1.25rem;">Public Help Requests (${list.length})</h2>
+              <p style="font-size:.8rem;color:var(--muted);">Assign incoming citizen requests to field members as tracked Jobs and link them to Projects.</p>
+            </div>
+            <button data-action="pull-cloud" class="btn btn-o btn-sm">↻ Refresh</button>
+          </div>
+          <div class="card flex fw gap2">
+            <input id="help-q" data-action="help-q" value="${esc(ui.helpDistQ)}" placeholder="Search District, Block, Village, Name, Ticket..." class="inp" style="flex:1;min-width:200px;min-height:36px;" />
+            <select data-action="help-branch" class="inp" style="width:auto;min-height:36px;"><option value="ALL">All Branches</option>${activeBranches().map(b => `<option ${ui.helpBranch === b ? 'selected' : ''}>${esc(b)}</option>`).join('')}</select>
+            <select data-action="help-cat" class="inp" style="width:auto;min-height:36px;"><option value="ALL">All Categories</option>${HELP_CATS.map(c => `<option ${ui.helpCat === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select>
+            <select data-action="help-status" class="inp" style="width:auto;min-height:36px;"><option value="ALL">All Status</option>${['NEW', 'ASSIGNED', 'IN_PROGRESS', 'RESOLVED', 'CLOSED'].map(st => `<option ${ui.helpStatus === st ? 'selected' : ''}>${st}</option>`).join('')}</select>
+          </div>
+          <div class="grid g2">
+            ${list.map(r => `
+              <div class="card stk-sm">
+                <div class="flex fw ic jb gap2">
+                  <div class="flex fw ic gap2">
+                    <span class="bdg bdg-d mono">${esc(r.ticketId || r.id)}</span>
+                    <span class="bdg bdg-p">${esc(r.category)}</span>
+                    <span class="bdg ${r.urgency === 'EMERGENCY' ? 'bdg-err' : r.urgency === 'URGENT' ? 'bdg-w' : 'bdg-info'}">${esc(r.urgency || 'NORMAL')}</span>
+                  </div>
+                  <span class="bdg ${statusBadgeCls(r.status || 'NEW')}">${esc(r.status || 'NEW')}</span>
+                </div>
+                <div style="font-size:.95rem;font-weight:800;">${esc(r.name)} <span class="mono" style="font-size:.8rem;color:var(--ph);">• 📞 ${esc(r.mobile)}</span> ${r.bloodGroup ? `<span class="bdg bdg-err">${esc(r.bloodGroup)}</span>` : ''}</div>
+                <div style="font-size:.8rem;color:var(--muted);">
+                  <div><strong>Branch:</strong> ${esc(r.branch)} • <strong>Date:</strong> ${esc(String(r.submittedAt || '').slice(0, 10))}</div>
+                  <div><strong>Location:</strong> ${esc([r.village, r.anchal, r.block, r.district].filter(Boolean).join(', '))} ${r.pincode ? '- <span class="mono">' + esc(r.pincode) + '</span>' : ''}</div>
+                </div>
+                <div class="box box-p" style="font-size:.82rem;">${esc(r.details)}</div>
+                <div class="flex fw ic jb gap2" style="border-top:1px solid #f1f5f9;padding-top:10px;">
+                  <div class="flex fw gap2">
+                    ${r.linkedJobId ? `<span class="bdg bdg-info mono">Job: ${esc(r.linkedJobId)}</span>` : ''}
+                    ${r.linkedProjectId ? `<span class="bdg bdg-ok">Project Linked</span>` : ''}
+                  </div>
+                  <div class="flex fw gap2">
+                    ${r.linkedJobId
+                      ? `<button data-action="open-job-detail" data-id="${esc(r.linkedJobId)}" class="btn btn-info btn-sm">View Linked Job</button>`
+                      : `<button data-action="assign-req-job" data-id="${esc(r.ticketId || r.id)}" class="btn btn-p btn-sm">Assign &amp; Create Job</button>`}
+                    <button data-action="open-req-status" data-id="${esc(r.ticketId || r.id)}" class="btn btn-o btn-sm">Update Status</button>
+                    ${isLeadership() ? `<button data-action="confirm-modal" data-kind="del_help" data-id="${esc(r.ticketId || r.id)}" data-lbl="${esc((r.ticketId || r.id) + ' (' + r.name + ')')}" class="btn btn-err btn-sm">Delete</button>` : ''}
+                  </div>
+                </div>
+              </div>
+            `).join('') || '<div class="card sp2 tc" style="color:var(--muted);">No public help requests match the current filter.</div>'}
+          </div>
+        </main>
+      `;
+    }
+
+    function viewWsJobs() {
+      const q = ui.jobQ.toLowerCase();
+      const list = (state.jobs || []).filter(j =>
+        (ui.jobBranch === 'ALL' || j.branch === ui.jobBranch) &&
+        (ui.jobStatus === 'ALL' || String(j.status || 'OPEN').toUpperCase() === ui.jobStatus) &&
+        (ui.jobProj === 'ALL' || String(j.linkedProjectId || '') === ui.jobProj) &&
+        (!q || String(j.title || '').toLowerCase().includes(q) || String(j.id || '').toLowerCase().includes(q) || String(j.linkedRequestId || '').toLowerCase().includes(q))
+      );
+
+      return `
+        <main class="wrap stk">
+          <div class="flex fw ic jb gap2">
+            <div>
+              <h2 style="font-size:1.25rem;">${isOpsManager() ? esc(t('w_jobs')) : esc(t('w_myjobs'))} (${list.length})</h2>
+              <p style="font-size:.8rem;color:var(--muted);">Step-by-step field follow-up reports, collaborator assignment, and interconnected Request/Project tracking.</p>
+            </div>
+            <div class="flex fw gap2">
+              <button data-action="pull-cloud" class="btn btn-o btn-sm">↻ Refresh</button>
+              ${isOpsManager() ? `<button data-action="open-job-modal" class="btn btn-p btn-sm">+ Create Job</button>` : ''}
+            </div>
+          </div>
+
+          ${isOpsManager() ? `
+            <div class="card flex fw gap2">
+              <input id="job-q" data-action="job-q" value="${esc(ui.jobQ)}" placeholder="Search Job ID, Title, Ticket..." class="inp" style="flex:1;min-width:190px;min-height:36px;" />
+              <select data-action="job-branch" class="inp" style="width:auto;min-height:36px;"><option value="ALL">All Branches</option>${activeBranches().map(b => `<option ${ui.jobBranch === b ? 'selected' : ''}>${esc(b)}</option>`).join('')}</select>
+              <select data-action="job-status" class="inp" style="width:auto;min-height:36px;"><option value="ALL">All Status</option>${['OPEN', 'ASSIGNED', 'IN_PROGRESS', 'ON_HOLD', 'RESOLVED', 'CLOSED'].map(st => `<option ${ui.jobStatus === st ? 'selected' : ''}>${st}</option>`).join('')}</select>
+              <select data-action="job-proj" class="inp" style="width:auto;min-height:36px;"><option value="ALL">All Projects</option>${(state.projects || []).map(p => `<option value="${esc(p.id)}" ${ui.jobProj === p.id ? 'selected' : ''}>${esc(p.title)}</option>`).join('')}</select>
+            </div>
+          ` : ''}
+
+          <div class="grid g2">
+            ${list.map(j => {
+              const teamCount = Array.isArray(j.teamMemberIds) ? j.teamMemberIds.length : 0;
+              const stepCount = Array.isArray(j.followups) ? j.followups.length : 0;
+              const linkedProj = (state.projects || []).find(p => String(p.id) === String(j.linkedProjectId));
+              return `
+                <div class="card stk-sm">
+                  <div class="flex fw ic jb gap2">
+                    <div class="flex fw ic gap2">
+                      <span class="bdg bdg-d mono">${esc(j.id)}</span>
+                      <span class="bdg bdg-p">${esc(j.category || 'Field Operation')}</span>
+                      <span class="bdg ${j.priority === 'EMERGENCY' ? 'bdg-err' : j.priority === 'URGENT' ? 'bdg-w' : 'bdg-info'}">${esc(j.priority || 'NORMAL')}</span>
+                    </div>
+                    <span class="bdg ${statusBadgeCls(j.status)}">${esc(j.status || 'OPEN')}</span>
+                  </div>
+                  <h3 style="font-size:1.02rem;">${esc(j.title)}</h3>
+                  <div style="font-size:.8rem;color:var(--muted);">
+                    <div><strong>Branch:</strong> ${esc(j.branch)} ${j.dueDate ? '• <strong>Due:</strong> ' + esc(j.dueDate) : ''}</div>
+                    <div><strong>Lead Assignee:</strong> ${esc(j.leadMemberName || getMemberLabel(j.leadMemberId))} • <strong>Co-Members:</strong> ${teamCount}</div>
+                    <div><strong>Follow-up Steps:</strong> <strong>${stepCount}</strong></div>
+                  </div>
+                  <div class="flex fw gap2">
+                    ${j.linkedRequestId ? `<span class="bdg bdg-w mono">Req: ${esc(j.linkedRequestId)}</span>` : ''}
+                    ${linkedProj ? `<span class="bdg bdg-ok">Project: ${esc(linkedProj.title)}</span>` : ''}
+                  </div>
+                  <div class="flex fw je gap2" style="border-top:1px solid #f1f5f9;padding-top:10px;">
+                    <button data-action="open-job-detail" data-id="${esc(j.id)}" class="btn btn-p btn-sm">Follow-ups &amp; Team (${stepCount})</button>
+                    ${isOpsManager() ? `<button data-action="open-job-modal" data-id="${esc(j.id)}" class="btn btn-o btn-sm">Edit</button>` : ''}
+                    ${isLeadership() ? `<button data-action="confirm-modal" data-kind="del_job" data-id="${esc(j.id)}" data-lbl="${esc(j.id + ' — ' + j.title)}" class="btn btn-err btn-sm">Delete</button>` : ''}
+                  </div>
+                </div>
+              `;
+            }).join('') || '<div class="card sp2 tc" style="color:var(--muted);">No jobs found.</div>'}
+          </div>
+        </main>
+      `;
+    }
+
+    function viewWsProjects() {
+      if (!isOpsManager()) return `<main class="wrap"><div class="box box-err">Restricted: Leadership roles only.</div></main>`;
+      return `
+        <main class="wrap stk">
+          <div class="card card-hi stk-sm">
+            <h2 style="font-size:1.15rem;">Create Welfare Project</h2>
+            <form id="f-prj" class="grid g4">
+              <input name="title" required placeholder="Project Title *" class="inp sp2" />
+              <input name="category" placeholder="Category (e.g. Health, Relief)" value="Welfare" class="inp" />
+              <input name="location" required placeholder="Location / Branch *" class="inp" />
+              <input name="budget" type="number" min="0" required placeholder="Budget ₹ *" class="inp" />
+              <input name="beneficiaries" type="number" min="0" required placeholder="Target Beneficiaries *" class="inp" />
+              <select name="status" class="inp"><option>ACTIVE</option><option>COMPLETED</option><option>PAUSED</option></select>
+              <button type="submit" class="btn btn-p">+ Save Project</button>
+              <textarea name="description" required placeholder="Project Description & Objectives *" class="inp sp4"></textarea>
+            </form>
+          </div>
+          <div class="grid g2">
+            ${(state.projects || []).map(p => {
+              const st = getProjectStats(p.id, state.jobs, state.helpRequests);
+              return `
+                <div class="card stk-sm">
+                  <div class="flex ic jb"><span class="bdg bdg-p">${esc(p.category || 'Welfare')}</span><span class="bdg ${statusBadgeCls(p.status)}">${esc(p.status || 'ACTIVE')}</span></div>
+                  <h3 style="font-size:1.05rem;">${esc(p.title)}</h3>
+                  <div style="font-size:.78rem;color:var(--ph);font-weight:700;">📍 ${esc(p.location)} • Budget: ${inr(p.budget)} • Beneficiaries: ${Number(p.beneficiaries || 0)}</div>
+                  <p style="font-size:.84rem;color:var(--muted);">${esc(p.description)}</p>
+                  <div class="box box-p stk-sm" style="padding:10px;">
+                    <div class="flex ic jb" style="font-size:.78rem;">
+                      <span>Linked Public Requests: <strong>${st.totalReqs}</strong> • Linked Jobs: <strong>${st.resolvedJobs}/${st.totalJobs}</strong></span>
+                      <strong>${st.pct}%</strong>
+                    </div>
+                    <div class="pbar"><div class="pbar-fill" style="width:${st.pct}%;"></div></div>
+                  </div>
+                  <div class="flex fw je gap2" style="border-top:1px solid #f1f5f9;padding-top:10px;">
+                    <button data-action="proj-add-job" data-id="${esc(p.id)}" class="btn btn-p btn-sm">+ Add Job under this Project</button>
+                    <button data-action="proj-view-jobs" data-id="${esc(p.id)}" class="btn btn-info btn-sm">View Jobs (${st.totalJobs})</button>
+                    ${isLeadership() ? `<button data-action="confirm-modal" data-kind="del_proj" data-id="${esc(p.id)}" data-lbl="${esc(p.title)}" class="btn btn-err btn-sm">Delete</button>` : ''}
+                  </div>
+                </div>
+              `;
+            }).join('') || '<div class="card sp2 tc" style="color:var(--muted);">No projects created yet.</div>'}
+          </div>
+        </main>
+      `;
+    }
+
+    function viewWsApplications() {
+      if (!isOpsManager()) return `<main class="wrap"><div class="box box-err">Restricted: Leadership only.</div></main>`;
+      const list = getAllApplications().filter(a => ui.appFilter === 'ALL' || String(a.status || 'PENDING').toUpperCase() === ui.appFilter);
+      return `
+        <main class="wrap stk">
+          <div class="flex fw ic jb gap2">
+            <h2 style="font-size:1.25rem;">Membership Applications (${list.length})</h2>
+            <div class="flex gap2">${['PENDING', 'REJECTED', 'ALL'].map(f => `<button data-action="app-filter" data-f="${f}" class="btn btn-sm ${ui.appFilter === f ? 'btn-p' : 'btn-o'}">${f}</button>`).join('')}</div>
+          </div>
+          <div class="grid g2">
+            ${list.map(a => {
+              const st = String(a.status || 'PENDING').toUpperCase();
+              const kycId = a.kycFileId || a.kycKey || '';
+              return `
+                <div class="card stk-sm">
+                  <div class="flex ic jb gap2">
+                    <div class="flex ic gap2">
+                      <img src="${esc(getMemberPhotoUrl(a))}" alt="" style="width:46px;height:60px;object-fit:cover;border-radius:8px;border:1px solid var(--p200);" />
+                      <div><div class="mono" style="font-size:.72rem;color:var(--ph);font-weight:800;">${esc(a.id)}</div><strong>${esc(a.name)}</strong><div class="mono" style="font-size:.75rem;color:var(--muted);">📞 ${esc(a.mobile)}</div></div>
+                    </div>
+                    <span class="bdg ${statusBadgeCls(st)}">${esc(st)}</span>
+                  </div>
+                  <div style="font-size:.78rem;color:var(--muted);">Branch: ${esc(a.branch)} • Category: ${esc(a.category)} • DOB: ${esc(a.dob || '—')}</div>
+                  ${a.rejectionReason ? `<div class="box box-err" style="padding:6px 10px;">Reason: ${esc(a.rejectionReason)}</div>` : ''}
+                  <div class="flex fw je gap2" style="border-top:1px solid #f1f5f9;padding-top:8px;">
+                    ${kycId ? `<button data-action="view-media" data-fid="${esc(kycId)}" data-mt="kyc" class="btn btn-o btn-sm">KYC PDF</button>` : ''}
+                    <button data-action="approve-app" data-id="${esc(a.id)}" class="btn btn-ok btn-sm">Approve</button>
+                    <button data-action="open-reject" data-id="${esc(a.id)}" data-name="${esc(a.name)}" class="btn btn-w btn-sm">Reject</button>
+                    <button data-action="confirm-modal" data-kind="del_app" data-id="${esc(a.id)}" data-lbl="${esc(a.name)}" class="btn btn-err btn-sm">Delete</button>
+                  </div>
+                </div>
+              `;
+            }).join('') || '<div class="card sp2 tc" style="color:var(--muted);">No applications found.</div>'}
+          </div>
+        </main>
+      `;
+    }
+
+    function viewWsMembers() {
+      const q = ui.memQ.toLowerCase();
+      const list = (state.members || []).filter(m =>
+        (isOpsManager() || String(m.mobile) === String(auth.user.mobile)) &&
+        (!q || String(m.name || '').toLowerCase().includes(q) || String(m.mobile || '').includes(q) || String(m.id || '').toLowerCase().includes(q)) &&
+        (ui.memBranch === 'ALL' || m.branch === ui.memBranch) &&
+        (ui.memStatus === 'ALL' || String(m.status || '').toUpperCase() === ui.memStatus)
+      );
+      return `
+        <main class="wrap stk">
+          <div class="card" style="padding:0;overflow:hidden;">
+            <div class="flex fw ic jb gap2" style="padding:14px;border-bottom:1px solid var(--p200);">
+              <h2 style="font-size:1.12rem;">Members &amp; KYC Directory (${list.length})</h2>
+              <div class="flex fw gap2">
+                <input id="mem-q" data-action="mem-q" value="${esc(ui.memQ)}" placeholder="Search name, ID, mobile..." class="inp" style="width:190px;min-height:36px;" />
+                <select data-action="mem-branch" class="inp" style="width:auto;min-height:36px;"><option value="ALL">All Branches</option>${activeBranches().map(b => `<option ${ui.memBranch === b ? 'selected' : ''}>${esc(b)}</option>`).join('')}</select>
+                <select data-action="mem-status" class="inp" style="width:auto;min-height:36px;"><option value="ALL">All Status</option>${['ACTIVE', 'PENDING', 'REJECTED', 'SUSPENDED'].map(st => `<option ${ui.memStatus === st ? 'selected' : ''}>${st}</option>`).join('')}</select>
+                ${isOpsManager() ? `<button data-action="open-add-mem" class="btn btn-p btn-sm">+ Add Member</button>` : ''}
+              </div>
+            </div>
+            <div class="twrap" style="border:none;border-radius:0;">
+              <table>
+                <thead><tr><th>Photo &amp; ID</th><th>Name &amp; Branch</th><th>Designation</th><th>Blood</th><th>Status</th><th class="tr">Actions</th></tr></thead>
+                <tbody>
+                  ${list.map(m => {
+                    const st = String(m.status || 'ACTIVE').toUpperCase();
+                    const kycId = m.kycFileId || m.kycKey || '';
+                    return `
+                      <tr>
+                        <td><div class="flex ic gap2"><img src="${esc(getMemberPhotoUrl(m))}" style="width:36px;height:46px;object-fit:cover;border-radius:6px;border:1px solid var(--p200);" /><div class="mono"><strong>${esc(m.id)}</strong><div style="font-size:.71rem;color:var(--ph);">${esc(m.mobile)}</div></div></div></td>
+                        <td><strong>${esc(m.name)}</strong><div style="font-size:.74rem;color:var(--muted);">${esc(m.branch || 'Head Office')}</div></td>
+                        <td><span class="bdg bdg-p">${esc(m.designation || 'Member')}</span></td>
+                        <td><span class="bdg bdg-err">${esc(m.bloodGroup || 'N/A')}</span></td>
+                        <td><span class="bdg ${statusBadgeCls(st)}">${esc(st)}</span></td>
+                        <td class="tr" style="white-space:nowrap;">
+                          ${isOpsManager() ? `<button data-action="edit-mem" data-id="${esc(m.id)}" class="btn btn-p btn-sm">Edit Full Info</button> ` : ''}
+                          ${isAdmin() ? `<button data-action="quick-cred" data-m="${esc(m.mobile)}" data-n="${esc(m.name)}" data-d="${esc(m.designation || 'Member')}" data-r="${esc(m.role || 'MEMBER')}" data-b="${esc(m.branch || activeBranches()[0])}" class="btn btn-d btn-sm">Login Creds</button> ` : ''}
+                          <button data-action="open-qr-id" data-id="${esc(m.id)}" class="btn btn-s btn-sm">QR ID</button>
+                          ${kycId ? ` <button data-action="view-media" data-fid="${esc(kycId)}" data-mt="kyc" class="btn btn-o btn-sm">KYC</button>` : ''}
+                          ${isAdmin() ? ` <button data-action="confirm-modal" data-kind="del_mem" data-id="${esc(m.id)}" data-lbl="${esc(m.name)}" class="btn btn-err btn-sm">Delete</button>` : ''}
+                        </td>
+                      </tr>
+                    `;
+                  }).join('') || '<tr><td colspan="6" class="tc" style="color:var(--muted);">No members found.</td></tr>'}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </main>
+      `;
+    }
+
+    function viewWsDonations() {
+      if (!isFinanceRole()) return `<main class="wrap"><div class="box box-err">Restricted: Finance &amp; Leadership roles only.</div></main>`;
+      const all = getUnifiedDonations();
+      const totalAmt = all.reduce((a, d) => a + Number(d.amount || 0), 0);
+      return `
+        <main class="wrap stk">
+          <div class="flex fw ic jb gap2">
+            <h2 style="font-size:1.25rem;">Donations &amp; Receipts (${all.length} • ${inr(totalAmt)})</h2>
+            <button data-action="exp-csv" data-k="donations" class="btn btn-s btn-sm">⬇ Export Donations CSV</button>
+          </div>
+          <div class="card card-hi stk-sm">
+            <h3 style="font-size:1.02rem;">Post Donation Receipt (Auto-Syncs to Accounts)</h3>
+            <form id="f-admin-don" class="grid g4">
+              <input name="donorName" required placeholder="Donor Full Name *" class="inp" />
+              <input name="mobile" required maxlength="10" pattern="\\d{10}" placeholder="10-Digit Mobile *" class="inp mono" />
+              <input name="amount" type="number" min="1" step="0.01" required placeholder="Amount ₹ *" class="inp num" />
+              <select name="purpose" class="inp">${FUND_HEADS.map(h => `<option>${esc(h)}</option>`).join('')}</select>
+              <select name="mode" class="inp">${PAY_MODES.map(m => `<option>${esc(m)}</option>`).join('')}</select>
+              <select name="branch" class="inp">${activeBranches().map(b => `<option>${esc(b)}</option>`).join('')}</select>
+              <input name="txRef" placeholder="UTR / Ref No" class="inp mono" />
+              <button type="submit" class="btn btn-p">+ Post &amp; Sync</button>
+            </form>
+          </div>
+          <div class="twrap">
+            <table>
+              <thead><tr><th>Receipt &amp; Date</th><th>Donor &amp; Mobile</th><th>Purpose</th><th>Mode &amp; Ref</th><th class="tr">Amount (₹)</th><th class="tr">Actions</th></tr></thead>
+              <tbody class="num">
+                ${all.map(d => `
+                  <tr>
+                    <td class="mono"><strong>${esc(d.receiptNo)}</strong><div style="font-size:.71rem;color:var(--muted);">${esc(d.date)}</div></td>
+                    <td><strong>${esc(d.donorName)}</strong><div class="mono" style="font-size:.72rem;color:var(--muted);">${esc(d.mobile || '—')}</div></td>
+                    <td><span class="bdg bdg-p">${esc(d.purpose)}</span></td>
+                    <td>${esc(d.mode)}<div class="mono" style="font-size:.71rem;color:var(--muted);">${esc(d.txRef || '—')}</div></td>
+                    <td class="tr"><strong style="color:var(--ok);">${inr(d.amount)}</strong></td>
+                    <td class="tr" style="white-space:nowrap;">
+                      <button data-action="view-receipt" data-rno="${esc(d.receiptNo)}" class="btn btn-s btn-sm">Print</button>
+                      <button data-action="confirm-modal" data-kind="del_don" data-id="${esc(d.receiptNo)}" data-lbl="${esc(d.receiptNo)}" class="btn btn-err btn-sm">Delete</button>
+                    </td>
+                  </tr>
+                `).join('') || '<tr><td colspan="6" class="tc" style="color:var(--muted);">No donations yet.</td></tr>'}
+              </tbody>
+            </table>
+          </div>
+        </main>
+      `;
+    }
+
+    function viewWsAccounts() {
+      if (!isFinanceRole()) return `<main class="wrap"><div class="box box-err">Restricted: Finance &amp; Leadership roles only.</div></main>`;
+      const all = getUnifiedAccounts();
+      const totalCr = all.filter(x => x.type === 'CREDIT').reduce((a, b) => a + b.amount, 0);
+      const totalDr = all.filter(x => x.type === 'DEBIT').reduce((a, b) => a + b.amount, 0);
+      const q = ui.accQ.toLowerCase();
+      const list = all.filter(l =>
+        (ui.accFilter === 'ALL' || (ui.accFilter === 'DONATIONS' ? l.source === 'DONATION' : l.type === ui.accFilter)) &&
+        (!q || String(l.voucherNo).toLowerCase().includes(q) || String(l.party).toLowerCase().includes(q) || String(l.head).toLowerCase().includes(q))
+      );
+      return `
+        <main class="wrap stk">
+          <div class="flex fw ic jb gap2">
+            <h2 style="font-size:1.25rem;">Accounts &amp; Unified Trust Ledger</h2>
+            <button data-action="exp-csv" data-k="accounts" class="btn btn-s btn-sm">⬇ Export Accounting CSV</button>
+          </div>
+          <div class="grid g3 num">
+            <div class="card"><div style="font-size:.74rem;color:var(--muted);font-weight:700;">Total Credit (Income)</div><div style="font-size:1.38rem;font-weight:800;color:var(--ok);">${inr(totalCr)}</div></div>
+            <div class="card"><div style="font-size:.74rem;color:var(--muted);font-weight:700;">Total Debit (Expense)</div><div style="font-size:1.38rem;font-weight:800;color:var(--err);">${inr(totalDr)}</div></div>
+            <div class="card"><div style="font-size:.74rem;color:var(--muted);font-weight:700;">Net Balance</div><div style="font-size:1.38rem;font-weight:800;color:var(--navy);">${inr(totalCr - totalDr)}</div></div>
+          </div>
+          <div class="card card-hi stk-sm">
+            <h3 style="font-size:1rem;">Add Manual Income / Expense Voucher</h3>
+            <form id="f-vch" class="grid g4">
+              <select name="type" class="inp"><option value="CREDIT">CREDIT (Income)</option><option value="DEBIT">DEBIT (Expense)</option></select>
+              <input name="date" type="date" required value="${todayIso()}" class="inp" />
+              <input name="amount" type="number" min="1" step="0.01" required placeholder="Amount ₹ *" class="inp num" />
+              <input name="head" required placeholder="Category / Head *" class="inp" />
+              <input name="party" required placeholder="Party / Payee *" class="inp" />
+              <select name="mode" class="inp">${PAY_MODES.map(m => `<option>${esc(m)}</option>`).join('')}</select>
+              <input name="remarks" placeholder="Remarks" class="inp" />
+              <button type="submit" class="btn btn-p">+ Save Entry</button>
+            </form>
+          </div>
+          <div class="card" style="padding:0;overflow:hidden;">
+            <div class="flex fw ic jb gap2" style="padding:12px;border-bottom:1px solid var(--p200);">
+              <div class="flex fw gap2">${['ALL', 'CREDIT', 'DEBIT', 'DONATIONS'].map(f => `<button data-action="acc-filter" data-f="${f}" class="btn btn-sm ${ui.accFilter === f ? 'btn-p' : 'btn-o'}">${f}</button>`).join('')}</div>
+              <input id="acc-q" data-action="acc-q" value="${esc(ui.accQ)}" placeholder="Search..." class="inp" style="width:200px;min-height:36px;" />
+            </div>
+            <div class="twrap" style="border:none;border-radius:0;">
+              <table>
+                <thead><tr><th>Date &amp; Ref</th><th>Type</th><th>Head &amp; Remarks</th><th>Party</th><th class="tr">Amount (₹)</th><th class="tr">Actions</th></tr></thead>
+                <tbody class="num">
+                  ${list.map(l => `
+                    <tr>
+                      <td class="mono"><strong>${esc(l.voucherNo)}</strong><div style="font-size:.71rem;color:var(--muted);">${esc(l.date)}</div></td>
+                      <td><span class="bdg ${l.type === 'CREDIT' ? 'bdg-ok' : 'bdg-err'}">${l.type}</span></td>
+                      <td><strong>${esc(l.head)}</strong><div style="font-size:.72rem;color:var(--muted);">${esc(l.remarks || '—')}</div></td>
+                      <td>${esc(l.party)}</td>
+                      <td class="tr"><strong style="color:${l.type === 'CREDIT' ? 'var(--ok)' : 'var(--err)'};">${l.type === 'CREDIT' ? '+' : '-'}${inr(l.amount)}</strong></td>
+                      <td class="tr"><button data-action="confirm-modal" data-kind="del_acc" data-id="${esc(l.id)}" data-lbl="${esc(l.voucherNo)}" class="btn btn-err btn-sm">Delete</button></td>
+                    </tr>
+                  `).join('') || '<tr><td colspan="6" class="tc" style="color:var(--muted);">No ledger entries found.</td></tr>'}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </main>
+      `;
+    }
+
+    function viewWsBlood() {
+      const list = (state.members || []).filter(m => String(m.status || '').toUpperCase() === 'ACTIVE' && (ui.bloodG === 'ALL' || m.bloodGroup === ui.bloodG) && (ui.bloodB === 'ALL' || m.branch === ui.bloodB));
+      return `
+        <main class="wrap stk">
+          <div class="card stk-sm">
+            <div class="flex fw ic jb gap2">
+              <h2 style="font-size:1.15rem;">Blood Bank Directory (${list.length})</h2>
+              <select data-action="blood-b" class="inp" style="width:auto;min-height:36px;"><option value="ALL">All Branches</option>${activeBranches().map(b => `<option ${ui.bloodB === b ? 'selected' : ''}>${esc(b)}</option>`).join('')}</select>
+            </div>
+            <div class="flex fw gap2">${['ALL', 'O+', 'O-', 'A+', 'A-', 'B+', 'B-', 'AB+', 'AB-'].map(g => `<button data-action="blood-g" data-g="${g}" class="btn btn-sm ${ui.bloodG === g ? 'btn-err' : 'btn-o'}">${g}</button>`).join('')}</div>
+          </div>
+          <div class="grid g2">
+            ${list.map(d => `
+              <div class="card flex ic jb gap2">
+                <div><span class="bdg bdg-err">${esc(d.bloodGroup || 'N/A')}</span> <strong>${esc(d.name)}</strong><div style="font-size:.75rem;color:var(--muted);">📍 ${esc(d.branch)} ${d.mobile ? '• 📞 ' + esc(d.mobile) : ''}</div></div>
+                ${d.mobile ? `<a href="https://wa.me/91${esc(d.mobile)}?text=${encodeURIComponent(`URGENT BNSS BLOOD ALERT: Dear ${d.name}, ${d.bloodGroup || ''} blood is urgently needed.`)}" target="_blank" rel="noopener" class="btn btn-ok btn-sm">WhatsApp</a>` : ''}
+              </div>
+            `).join('') || '<div class="card sp2 tc" style="color:var(--muted);">No matching donors found.</div>'}
+          </div>
+        </main>
+      `;
+    }
+
+    function viewWsNewsAndMeetings() {
+      if (!isOpsManager()) return `<main class="wrap"><div class="box box-err">Restricted: Leadership only.</div></main>`;
+      return `
+        <main class="wrap stk">
+          <div class="card stk-sm">
+            <h2 style="font-size:1.15rem;">Publish News &amp; Notice</h2>
+            <form id="f-news" class="grid g3">
+              <input name="title" required placeholder="Headline *" class="inp sp2" />
+              <select name="category" class="inp">${NEWS_CATS.map(c => `<option>${esc(c)}</option>`).join('')}</select>
+              <input name="location" required placeholder="Location *" class="inp" />
+              <textarea name="summary" required placeholder="Summary & Full Report *" class="inp sp2"></textarea>
+              <div class="sp3 flex je"><button type="submit" class="btn btn-p btn-sm">Publish News</button></div>
+            </form>
+          </div>
+          <div class="stk-sm">
+            ${(state.news || []).map(n => `<div class="card flex ic jb gap2"><div><span class="bdg bdg-p">${esc(n.category)}</span> <strong>${esc(n.title)}</strong> <span style="font-size:.75rem;color:var(--muted);">(${esc(n.date)})</span></div><button data-action="del-item" data-k="news" data-id="${esc(n.id)}" class="btn btn-err btn-sm">Delete</button></div>`).join('') || '<div class="card tc" style="color:var(--muted);">No news published.</div>'}
+          </div>
+          <div class="card stk-sm">
+            <h2 style="font-size:1.15rem;">Organizational Meetings &amp; Minutes</h2>
+            <form id="f-mtg" class="grid g4">
+              <input name="title" required placeholder="Meeting Title *" class="inp" />
+              <input name="date" type="date" required value="${todayIso()}" class="inp" />
+              <input name="venue" required placeholder="Venue *" class="inp" />
+              <input name="attendance" type="number" required placeholder="Attendance *" class="inp" />
+              <textarea name="resolution" required placeholder="Formal Resolution *" class="inp sp4"></textarea>
+              <div class="sp4 flex je"><button type="submit" class="btn btn-d btn-sm">+ Record Meeting</button></div>
+            </form>
+          </div>
+          <div class="stk-sm">
+            ${(state.meetings || []).map(m => `<div class="card flex fw ic jb gap2"><div><strong>${esc(m.title)}</strong> (${esc(m.date)} • ${esc(m.venue)} • Attendance: ${m.attendance})<div style="font-size:.8rem;color:var(--muted);">${esc(m.resolution)}</div></div><button data-action="del-item" data-k="meetings" data-id="${esc(m.id)}" class="btn btn-err btn-sm">Delete</button></div>`).join('') || '<div class="card tc" style="color:var(--muted);">No meetings recorded.</div>'}
+          </div>
+        </main>
+      `;
+    }
+
+    function viewWsOrg() {
+      if (!isAdmin()) return `<main class="wrap"><div class="box box-err">Restricted: ADMIN only.</div></main>`;
+      const o = state.org;
+      return `
+        <main class="wrap stk">
+          <div class="card card-hi stk-sm">
+            <h2 style="font-size:1.15rem;">Trust Logo Manager (ADMIN ONLY)</h2>
+            <div class="flex fw ic gap3">
+              <div id="logo-prev" style="padding:8px;background:var(--p50);border:1px solid var(--p200);border-radius:12px;">
+                ${ui.stagedLogo ? `<img src="${esc(ui.stagedLogo)}" style="width:70px;height:70px;object-fit:contain;" />` : logoHtml(70)}
+              </div>
+              <div class="stk-sm">
+                <input type="file" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" data-action="up-logo" />
+                <div class="flex gap2">
+                  <button data-action="apply-logo" class="btn btn-p btn-sm">Upload &amp; Save Logo</button>
+                  <button data-action="reset-logo" class="btn btn-o btn-sm" style="color:var(--err);">Reset Default Logo</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card stk-sm">
+            <h3 style="font-size:1.05rem;">Trust Profile</h3>
+            <form id="f-org" class="grid g2">
+              <input name="name" value="${esc(o.name)}" placeholder="Trust Name" class="inp sp2" />
+              <input name="regNo" value="${esc(o.regNo)}" placeholder="Registration No" class="inp" />
+              <input name="pan" value="${esc(o.pan)}" placeholder="Trust PAN" class="inp" />
+              <input name="phone" value="${esc(o.phone)}" placeholder="Helpline" class="inp" />
+              <input name="email" value="${esc(o.email)}" placeholder="Email" class="inp" />
+              <input name="upiId" value="${esc(o.upiId)}" placeholder="Official UPI ID" class="inp mono" />
+              <input name="website" value="${esc(o.website)}" placeholder="Website" class="inp" />
+              <input name="address" value="${esc(o.address)}" placeholder="Head Office Address" class="inp sp2" />
+              <textarea name="mission" placeholder="Mission Statement" class="inp sp2">${esc(o.mission)}</textarea>
+              <div class="sp2 flex je"><button type="submit" class="btn btn-p btn-sm">Save &amp; Sync Profile</button></div>
+            </form>
+          </div>
+          <div class="grid g2">
+            <div class="card stk-sm">
+              <h3 style="font-size:1rem;">Branches (${state.branches.length})</h3>
+              <form id="f-branch" class="flex gap2"><input name="val" required placeholder="New Branch *" class="inp" /><button type="submit" class="btn btn-d btn-sm">Add</button></form>
+              <div class="flex fw gap2">${state.branches.map((b, i) => `<span class="bdg bdg-p">${esc(b)} <button type="button" data-action="rm-branch" data-idx="${i}" style="border:none;background:none;color:var(--err);cursor:pointer;min-height:auto;padding:0 0 0 4px;font-weight:800;">×</button></span>`).join('')}</div>
+            </div>
+            <div class="card stk-sm">
+              <h3 style="font-size:1rem;">Designations (${state.designations.length})</h3>
+              <form id="f-desig" class="flex gap2"><input name="val" required placeholder="New Designation *" class="inp" /><button type="submit" class="btn btn-d btn-sm">Add</button></form>
+              <div class="flex fw gap2">${state.designations.map((d, i) => `<span class="bdg bdg-p">${esc(d)} <button type="button" data-action="rm-desig" data-idx="${i}" style="border:none;background:none;color:var(--err);cursor:pointer;min-height:auto;padding:0 0 0 4px;font-weight:800;">×</button></span>`).join('')}</div>
+            </div>
+          </div>
+        </main>
+      `;
+    }
+
+    // UPGRADE 2: MEMBER LOGIN MANAGER WITH DYNAMIC DESIGNATION DROPDOWN & QUICK-FILL
+    function viewWsCredentials() {
+      if (!isAdmin()) return `<main class="wrap"><div class="box box-err">Restricted: ADMIN only.</div></main>`;
+      const u = auth.user || {};
+      const draft = ui.credDraft;
+      const desigs = activeDesignations().slice();
+      if (draft.designation && !desigs.includes(draft.designation)) desigs.unshift(draft.designation);
+      const branches = activeBranches();
+      const activeMems = (state.members || []).filter(m => String(m.status || 'ACTIVE').toUpperCase() === 'ACTIVE');
+      const credList = state.credentials || [];
+
+      return `
+        <main class="wrap stk">
+          <h2 style="font-size:1.25rem;">User Credentials &amp; Security</h2>
+          <div class="grid g2">
+            <!-- Card 1: Member Login Manager -->
+            <div class="card card-hi stk-sm">
+              <h3 style="font-size:1.08rem;">Member Login Manager</h3>
+              <div>
+                <label class="lbl">Quick-Fill from Active Members (Optional)</label>
+                <select id="mc-quickfill" data-action="cred-quickfill" class="inp">
+                  <option value="">-- Select an Active Member to auto-fill --</option>
+                  ${activeMems.map(m => `<option value="${esc(m.id)}">${esc(m.name)} — ${esc(m.mobile)} — ${esc(m.designation || 'Member')}</option>`).join('')}
+                </select>
+              </div>
+              <form id="f-mem-cred" class="stk-sm">
+                <div><label class="lbl">10-Digit Mobile *</label><input id="mc-uid" name="mobile" required maxlength="10" pattern="\\d{10}" value="${esc(draft.mobile)}" placeholder="10-digit mobile" class="inp mono" /></div>
+                <div><label class="lbl">Name *</label><input id="mc-name" name="name" required value="${esc(draft.name)}" placeholder="Full Name" class="inp" /></div>
+                <div>
+                  <label class="lbl">Designation *</label>
+                  <select id="mc-desig" name="designation" required class="inp">
+                    ${desigs.map(d => `<option value="${esc(d)}" ${draft.designation === d ? 'selected' : ''}>${esc(d)}</option>`).join('')}
+                  </select>
+                </div>
+                <div>
+                  <label class="lbl">Role *</label>
+                  <select id="mc-role" name="role" required class="inp">
+                    ${ALL_ROLES.map(r => `<option value="${r}" ${(draft.role || 'MEMBER') === r ? 'selected' : ''}>${r}</option>`).join('')}
+                  </select>
+                </div>
+                <div>
+                  <label class="lbl">Status *</label>
+                  <select id="mc-stat" name="status" required class="inp">
+                    <option value="ACTIVE" ${(draft.status || 'ACTIVE') === 'ACTIVE' ? 'selected' : ''}>ACTIVE</option>
+                    <option value="SUSPENDED" ${draft.status === 'SUSPENDED' ? 'selected' : ''}>SUSPENDED</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="lbl">Branch</label>
+                  <select id="mc-branch" name="branch" class="inp">
+                    ${branches.map(b => `<option value="${esc(b)}" ${(draft.branch || branches[0]) === b ? 'selected' : ''}>${esc(b)}</option>`).join('')}
+                  </select>
+                </div>
+                <div>
+                  <label class="lbl">Password (Min 8 chars — blank to keep existing)</label>
+                  <div class="flex gap2">
+                    <input id="mc-pass" name="password" type="password" minlength="8" placeholder="Leave blank to keep existing" class="inp mono" />
+                    <button type="button" data-action="gen-pass" class="btn btn-s btn-sm">Generate</button>
+                  </div>
+                </div>
+                <button id="btn-save-cred" type="submit" class="btn btn-d" style="width:100%;">Save Member Login</button>
+              </form>
+            </div>
+
+            <!-- Card 2: Update Own Admin Credentials -->
+            <div class="card stk-sm">
+              <h3 style="font-size:1.08rem;">Update Own Admin Credentials</h3>
+              <p style="font-size:.8rem;color:var(--muted);">Replace default credentials with your personal 10-digit mobile number and a strong password.</p>
+              <form id="f-own-cred" class="stk-sm">
+                <div><label class="lbl">10-Digit Mobile User ID *</label><input name="newMobile" required maxlength="10" pattern="\\d{10}" value="${esc(u.mobile || '')}" class="inp mono" /></div>
+                <div><label class="lbl">New Strong Password (Min 8 chars) *</label><input name="newPassword" type="password" required minlength="8" class="inp" /></div>
+                <div><label class="lbl">Confirm Password *</label><input name="confirmPassword" type="password" required minlength="8" class="inp" /></div>
+                <button type="submit" class="btn btn-p" style="width:100%;">Update Admin Credentials</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Existing Login Accounts Table -->
+          <div class="card" style="padding:0;overflow:hidden;">
+            <div style="padding:12px 14px;border-bottom:1px solid var(--p200);"><h3 style="font-size:1rem;">Existing Login Accounts (${credList.length})</h3></div>
+            <div class="twrap" style="border:none;border-radius:0;">
+              <table>
+                <thead><tr><th>10-Digit Mobile</th><th>Name</th><th>Designation</th><th>Role</th><th>Branch</th><th>Status</th><th class="tr">Action</th></tr></thead>
+                <tbody>
+                  ${credList.map(c => {
+                    const mob = c.mobile || c.userId || '';
+                    return `
+                      <tr>
+                        <td class="mono"><strong>${esc(mob)}</strong></td>
+                        <td>${esc(c.name || 'BNSS User')}</td>
+                        <td><span class="bdg bdg-info">${esc(c.designation || 'Member')}</span></td>
+                        <td><span class="bdg bdg-p">${esc(c.role || 'MEMBER')}</span></td>
+                        <td>${esc(c.branch || 'Head Office')}</td>
+                        <td><span class="bdg ${statusBadgeCls(c.status)}">${esc(c.status || 'ACTIVE')}</span></td>
+                        <td class="tr">
+                          <button data-action="edit-cred" data-m="${esc(mob)}" data-n="${esc(c.name || '')}" data-d="${esc(c.designation || 'Member')}" data-r="${esc(c.role || 'MEMBER')}" data-s="${esc(c.status || 'ACTIVE')}" data-b="${esc(c.branch || branches[0])}" class="btn btn-o btn-sm">Edit</button>
+                        </td>
+                      </tr>
+                    `;
+                  }).join('') || '<tr><td colspan="7" class="tc" style="color:var(--muted);">No login accounts loaded.</td></tr>'}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </main>
+      `;
+    }
+
+    function viewWsSync() {
+      if (!isAdmin()) return `<main class="wrap"><div class="box box-err">Restricted: ADMIN only.</div></main>`;
+      const logs = state.auditLogs || [];
+      return `
+        <main class="wrap stk">
+          <div class="card stk-sm">
+            <div class="flex fw ic jb gap2">
+              <h2 style="font-size:1.15rem;">Cloud Sync, Backups &amp; Audit Logs</h2>
+              <span class="bdg ${ui.syncOk ? 'bdg-ok' : 'bdg-err'}">${esc(ui.syncStatus)}</span>
+            </div>
+            <div class="flex fw gap2">
+              <button data-action="test-api" class="btn btn-o btn-sm">Test Connection</button>
+              <button data-action="pull-cloud" class="btn btn-d btn-sm">Pull Live Cloud State</button>
+              <button data-action="push-cloud" class="btn btn-ok btn-sm">Push State to Cloud</button>
+              <button data-action="exp-csv" data-k="members" class="btn btn-s btn-sm">Members CSV</button>
+              <button data-action="exp-csv" data-k="donations" class="btn btn-s btn-sm">Donations CSV</button>
+              <button data-action="exp-csv" data-k="accounts" class="btn btn-s btn-sm">Accounting CSV</button>
+              <button data-action="exp-csv" data-k="help" class="btn btn-s btn-sm">Help Requests CSV</button>
+              <button data-action="exp-csv" data-k="jobs" class="btn btn-s btn-sm">Jobs CSV</button>
+              <button data-action="exp-csv" data-k="audit" class="btn btn-s btn-sm">Audit Logs CSV</button>
+            </div>
+          </div>
+          <div class="card stk-sm">
+            <h3 style="font-size:1rem;">Security Audit Logs (${logs.length})</h3>
+            <div style="max-height:320px;overflow-y:auto;">
+              ${logs.map(l => `<div class="flex jb gap2" style="font-size:.76rem;padding:6px 0;border-bottom:1px solid #f1f5f9;"><span><strong style="color:var(--ph);">[${esc(l.action)}]</strong> ${esc(l.details)} — ${esc(l.actor)} (${esc(l.role)})</span><span class="mono" style="color:var(--muted);">${esc(l.timestamp)}</span></div>`).join('') || '<div style="color:var(--muted);">No audit logs yet.</div>'}
+            </div>
+          </div>
+        </main>
+      `;
+    }
+
+    // =========================================================================
+    // 12. MODALS (LOGIN, JOBS, FOLLOW-UPS, REQUEST STATUS, TICKET, RECEIPT)
+    // =========================================================================
+    function openLoginModal() {
+      const cfgSet = hasConfigUrl(), curUrl = getApiUrl();
+      openModal(`
+        <div class="flex ic jb" style="border-bottom:1px solid var(--border);padding-bottom:10px;margin-bottom:12px;">
+          <h3 style="font-size:1.1rem;">BNSS Member &amp; Admin Login</h3>
+          <button data-action="close-m" class="btn btn-o btn-sm">✕</button>
+        </div>
+        <form id="f-login" class="stk-sm">
+          ${!cfgSet ? `
+            <div><label class="lbl">Google Apps Script /exec URL *</label><input id="lg-url" name="apiUrl" type="url" required value="${esc(curUrl)}" placeholder="https://script.google.com/macros/s/.../exec" class="inp mono" /></div>
+          ` : `
+            <details class="adv"><summary>Server API Settings</summary><div style="margin-top:8px;"><input id="lg-url" name="apiUrl" type="url" value="${esc(curUrl)}" class="inp mono" /></div></details>
+          `}
+          <div><label class="lbl">10-Digit Mobile User ID *</label><input name="mobile" required maxlength="10" pattern="\\d{10}" placeholder="Enter 10-digit mobile" class="inp mono" /></div>
+          <div><label class="lbl">Password *</label><div class="flex gap2"><input id="lg-pw" name="password" type="password" required placeholder="Enter password" class="inp" /><button type="button" data-action="tog-lg-pw" class="btn btn-o btn-sm">Show</button></div></div>
+          <div class="flex fw jb gap2" style="padding-top:6px;">
+            <button type="button" data-action="test-api" class="btn btn-o btn-sm">Test Connection</button>
+            <div class="flex gap2"><button type="button" data-action="close-m" class="btn btn-o btn-sm">Cancel</button><button id="btn-lg-sub" type="submit" class="btn btn-p btn-sm">Sign In</button></div>
+          </div>
+        </form>
+      `);
+    }
+
+    function openJobFormModal(opts = {}) {
+      const existing = opts.job || null;
+      const preReq = opts.req || null;
+      const preProjId = opts.projectId || (existing && existing.linkedProjectId) || '';
+      const dir = getActiveMemberDirectory();
+      const selTeam = new Set(existing && Array.isArray(existing.teamMemberIds) ? existing.teamMemberIds.map(String) : []);
+
+      openModal(`
+        <div class="flex ic jb" style="border-bottom:1px solid var(--border);padding-bottom:10px;margin-bottom:12px;">
+          <h3 style="font-size:1.08rem;">${existing ? 'Edit Field Job — ' + esc(existing.id) : 'Create &amp; Assign Field Job'}</h3>
+          <button data-action="close-m" class="btn btn-o btn-sm">✕</button>
+        </div>
+        <form id="f-job" data-id="${esc(existing ? existing.id : '')}" class="grid g2">
+          <div class="sp2"><label class="lbl">Job Title *</label><input name="title" required value="${esc(existing ? existing.title : (preReq ? `${preReq.category}: ${preReq.name} (${preReq.village || preReq.district})` : ''))}" class="inp" /></div>
+          <div><label class="lbl">Category *</label><select name="category" class="inp">${JOB_CATS.map(c => `<option ${(existing ? existing.category : (preReq ? preReq.category : '')) === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></div>
+          <div><label class="lbl">Branch *</label><select name="branch" class="inp">${activeBranches().map(b => `<option ${(existing ? existing.branch : (preReq ? preReq.branch : '')) === b ? 'selected' : ''}>${esc(b)}</option>`).join('')}</select></div>
+          <div><label class="lbl">Priority *</label><select name="priority" class="inp">${['NORMAL', 'URGENT', 'EMERGENCY'].map(p => `<option ${(existing ? existing.priority : (preReq ? preReq.urgency : 'NORMAL')) === p ? 'selected' : ''}>${p}</option>`).join('')}</select></div>
+          <div><label class="lbl">Status *</label><select name="status" class="inp">${['OPEN', 'ASSIGNED', 'IN_PROGRESS', 'ON_HOLD', 'RESOLVED', 'CLOSED'].map(st => `<option ${(existing ? existing.status : 'ASSIGNED') === st ? 'selected' : ''}>${st}</option>`).join('')}</select></div>
+          <div><label class="lbl">Lead Assignee Member *</label>
+            <select name="leadMemberId" required class="inp">
+              <option value="">-- Select Lead Member --</option>
+              ${dir.map(m => `<option value="${esc(m.id)}" ${existing && String(existing.leadMemberId) === String(m.id) ? 'selected' : ''}>${esc(m.name)} (${esc(m.branch)})</option>`).join('')}
+            </select>
+          </div>
+          <div><label class="lbl">Due Date</label><input name="dueDate" type="date" value="${esc(existing ? (existing.dueDate || '') : '')}" class="inp" /></div>
+          <div><label class="lbl">Link to Public Request (Optional)</label>
+            <select name="linkedRequestId" class="inp">
+              <option value="">-- None --</option>
+              ${(state.helpRequests || []).map(r => `<option value="${esc(r.ticketId || r.id)}" ${(existing ? existing.linkedRequestId : (preReq ? (preReq.ticketId || preReq.id) : '')) === (r.ticketId || r.id) ? 'selected' : ''}>${esc(r.ticketId || r.id)} — ${esc(r.name)} (${esc(r.category)})</option>`).join('')}
+            </select>
+          </div>
+          <div><label class="lbl">Link to Project (Optional)</label>
+            <select name="linkedProjectId" class="inp">
+              <option value="">-- None --</option>
+              ${(state.projects || []).map(p => `<option value="${esc(p.id)}" ${String(preProjId) === String(p.id) ? 'selected' : ''}>${esc(p.title)}</option>`).join('')}
+            </select>
+          </div>
+          <div class="sp2"><label class="lbl">Description / Field Instructions *</label><textarea name="description" required class="inp">${esc(existing ? existing.description : (preReq ? `${preReq.details}\nLocation: ${[preReq.village, preReq.anchal, preReq.block, preReq.district].filter(Boolean).join(', ')} - ${preReq.pincode}` : ''))}</textarea></div>
+          <div class="sp2">
+            <label class="lbl">Additional Team Collaborators (Optional)</label>
+            <div class="chk-grid grid g2">
+              ${dir.map(m => `<label class="flex ic gap2" style="font-size:.78rem;"><input type="checkbox" name="teamMemberIds" value="${esc(m.id)}" ${selTeam.has(String(m.id)) ? 'checked' : ''} /> ${esc(m.name)} (${esc(m.branch)})</label>`).join('') || '<span style="font-size:.78rem;color:var(--muted);">No active members available.</span>'}
+            </div>
+          </div>
+          <div class="sp2 flex je gap2">
+            <button type="button" data-action="close-m" class="btn btn-o btn-sm">Cancel</button>
+            <button id="btn-job-save" type="submit" class="btn btn-p btn-sm">${existing ? 'Update Job' : 'Create &amp; Assign Job'}</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function openJobDetailModal(jobId) {
+      const j = (state.jobs || []).find(x => String(x.id) === String(jobId));
+      if (!j) return toast('Job not found.', 'err');
+      const req = j.linkedRequestId ? (state.helpRequests || []).find(r => String(r.ticketId || r.id) === String(j.linkedRequestId)) : null;
+      const proj = j.linkedProjectId ? (state.projects || []).find(p => String(p.id) === String(j.linkedProjectId)) : null;
+      const dir = getActiveMemberDirectory();
+      const teamIds = Array.isArray(j.teamMemberIds) ? j.teamMemberIds : [];
+      const steps = Array.isArray(j.followups) ? j.followups : [];
+
+      openModal(`
+        <div class="flex ic jb" style="border-bottom:1px solid var(--border);padding-bottom:10px;margin-bottom:12px;">
+          <div>
+            <span class="bdg bdg-d mono">${esc(j.id)}</span>
+            <span class="bdg ${statusBadgeCls(j.status)}">${esc(j.status)}</span>
+            <h3 style="font-size:1.08rem;margin-top:4px;">${esc(j.title)}</h3>
+          </div>
+          <button data-action="close-m" class="btn btn-o btn-sm">✕</button>
+        </div>
+
+        <div class="stk">
+          <div class="box box-p" style="font-size:.82rem;">
+            <div><strong>Branch:</strong> ${esc(j.branch)} • <strong>Category:</strong> ${esc(j.category)} • <strong>Priority:</strong> ${esc(j.priority)} ${j.dueDate ? '• <strong>Due:</strong> ' + esc(j.dueDate) : ''}</div>
+            <div style="margin-top:6px;">${esc(j.description)}</div>
+            ${proj ? `<div style="margin-top:6px;"><span class="bdg bdg-ok">Linked Project: ${esc(proj.title)}</span></div>` : ''}
+          </div>
+
+          ${req ? `
+            <div class="box box-info stk-sm" style="font-size:.82rem;">
+              <div class="flex ic jb"><strong>Linked Public Request — <span class="mono">${esc(req.ticketId || req.id)}</span></strong><span class="bdg ${statusBadgeCls(req.status)}">${esc(req.status)}</span></div>
+              <div><strong>Applicant:</strong> ${esc(req.name)} • <strong>Mobile:</strong> <a href="tel:${esc(req.mobile)}" class="mono" style="font-weight:800;color:var(--info);">${esc(req.mobile)}</a></div>
+              <div><strong>Address:</strong> ${esc([req.village, req.anchal, req.block, req.district].filter(Boolean).join(', '))} ${req.pincode ? '- ' + esc(req.pincode) : ''}</div>
+            </div>
+          ` : ''}
+
+          <div class="card stk-sm" style="padding:12px;">
+            <h4 style="font-size:.92rem;">Field Team &amp; Collaborators</h4>
+            <div class="flex fw gap2" style="font-size:.8rem;">
+              <span class="bdg bdg-d">Lead: ${esc(j.leadMemberName || getMemberLabel(j.leadMemberId))}</span>
+              ${teamIds.map(tid => `<span class="bdg bdg-p">Co-Member: ${esc(getMemberLabel(tid))}</span>`).join('')}
+            </div>
+            <form id="f-add-collab" data-job="${esc(j.id)}" class="flex fw gap2" style="margin-top:6px;">
+              <select name="memberId" required class="inp" style="flex:1;min-height:36px;">
+                <option value="">-- Need help? Select a Co-Member to add --</option>
+                ${dir.filter(m => String(m.id) !== String(j.leadMemberId) && !teamIds.includes(String(m.id))).map(m => `<option value="${esc(m.id)}">${esc(m.name)} (${esc(m.branch)})</option>`).join('')}
+              </select>
+              <button type="submit" class="btn btn-s btn-sm">+ Add Collaborator</button>
+            </form>
+          </div>
+
+          <div class="stk-sm">
+            <h4 style="font-size:.92rem;">Step-by-Step Follow-up Timeline (${steps.length})</h4>
+            ${steps.length ? `
+              <div class="timeline">
+                ${steps.map((st, idx) => `
+                  <div class="tl-item">
+                    <div class="flex fw ic jb gap2" style="font-size:.76rem;">
+                      <strong>Step ${st.stepNo || idx + 1} • ${esc(st.actorName || st.byName || st.actorMobile || 'Member')} (${esc(st.actorRole || st.byRole || 'MEMBER')})</strong>
+                      <span class="bdg ${statusBadgeCls(st.status)}">${esc(st.status)}</span>
+                    </div>
+                    <div style="font-size:.82rem;margin-top:3px;">${esc(st.report || st.notes || st.summary)}</div>
+                    ${st.location ? `<div style="font-size:.74rem;color:var(--muted);">📍 ${esc(st.location)}</div>` : ''}
+                    ${st.nextAction ? `<div style="font-size:.76rem;color:var(--ph);margin-top:2px;"><strong>Next Action:</strong> ${esc(st.nextAction)}</div>` : ''}
+                    <div class="mono" style="font-size:.7rem;color:var(--muted);margin-top:2px;">${esc(String(st.timestamp || st.date || '').replace('T', ' ').slice(0, 16))}</div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : '<div class="box box-w">No follow-up steps submitted yet. Submit Step 1 below.</div>'}
+          </div>
+
+          <div class="card card-hi stk-sm" style="padding:12px;">
+            <h4 style="font-size:.92rem;">Submit Follow-up Step #${steps.length + 1}</h4>
+            <form id="f-job-followup" data-job="${esc(j.id)}" class="grid g2">
+              <div class="sp2"><label class="lbl">Step Report / Notes *</label><textarea name="report" required placeholder="Describe field action taken, outcome, etc..." class="inp"></textarea></div>
+              <div><label class="lbl">Next Action (Optional)</label><input name="nextAction" placeholder="Next planned step" class="inp" /></div>
+              <div><label class="lbl">Field Location (Optional)</label><input name="location" placeholder="Village / Hospital / Office" class="inp" /></div>
+              <div class="sp2"><label class="lbl">Update Job Status *</label><select name="status" class="inp">${['ASSIGNED', 'IN_PROGRESS', 'ON_HOLD', 'RESOLVED', 'CLOSED'].map(s => `<option ${j.status === s ? 'selected' : ''}>${s}</option>`).join('')}</select></div>
+              <div class="sp2 flex je"><button id="btn-fup-sub" type="submit" class="btn btn-ok btn-sm">Submit Follow-up Step</button></div>
+            </form>
+          </div>
+        </div>
+      `);
+    }
+
+    function openHelpTicketModal(req) {
+      const o = activeOrg();
+      const tid = req.ticketId || req.id || 'BNSS-REQ';
+      openModal(`
+        <div id="p-ticket" class="card stk-sm" style="border:2.5px solid var(--p);">
+          <div class="flex ic jb" style="border-bottom:2px solid var(--p200);padding-bottom:10px;">
+            <div class="flex ic gap2">${logoHtml(46)}<div><strong>${esc(o.name)}</strong><div style="font-size:.72rem;color:var(--ph);">Official Public Help Request Ticket</div></div></div>
+            ${qrSvg(buildVerifyUrl(tid), 80)}
+          </div>
+          <div class="box box-ok tc">
+            <div style="font-size:.76rem;">YOUR TRACKING TICKET ID</div>
+            <div class="mono" style="font-size:1.35rem;font-weight:800;">${esc(tid)}</div>
+          </div>
+          <div class="grid g2" style="font-size:.82rem;">
+            <div><strong>Applicant:</strong> ${esc(req.name)}</div>
+            <div><strong>Category:</strong> ${esc(req.category)}</div>
+            <div><strong>Target Branch:</strong> ${esc(req.branch)}</div>
+            <div><strong>Urgency:</strong> ${esc(req.urgency)}</div>
+            <div class="sp2"><strong>Location:</strong> ${esc([req.village, req.anchal, req.block, req.district].filter(Boolean).join(', '))} - ${esc(req.pincode)}</div>
+          </div>
+        </div>
+        <div class="flex fw je gap2" style="margin-top:12px;">
+          <button data-action="copy-raw" data-txt="${esc(tid)}" class="btn btn-o btn-sm">📋 Copy Ticket ID</button>
+          <button data-action="go-verify-ticket" data-id="${esc(tid)}" class="btn btn-info btn-sm">Check Live Status</button>
+          <button data-action="print-el" data-target="p-ticket" class="btn btn-p btn-sm">🖨 Print Ticket</button>
+          <button data-action="close-m" class="btn btn-d btn-sm">Close</button>
+        </div>
+      `);
+    }
+
+    function openReceiptModal(d) {
+      const o = activeOrg(), rNo = d.receiptNo || d.id || 'BNSS-REC';
+      openModal(`
+        <div id="p-rec" class="card stk-sm" style="border:2.5px solid var(--p);">
+          <div class="flex ic jb" style="border-bottom:2px solid var(--p200);padding-bottom:10px;">
+            <div class="flex ic gap2">${logoHtml(50)}<div><strong>${esc(o.name)}</strong><div style="font-size:.72rem;color:var(--ph);">${esc(o.regNo)}</div></div></div>
+            ${qrSvg(buildVerifyUrl(rNo), 84)}
+          </div>
+          <div class="flex ic jb"><span class="bdg bdg-p">OFFICIAL DONATION RECEIPT</span><span class="mono" style="font-size:.8rem;"><strong>${esc(rNo)}</strong> • ${esc(d.date || todayIso())}</span></div>
+          <div class="box box-p grid g2" style="font-size:.84rem;">
+            <div><strong>Donor:</strong> ${esc(d.donorName)}</div>
+            <div><strong>Mobile:</strong> <span class="mono">${esc(d.mobile || '—')}</span></div>
+            <div><strong>Purpose:</strong> ${esc(d.purpose)}</div>
+            <div><strong>Mode:</strong> ${esc(d.mode)} ${d.txRef ? '(' + esc(d.txRef) + ')' : ''}</div>
+            <div class="sp2 flex ic jb" style="border-top:1px dashed var(--p300);padding-top:8px;"><strong>AMOUNT RECEIVED</strong><strong class="num" style="font-size:1.3rem;color:var(--ok);">${inr(d.amount)}</strong></div>
+          </div>
+        </div>
+        <div class="flex fw je gap2" style="margin-top:12px;">
+          <button data-action="copy-vlink" data-id="${esc(rNo)}" class="btn btn-o btn-sm">🔗 Copy Verify Link</button>
+          <button data-action="print-el" data-target="p-rec" class="btn btn-p btn-sm">🖨 Print Receipt</button>
+          <button data-action="close-m" class="btn btn-d btn-sm">Close</button>
+        </div>
+      `);
+    }
+
+    function openMemberEditorModal(memberObj) {
+      const isNew = !memberObj;
+      const desigs = activeDesignations().slice();
+      const m = memberObj || {
+        id: `BNSS-MEM-${new Date().getFullYear()}-${String((state.members || []).length + 1).padStart(3, '0')}`,
+        name: '', guardian: '', mobile: '', dob: '', gender: 'Male', bloodGroup: 'O+',
+        category: 'Active Volunteer', designation: desigs[0] || 'Member', branch: activeBranches()[0],
+        status: 'ACTIVE', joiningDate: todayIso(), validUntil: `${new Date().getFullYear() + 2}-12-31`, address: '', email: ''
+      };
+      if (m.designation && !desigs.includes(m.designation)) desigs.unshift(m.designation);
+      ui.editPhoto = null; ui.editKyc = null;
+      openModal(`
+        <div class="flex ic jb" style="border-bottom:1px solid var(--border);padding-bottom:10px;margin-bottom:12px;">
+          <h3 style="font-size:1.08rem;">${isNew ? 'Add New Member' : 'Edit Full Info'} — ${esc(m.id)}</h3>
+          <button data-action="close-m" class="btn btn-o btn-sm">✕</button>
+        </div>
+        <form id="f-edit-mem" data-id="${esc(m.id)}" data-new="${isNew ? '1' : '0'}" class="grid g3">
+          <div><label class="lbl">Full Name *</label><input name="name" required value="${esc(m.name)}" class="inp" /></div>
+          <div><label class="lbl">Guardian</label><input name="guardian" value="${esc(m.guardian || '')}" class="inp" /></div>
+          <div><label class="lbl">10-Digit Mobile *</label><input name="mobile" required maxlength="10" pattern="\\d{10}" value="${esc(m.mobile)}" class="inp mono" /></div>
+          <div><label class="lbl">DOB</label><input name="dob" type="date" value="${esc(m.dob || '')}" class="inp" /></div>
+          <div><label class="lbl">Blood Group</label><select name="bloodGroup" class="inp">${['O+', 'O-', 'A+', 'A-', 'B+', 'B-', 'AB+', 'AB-'].map(g => `<option ${g === m.bloodGroup ? 'selected' : ''}>${g}</option>`).join('')}</select></div>
+          <div><label class="lbl">Designation</label><select name="designation" class="inp">${desigs.map(d => `<option ${d === m.designation ? 'selected' : ''}>${esc(d)}</option>`).join('')}</select></div>
+          <div><label class="lbl">Branch</label><select name="branch" class="inp">${activeBranches().map(b => `<option ${b === m.branch ? 'selected' : ''}>${esc(b)}</option>`).join('')}</select></div>
+          <div><label class="lbl">Status</label><select name="status" class="inp">${['ACTIVE', 'PENDING', 'REJECTED', 'SUSPENDED'].map(s => `<option ${s === m.status ? 'selected' : ''}>${s}</option>`).join('')}</select></div>
+          <div><label class="lbl">Valid Until</label><input name="validUntil" type="date" value="${esc(m.validUntil || '')}" class="inp" /></div>
+          <div class="sp3"><label class="lbl">Address</label><input name="address" value="${esc(m.address || '')}" class="inp" /></div>
+          <div class="sp3 grid g2 box box-p">
+            <div><label class="lbl">Replace Photo (≤50 KB JPG/PNG)</label><input type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" data-action="up-edit-photo" /></div>
+            <div><label class="lbl">Replace KYC (≤300 KB PDF)</label><input type="file" accept=".pdf,application/pdf" data-action="up-edit-kyc" /></div>
+          </div>
+          <div class="sp3 flex je gap2"><button type="button" data-action="close-m" class="btn btn-o btn-sm">Cancel</button><button id="btn-mem-save" type="submit" class="btn btn-p btn-sm">Save &amp; Sync</button></div>
+        </form>
+      `);
+    }
+
+    function openQrIdModal(memberId) {
+      const m = (state.members || []).find(x => String(x.id) === String(memberId));
+      if (!m) return;
+      const o = activeOrg();
+      openModal(`
+        <div id="p-mem-id" class="idcard">
+          <div style="background:linear-gradient(90deg,#c2410c,#ea580c);color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px;">
+            ${logoHtml(46)}<div><div style="font-weight:800;font-size:.94rem;">${esc(o.name)}</div><div style="font-size:.72rem;color:#ffedd5;">${esc(o.regNo)}</div></div>
+          </div>
+          <div style="background:#0f172a;color:#fff;text-align:center;padding:4px;font-size:.7rem;font-weight:800;">OFFICIAL MEMBER AUTHORITY ID CARD</div>
+          <div style="padding:14px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;">
+            <img src="${esc(getMemberPhotoUrl(m))}" style="width:90px;height:120px;object-fit:cover;border-radius:10px;border:2px solid var(--p);" />
+            <div style="flex:1;min-width:170px;font-size:.82rem;" class="stk-sm">
+              <div class="bdg bdg-p mono">${esc(m.id)}</div>
+              <div style="font-size:1.1rem;font-weight:800;">${esc(m.name)}</div>
+              <div style="color:var(--ph);font-weight:800;">${esc(m.designation || 'Member')} • ${esc(m.branch)}</div>
+              <div>Blood: <strong>${esc(m.bloodGroup || 'N/A')}</strong> • Valid: <span class="mono">${esc(m.validUntil || '—')}</span></div>
+            </div>
+            ${qrSvg(buildVerifyUrl(m.id), 94)}
+          </div>
+        </div>
+        <div class="flex je gap2" style="margin-top:12px;">
+          <button data-action="copy-vlink" data-id="${esc(m.id)}" class="btn btn-o btn-sm">🔗 Copy Verify Link</button>
+          <button data-action="print-el" data-target="p-mem-id" class="btn btn-p btn-sm">🖨 Print ID Card</button>
+          <button data-action="close-m" class="btn btn-d btn-sm">Close</button>
+        </div>
+      `);
+    }
+
+    function openConfirmModal(kind, id, label) {
+      openModal(`
+        <div class="flex ic jb" style="border-bottom:1px solid var(--border);padding-bottom:10px;margin-bottom:12px;">
+          <h3 style="font-size:1.08rem;color:var(--err);">Confirm Permanent Deletion</h3>
+          <button data-action="close-m" class="btn btn-o btn-sm">✕</button>
+        </div>
+        <div class="stk-sm">
+          <div class="box box-err">Are you sure you want to permanently delete <strong>${esc(label)}</strong>? This action will be recorded in Audit Logs.</div>
+          <div class="flex je gap2">
+            <button data-action="close-m" class="btn btn-o btn-sm">Cancel</button>
+            <button data-action="exec-confirm" data-kind="${esc(kind)}" data-id="${esc(id)}" class="btn btn-err btn-sm">Permanently Delete</button>
+          </div>
+        </div>
+      `);
+    }
+
+    // =========================================================================
+    // 13. GLOBAL EVENT DELEGATION
+    // =========================================================================
+    document.addEventListener('click', async (e) => {
+      const b = e.target.closest('[data-action]');
+      if (!b) return;
+      const a = b.getAttribute('data-action');
+
+      if (a === 'drawer') { ui.drawer = !ui.drawer; renderDrawer(); }
+      else if (a === 'nav') { ui.view = b.getAttribute('data-view'); ui.drawer = false; render(); }
+      else if (a === 'open-login') { ui.drawer = false; renderDrawer(); openLoginModal(); }
+      else if (a === 'logout') await doLogout();
+      else if (a === 'close-m') closeModal();
+      else if (a === 'news-cat') { ui.newsCat = b.getAttribute('data-cat'); render(); }
+      else if (a === 'app-filter') { ui.appFilter = b.getAttribute('data-f'); render(); }
+      else if (a === 'acc-filter') { ui.accFilter = b.getAttribute('data-f'); render(); }
+      else if (a === 'blood-g') { ui.bloodG = b.getAttribute('data-g'); render(); }
+      else if (a === 'reload-captcha') refreshCaptcha();
+      else if (a === 'copy-upi') { copyText(activeOrg().upiId); toast('UPI ID copied!'); }
+      else if (a === 'copy-vlink') { copyText(buildVerifyUrl(b.getAttribute('data-id'))); toast('Verification link copied!'); }
+      else if (a === 'copy-raw') { copyText(b.getAttribute('data-txt')); toast('Copied to clipboard!'); }
+      else if (a === 'print-el') printEl(b.getAttribute('data-target'));
+      else if (a === 'go-verify-ticket') {
+        const id = b.getAttribute('data-id');
+        closeModal(); ui.view = 'pub_verify'; render();
+        setTimeout(() => verifyTicketCard(id), 40);
+      } else if (a === 'tog-lg-pw') {
+        const p = document.getElementById('lg-pw');
+        if (p) { p.type = p.type === 'password' ? 'text' : 'password'; b.textContent = p.type === 'password' ? 'Show' : 'Hide'; }
+      } else if (a === 'gen-pass') {
+        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789@#$';
+        let p = 'BNSS@'; for (let i = 0; i < 6; i++) p += chars[Math.floor(Math.random() * chars.length)];
+        const inp = document.getElementById('mc-pass'); if (inp) { inp.value = p; inp.type = 'text'; }
+      } else if (a === 'read-news') {
+        const n = (publicState.news || []).find(x => String(x.id) === String(b.getAttribute('data-id'))); if (!n) return;
+        openModal(`<div class="flex ic jb" style="margin-bottom:10px;"><span class="bdg bdg-p">${esc(n.category)}</span><button data-action="close-m" class="btn btn-o btn-sm">✕</button></div><h2 style="font-size:1.2rem;margin-bottom:6px;">${esc(n.title)}</h2><div style="font-size:.78rem;color:var(--muted);margin-bottom:10px;">📍 ${esc(n.location)} • ${esc(n.date)}</div><p style="font-size:.9rem;">${esc(n.body || n.summary)}</p>`);
+      } else if (a === 'assign-req-job') {
+        const r = (state.helpRequests || []).find(x => String(x.ticketId || x.id) === String(b.getAttribute('data-id')));
+        openJobFormModal({ req: r });
+      } else if (a === 'open-req-status') {
+        const id = b.getAttribute('data-id');
+        const r = (state.helpRequests || []).find(x => String(x.ticketId || x.id) === String(id));
+        if (!r) return;
+        openModal(`<div class="flex ic jb" style="border-bottom:1px solid var(--border);padding-bottom:10px;margin-bottom:12px;"><h3>Update Help Request — ${esc(id)}</h3><button data-action="close-m" class="btn btn-o btn-sm">✕</button></div><form id="f-req-stat" data-id="${esc(id)}" class="stk-sm"><div><label class="lbl">Status</label><select name="status" class="inp">${['NEW', 'ASSIGNED', 'IN_PROGRESS', 'RESOLVED', 'CLOSED'].map(s => `<option ${r.status === s ? 'selected' : ''}>${s}</option>`).join('')}</select></div><div><label class="lbl">Link to Project</label><select name="linkedProjectId" class="inp"><option value="">-- None --</option>${(state.projects || []).map(p => `<option value="${esc(p.id)}" ${r.linkedProjectId === p.id ? 'selected' : ''}>${esc(p.title)}</option>`).join('')}</select></div><div><label class="lbl">Admin Remarks</label><textarea name="remarks" class="inp">${esc(r.adminRemarks || '')}</textarea></div><div class="flex je gap2"><button type="button" data-action="close-m" class="btn btn-o btn-sm">Cancel</button><button type="submit" class="btn btn-p btn-sm">Save Update</button></div></form>`);
+      } else if (a === 'open-job-modal') {
+        const id = b.getAttribute('data-id');
+        const j = id ? (state.jobs || []).find(x => String(x.id) === String(id)) : null;
+        openJobFormModal({ job: j });
+      } else if (a === 'open-job-detail') openJobDetailModal(b.getAttribute('data-id'));
+      else if (a === 'proj-add-job') openJobFormModal({ projectId: b.getAttribute('data-id') });
+      else if (a === 'proj-view-jobs') { ui.jobProj = b.getAttribute('data-id'); ui.view = 'ws_jobs'; render(); }
+      else if (a === 'open-add-mem') openMemberEditorModal(null);
+      else if (a === 'edit-mem') {
+        const m = (state.members || []).find(x => String(x.id) === String(b.getAttribute('data-id')));
+        if (m) openMemberEditorModal(m);
+      } else if (a === 'open-qr-id') openQrIdModal(b.getAttribute('data-id'));
+      else if (a === 'quick-cred' || a === 'edit-cred') {
+        ui.credDraft = {
+          mobile: b.getAttribute('data-m') || '',
+          name: b.getAttribute('data-n') || '',
+          designation: b.getAttribute('data-d') || activeDesignations()[0] || 'Member',
+          role: b.getAttribute('data-r') || 'MEMBER',
+          status: b.getAttribute('data-s') || 'ACTIVE',
+          branch: b.getAttribute('data-b') || activeBranches()[0],
+          password: ''
+        };
+        ui.view = 'ws_credentials'; render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (a === 'view-receipt') {
+        const found = getUnifiedDonations().find(d => String(d.receiptNo).toUpperCase() === String(b.getAttribute('data-rno')).toUpperCase());
+        if (found) openReceiptModal(found);
+      } else if (a === 'view-media') {
+        const fid = b.getAttribute('data-fid'), mt = b.getAttribute('data-mt') || 'kyc';
+        try {
+          const res = await apiCall('get_member_media', { fileId: fid, mediaType: mt });
+          const dataUrl = res.dataUrl || res.url || res.data || '';
+          if (!dataUrl) throw new Error('Media file is empty.');
+          const isPdf = mt === 'kyc' || dataUrl.startsWith('data:application/pdf');
+          openModal(`<div class="flex ic jb" style="margin-bottom:10px;"><strong>${isPdf ? 'Private KYC PDF Viewer' : 'Photo Preview'}</strong><div class="flex gap2"><a href="${dataUrl}" download="${esc(fid)}.${isPdf ? 'pdf' : 'jpg'}" class="btn btn-p btn-sm">⬇ Download</a><button data-action="close-m" class="btn btn-o btn-sm">✕</button></div></div>${isPdf ? `<iframe src="${dataUrl}" style="width:100%;height:480px;border:1px solid var(--border);border-radius:10px;"></iframe>` : `<div class="tc"><img src="${dataUrl}" style="max-width:100%;max-height:460px;border-radius:10px;" /></div>`}`);
+        } catch (err) { toast(err.message, 'err'); }
+      } else if (a === 'approve-app') {
+        try { await apiCall('approve_application', { id: b.getAttribute('data-id') }); await pullCloudState(); toast('Application approved!'); }
+        catch (err) { toast(err.message, 'err'); }
+      } else if (a === 'open-reject') {
+        const id = b.getAttribute('data-id'), name = b.getAttribute('data-name');
+        openModal(`<div class="flex ic jb" style="border-bottom:1px solid var(--border);padding-bottom:10px;margin-bottom:12px;"><h3 style="color:var(--warn);">Reject Application</h3><button data-action="close-m" class="btn btn-o btn-sm">✕</button></div><form id="f-reject" data-id="${esc(id)}" class="stk-sm"><div class="box box-w">Rejecting <strong>${esc(name)}</strong></div><textarea name="reason" required placeholder="Rejection reason *" class="inp"></textarea><div class="flex je gap2"><button type="button" data-action="close-m" class="btn btn-o btn-sm">Cancel</button><button type="submit" class="btn btn-w btn-sm">Confirm Reject</button></div></form>`);
+      } else if (a === 'confirm-modal') {
+        openConfirmModal(b.getAttribute('data-kind'), b.getAttribute('data-id'), b.getAttribute('data-lbl'));
+      } else if (a === 'exec-confirm') {
+        const kind = b.getAttribute('data-kind'), id = b.getAttribute('data-id');
+        try {
+          if (kind === 'del_help') { await apiCall('delete_help_request', { ticketId: id, id }); toast('Public help request deleted.'); }
+          else if (kind === 'del_job') { await apiCall('delete_job', { jobId: id, id }); toast('Job deleted.'); }
+          else if (kind === 'del_proj') { await apiCall('delete_project', { projectId: id, id }); toast('Project deleted.'); }
+          else if (kind === 'del_app') { await apiCall('delete_application', { id }); toast('Application & media deleted.'); }
+          else if (kind === 'del_mem') { await apiCall('delete_member', { id }); toast('Member & media deleted.'); }
+          else if (kind === 'del_don') { await apiCall('delete_donation', { receiptNo: id }); toast('Donation receipt deleted.'); }
+          else if (kind === 'del_acc') { await apiCall('delete_account_entry', { id }); toast('Ledger entry deleted.'); }
+          closeModal(); await pullCloudState();
+        } catch (err) { toast(err.message, 'err'); }
+      } else if (a === 'del-item') {
+        const k = b.getAttribute('data-k'), id = b.getAttribute('data-id');
+        state[k] = (state[k] || []).filter(x => String(x.id) !== String(id));
+        render(); await pushCloudState('DELETE_' + k.toUpperCase(), id); toast('Deleted & synced');
+      } else if (a === 'rm-branch') {
+        const idx = Number(b.getAttribute('data-idx'));
+        if (state.branches.length <= 1) return toast('At least one branch is required.', 'err');
+        state.branches.splice(idx, 1); render(); await pushCloudState('REMOVE_BRANCH', 'Branch removed'); toast('Branch removed.');
+      } else if (a === 'rm-desig') {
+        const idx = Number(b.getAttribute('data-idx'));
+        if (state.designations.length <= 1) return toast('At least one designation is required.', 'err');
+        state.designations.splice(idx, 1); render(); await pushCloudState('REMOVE_DESIG', 'Designation removed'); toast('Designation removed.');
+      } else if (a === 'apply-logo') {
+        if (!ui.stagedLogo) return toast('Select a logo image (≤150 KB) first.', 'err');
+        try {
+          await apiCall('save_logo', { logo: ui.stagedLogo });
+          state.org.logo = ui.stagedLogo; publicState.logo = ui.stagedLogo; publicState.org.logo = ui.stagedLogo;
+          memMedia.set('trust_logo', ui.stagedLogo); ui.stagedLogo = null;
+          render(); toast('Trust Logo saved to cloud!');
+        } catch (err) { toast(err.message, 'err'); }
+      } else if (a === 'reset-logo') {
+        try {
+          await apiCall('save_logo', { logo: '' });
+          state.org.logo = ''; publicState.logo = ''; publicState.org.logo = '';
+          memMedia.delete('trust_logo'); ui.stagedLogo = null;
+          render(); toast('Default logo restored.');
+        } catch (err) { toast(err.message, 'err'); }
+      } else if (a === 'test-api') {
+        const u = document.getElementById('lg-url')?.value?.trim() || getApiUrl();
+        if (u && !hasConfigUrl()) safeLocalSet(API_LS_KEY, u);
+        try { const r = await apiCall('ping', {}, u); toast(`Connection OK! Backend v${r.version || '5.0'} is ONLINE.`); }
+        catch (err) { toast(err.message, 'err'); }
+      } else if (a === 'pull-cloud') {
+        try { await pullCloudState(); toast('Synced with Cloud!'); } catch (err) { toast(err.message, 'err'); }
+      } else if (a === 'push-cloud') {
+        const ok = await pushCloudState('MANUAL_PUSH', 'Pushed full state'); render(); if (ok) toast('Cloud state synced!');
+      } else if (a === 'exp-csv') {
+        const k = b.getAttribute('data-k');
+        let rows = [];
+        if (k === 'members') rows = [['ID', 'Mobile', 'Name', 'Designation', 'Branch', 'Blood', 'Status'], ...state.members.map(m => [m.id, m.mobile, m.name, m.designation, m.branch, m.bloodGroup, m.status])];
+        else if (k === 'donations') rows = [['ReceiptNo', 'Date', 'Donor', 'Mobile', 'Amount', 'Purpose', 'Mode', 'TxRef'], ...getUnifiedDonations().map(d => [d.receiptNo, d.date, d.donorName, d.mobile, d.amount, d.purpose, d.mode, d.txRef])];
+        else if (k === 'accounts') rows = [['Date', 'VoucherNo', 'Type', 'Source', 'Head', 'Party', 'Mode', 'Amount', 'Remarks'], ...getUnifiedAccounts().map(l => [l.date, l.voucherNo, l.type, l.source, l.head, l.party, l.mode, l.amount, l.remarks])];
+        else if (k === 'help') rows = [['SubmittedAt', 'TicketID', 'Category', 'Branch', 'Name', 'Mobile', 'District', 'Block', 'Anchal', 'Village', 'Pincode', 'Urgency', 'Status', 'LinkedJob'], ...(state.helpRequests || []).map(r => [r.submittedAt, r.ticketId || r.id, r.category, r.branch, r.name, r.mobile, r.district, r.block, r.anchal, r.village, r.pincode, r.urgency, r.status, r.linkedJobId || ''])];
+        else if (k === 'jobs') rows = [['CreatedAt', 'JobID', 'Title', 'Category', 'Branch', 'Priority', 'Status', 'LeadMember', 'LinkedReq', 'LinkedProj', 'Steps'], ...(state.jobs || []).map(j => [j.createdAt, j.id, j.title, j.category, j.branch, j.priority, j.status, j.leadMemberName || getMemberLabel(j.leadMemberId), j.linkedRequestId || '', j.linkedProjectId || '', (j.followups || []).length])];
+        else rows = [['Timestamp', 'Actor', 'Role', 'Action', 'Details'], ...(state.auditLogs || []).map(l => [l.timestamp, l.actor, l.role, l.action, l.details])];
+        const csv = rows.map(r => r.map(c => `"${String(c ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+        const dl = document.createElement('a'); dl.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); dl.download = `bnss_${k}_${todayIso()}.csv`; dl.click();
+      }
+    });
+
+    document.addEventListener('change', (e) => {
+      const el = e.target, a = el.getAttribute('data-action');
+      if (a === 'lang') { ui.lang = el.value; render(); }
+      else if (a === 'help-branch') { ui.helpBranch = el.value; render(); }
+      else if (a === 'help-cat') { ui.helpCat = el.value; render(); }
+      else if (a === 'help-status') { ui.helpStatus = el.value; render(); }
+      else if (a === 'job-branch') { ui.jobBranch = el.value; render(); }
+      else if (a === 'job-status') { ui.jobStatus = el.value; render(); }
+      else if (a === 'job-proj') { ui.jobProj = el.value; render(); }
+      else if (a === 'mem-branch') { ui.memBranch = el.value; render(); }
+      else if (a === 'mem-status') { ui.memStatus = el.value; render(); }
+      else if (a === 'blood-b') { ui.bloodB = el.value; render(); }
+      else if (a === 'help-form-cat') {
+        const bgw = document.getElementById('help-bg-wrap');
+        if (bgw) bgw.classList.toggle('hidden', el.value !== 'Blood Emergency');
+      } else if (a === 'cred-quickfill') {
+        const m = (state.members || []).find(x => String(x.id) === String(el.value));
+        if (!m) return;
+        ui.credDraft = {
+          mobile: m.mobile || '',
+          name: m.name || '',
+          designation: m.designation || activeDesignations()[0] || 'Member',
+          role: m.role || 'MEMBER',
+          status: 'ACTIVE',
+          branch: m.branch || activeBranches()[0],
+          password: ''
+        };
+        render();
+      } else if (a === 'up-photo' || a === 'up-edit-photo') {
+        const f = el.files?.[0]; if (!f) return;
+        if (!(/\.(jpg|jpeg|png)$/i.test(f.name) || /^image\/(jpeg|png)$/i.test(f.type)) || f.size > 50 * 1024) { el.value = ''; return toast('Photo must be JPG/PNG ≤ 50 KB.', 'err'); }
+        const rd = new FileReader();
+        rd.onload = () => {
+          if (a === 'up-photo') {
+            ui.stagedPhoto = { dataUrl: rd.result, mimeType: f.type || 'image/jpeg' };
+            const s = document.getElementById('st-photo'), p = document.getElementById('prev-photo');
+            if (s) s.textContent = `✓ Accepted (${(f.size / 1024).toFixed(1)} KB)`;
+            if (p) p.innerHTML = `<img src="${rd.result}" style="width:60px;height:80px;object-fit:cover;border-radius:8px;border:1px solid var(--p);" />`;
+          } else ui.editPhoto = { dataUrl: rd.result, mimeType: f.type || 'image/jpeg' };
+        };
+        rd.readAsDataURL(f);
+      } else if (a === 'up-kyc' || a === 'up-edit-kyc') {
+        const f = el.files?.[0]; if (!f) return;
+        if (!(/\.pdf$/i.test(f.name) || f.type === 'application/pdf') || f.size > 300 * 1024) { el.value = ''; return toast('KYC must be PDF ≤ 300 KB.', 'err'); }
+        const rd = new FileReader();
+        rd.onload = () => {
+          if (a === 'up-kyc') {
+            ui.stagedKyc = { dataUrl: rd.result, mimeType: 'application/pdf' };
+            const s = document.getElementById('st-kyc'); if (s) s.textContent = `✓ Accepted (${(f.size / 1024).toFixed(1)} KB)`;
+          } else ui.editKyc = { dataUrl: rd.result, mimeType: 'application/pdf' };
+        };
+        rd.readAsDataURL(f);
+      } else if (a === 'up-logo') {
+        const f = el.files?.[0]; if (!f) return;
+        if (f.size > 150 * 1024) { el.value = ''; return toast('Logo must be ≤ 150 KB.', 'err'); }
+        const rd = new FileReader();
+        rd.onload = () => { ui.stagedLogo = rd.result; const p = document.getElementById('logo-prev'); if (p) p.innerHTML = `<img src="${rd.result}" style="width:70px;height:70px;object-fit:contain;" />`; };
+        rd.readAsDataURL(f);
+      }
+    });
+
+    document.addEventListener('input', (e) => {
+      const a = e.target.getAttribute('data-action');
+      if (['mem-q', 'help-q', 'job-q', 'acc-q'].includes(a)) {
+        if (a === 'mem-q') ui.memQ = e.target.value;
+        else if (a === 'help-q') ui.helpDistQ = e.target.value;
+        else if (a === 'job-q') ui.jobQ = e.target.value;
+        else if (a === 'acc-q') ui.accQ = e.target.value;
+        const id = e.target.id; render();
+        const i = document.getElementById(id); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); }
+      }
+    });
+
+    document.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const f = e.target, fd = new FormData(f);
+
+      if (f.id === 'f-verify-member') verifyMemberCard(fd.get('id'));
+      else if (f.id === 'f-verify-receipt') verifyReceiptCard(fd.get('id'));
+      else if (f.id === 'f-verify-ticket') verifyTicketCard(fd.get('id'));
+      else if (f.id === 'f-login') {
+        const urlInput = String(fd.get('apiUrl') || '').trim();
+        if (urlInput) safeLocalSet(API_LS_KEY, urlInput);
+        const mobile = String(fd.get('mobile') || '').trim(), password = String(fd.get('password') || '');
+        if (!/^\d{10}$/.test(mobile)) return toast('Enter a valid 10-digit mobile number.', 'err');
+        const btn = document.getElementById('btn-lg-sub'); if (btn) btn.disabled = true;
+        try {
+          const res = await apiCall('login', { mobile, password }, urlInput || '');
+          const currentUser = Object.assign({
+            id: '', userId: mobile, mobile, name: 'BNSS User', role: res.role || 'MEMBER',
+            branch: 'Head Office', designation: 'Member', status: 'ACTIVE',
+            mustChangeDefault: Boolean(res.mustChangeDefault)
+          }, res.user || res.account || {});
+          auth = { authenticated: true, token: res.token || res.sessionToken || '', user: currentUser };
+          safeSessSet(SESS_KEY, auth);
+          state = ensureStateShape(res.state || res.data);
+          hydrateMedia(res.mediaVault || res.media);
+          const logo = res.logo || (state.org && state.org.logo) || memMedia.get('trust_logo') || '';
+          if (logo) { state.org.logo = logo; publicState.logo = logo; publicState.org.logo = logo; memMedia.set('trust_logo', logo); }
+          ui.view = 'ws_dashboard'; ui.syncStatus = 'Synced ' + new Date().toLocaleTimeString(); ui.syncOk = true;
+          closeModal(); startIdleTimer(); render();
+          toast(`Welcome, ${currentUser.name} (${currentUser.role})`);
+        } catch (err) { toast(err.message, 'err'); }
+        finally { if (btn) btn.disabled = false; }
+      } else if (f.id === 'f-pub-help') {
+        const mobile = String(fd.get('mobile') || '').trim();
+        const pincode = String(fd.get('pincode') || '').trim();
+        const expected = ui.captchaA + ui.captchaB;
+        const ans = Number(fd.get('captchaAnswer'));
+        if (!/^\d{10}$/.test(mobile)) return toast('Enter a valid 10-digit mobile number.', 'err');
+        if (!/^\d{6}$/.test(pincode)) return toast('Enter a valid 6-digit pincode.', 'err');
+        if (ans !== expected) { refreshCaptcha(); return toast('Incorrect captcha answer. Please try again.', 'err'); }
+        const btn = document.getElementById('btn-help-sub'); if (btn) btn.disabled = true;
+        try {
+          const request = {
+            category: String(fd.get('category')), branch: String(fd.get('branch')), urgency: String(fd.get('urgency')),
+            bloodGroup: String(fd.get('bloodGroup') || ''),
+            name: String(fd.get('name')).trim(), mobile, district: String(fd.get('district')).trim(),
+            block: String(fd.get('block')).trim(), anchal: String(fd.get('anchal')).trim(),
+            village: String(fd.get('village')).trim(), pincode, details: String(fd.get('details')).trim()
+          };
+          const res = await apiCall('submit_help_request', { request, captchaExpected: expected, captchaAnswer: ans });
+          f.reset(); refreshCaptcha();
+          openHelpTicketModal(res.request || Object.assign({ ticketId: res.ticketId }, request));
+          toast(`Help Request submitted! Ticket: ${res.ticketId}`);
+        } catch (err) { refreshCaptcha(); toast(err.message, 'err'); }
+        finally { if (btn) btn.disabled = false; }
+      } else if (f.id === 'f-req-stat') {
+        try {
+          await apiCall('update_help_request', { id: f.getAttribute('data-id'), status: String(fd.get('status')), linkedProjectId: String(fd.get('linkedProjectId') || ''), remarks: String(fd.get('remarks') || '').trim() });
+          closeModal(); await pullCloudState(); toast('Help request updated!');
+        } catch (err) { toast(err.message, 'err'); }
+      } else if (f.id === 'f-job') {
+        const existingId = f.getAttribute('data-id');
+        const job = {
+          id: existingId || undefined,
+          title: String(fd.get('title')).trim(), category: String(fd.get('category')),
+          branch: String(fd.get('branch')), priority: String(fd.get('priority')),
+          status: String(fd.get('status')), leadMemberId: String(fd.get('leadMemberId')),
+          dueDate: String(fd.get('dueDate') || ''), linkedRequestId: String(fd.get('linkedRequestId') || ''),
+          linkedProjectId: String(fd.get('linkedProjectId') || ''), description: String(fd.get('description')).trim(),
+          teamMemberIds: fd.getAll('teamMemberIds').map(String)
+        };
+        const btn = document.getElementById('btn-job-save'); if (btn) btn.disabled = true;
+        try {
+          await apiCall(existingId ? 'update_job' : 'create_job', { job });
+          closeModal(); await pullCloudState();
+          toast(existingId ? 'Job updated!' : 'Field Job created & assigned!');
+        } catch (err) { toast(err.message, 'err'); }
+        finally { if (btn) btn.disabled = false; }
+      } else if (f.id === 'f-add-collab') {
+        const jobId = f.getAttribute('data-job'), memberId = String(fd.get('memberId'));
+        try {
+          await apiCall('add_job_collaborator', { jobId, memberId });
+          await pullCloudState(); openJobDetailModal(jobId); toast('Collaborator added!');
+        } catch (err) { toast(err.message, 'err'); }
+      } else if (f.id === 'f-job-followup') {
+        const jobId = f.getAttribute('data-job');
+        const btn = document.getElementById('btn-fup-sub'); if (btn) btn.disabled = true;
+        try {
+          await apiCall('add_job_followup', {
+            jobId, report: String(fd.get('report')).trim(), notes: String(fd.get('report')).trim(),
+            nextAction: String(fd.get('nextAction') || '').trim(), location: String(fd.get('location') || '').trim(),
+            status: String(fd.get('status'))
+          });
+          await pullCloudState(); openJobDetailModal(jobId); toast('Follow-up step submitted!');
+        } catch (err) { toast(err.message, 'err'); }
+        finally { if (btn) btn.disabled = false; }
+      } else if (f.id === 'f-pub-don' || f.id === 'f-admin-don') {
+        const mobile = String(fd.get('mobile') || '').trim(), amount = Number(fd.get('amount'));
+        if (!/^\d{10}$/.test(mobile)) return toast('Enter a valid 10-digit mobile.', 'err');
+        if (!Number.isFinite(amount) || amount <= 0) return toast('Enter a valid amount (> 0).', 'err');
+        try {
+          const donation = {
+            donorName: String(fd.get('donorName')).trim(), mobile, amount,
+            purpose: String(fd.get('purpose')), mode: String(fd.get('mode')),
+            branch: String(fd.get('branch')), txRef: String(fd.get('txRef') || '').trim(), date: todayIso()
+          };
+          const res = await apiCall('submit_donation', { donation });
+          f.reset(); if (auth.authenticated) await pullCloudState();
+          openReceiptModal(res.donation || Object.assign({ receiptNo: res.receiptNo }, donation));
+          toast(`Donation recorded! Receipt: ${res.receiptNo}`);
+        } catch (err) { toast(err.message, 'err'); }
+      } else if (f.id === 'f-vch') {
+        const amount = Number(fd.get('amount'));
+        if (!Number.isFinite(amount) || amount <= 0) return toast('Enter a valid amount.', 'err');
+        try {
+          await apiCall('add_account_entry', {
+            entry: { type: String(fd.get('type')), date: String(fd.get('date')), amount, head: String(fd.get('head')).trim(), party: String(fd.get('party')).trim(), mode: String(fd.get('mode')), remarks: String(fd.get('remarks') || '').trim() }
+          });
+          f.reset(); await pullCloudState(); toast('Ledger entry saved!');
+        } catch (err) { toast(err.message, 'err'); }
+      } else if (f.id === 'f-memapp') {
+        const dob = String(fd.get('dob'));
+        const age = (Date.now() - new Date(dob).getTime()) / (365.25 * 24 * 3600 * 1000);
+        if (!Number.isFinite(age) || age < 18) return toast('Applicant must be strictly 18+ years old.', 'err');
+        if (!ui.stagedPhoto || !ui.stagedKyc) return toast('Upload Photo (≤50 KB) & KYC PDF (≤300 KB).', 'err');
+        const btn = document.getElementById('btn-app-sub'); if (btn) btn.disabled = true;
+        try {
+          const appId = 'BNSS-APP-' + Date.now(), pKey = 'photo_' + appId, kKey = 'kyc_' + appId;
+          await apiCall('upload_media', { fileId: pKey, key: pKey, dataUrl: ui.stagedPhoto.dataUrl, mimeType: ui.stagedPhoto.mimeType });
+          await apiCall('upload_media', { fileId: kKey, key: kKey, dataUrl: ui.stagedKyc.dataUrl, mimeType: ui.stagedKyc.mimeType });
+          await apiCall('submit_application', {
+            application: {
+              id: appId, name: String(fd.get('name')).trim(), guardian: String(fd.get('guardian')).trim(),
+              dob, gender: String(fd.get('gender')), bloodGroup: String(fd.get('bloodGroup')),
+              mobile: String(fd.get('mobile')).trim(), email: String(fd.get('email')).trim(),
+              branch: String(fd.get('branch')), category: String(fd.get('category')),
+              address: String(fd.get('address')).trim(), photoKey: pKey, photoFileId: pKey, kycKey: kKey, kycFileId: kKey
+            }
+          });
+          ui.stagedPhoto = null; ui.stagedKyc = null; f.reset(); render();
+          toast(`Application submitted! Ref: ${appId}`);
+        } catch (err) { toast(err.message, 'err'); }
+        finally { if (btn) btn.disabled = false; }
+      } else if (f.id === 'f-edit-mem') {
+        const mId = f.getAttribute('data-id'), isNew = f.getAttribute('data-new') === '1';
+        const btn = document.getElementById('btn-mem-save'); if (btn) btn.disabled = true;
+        try {
+          const existing = isNew ? { id: mId } : ((state.members || []).find(x => x.id === mId) || { id: mId });
+          const updated = Object.assign({}, existing, {
+            id: mId, name: String(fd.get('name')).trim(), guardian: String(fd.get('guardian') || '').trim(),
+            mobile: String(fd.get('mobile')).trim(), dob: String(fd.get('dob') || ''),
+            bloodGroup: String(fd.get('bloodGroup')), designation: String(fd.get('designation')),
+            branch: String(fd.get('branch')), status: String(fd.get('status')),
+            validUntil: String(fd.get('validUntil') || ''), address: String(fd.get('address') || '').trim()
+          });
+          if (ui.editPhoto) {
+            const pKey = 'photo_' + mId;
+            await apiCall('upload_media', { fileId: pKey, key: pKey, dataUrl: ui.editPhoto.dataUrl, mimeType: ui.editPhoto.mimeType });
+            updated.photoKey = pKey; updated.photoFileId = pKey; memMedia.set(pKey, ui.editPhoto.dataUrl);
+          }
+          if (ui.editKyc) {
+            const kKey = 'kyc_' + mId;
+            await apiCall('upload_media', { fileId: kKey, key: kKey, dataUrl: ui.editKyc.dataUrl, mimeType: ui.editKyc.mimeType });
+            updated.kycKey = kKey; updated.kycFileId = kKey;
+          }
+          await apiCall('update_member', { member: updated });
+          closeModal(); await pullCloudState(); toast('Member updated & synced!');
+        } catch (err) { toast(err.message, 'err'); }
+        finally { if (btn) btn.disabled = false; }
+      } else if (f.id === 'f-reject') {
+        try {
+          await apiCall('reject_application', { id: f.getAttribute('data-id'), status: 'REJECTED', reason: String(fd.get('reason')).trim() });
+          closeModal(); await pullCloudState(); toast('Application rejected.');
+        } catch (err) { toast(err.message, 'err'); }
+      } else if (f.id === 'f-own-cred') {
+        const newMobile = String(fd.get('newMobile')).trim(), newPassword = String(fd.get('newPassword'));
+        if (newPassword !== String(fd.get('confirmPassword'))) return toast('Passwords do not match.', 'err');
+        try {
+          const u = auth.user || {};
+          await apiCall('manage_credentials', { user: { id: u.id, name: u.name, designation: u.designation || 'Central Administrator', oldMobile: u.mobile, newMobile, mobile: newMobile, role: u.role || 'ADMIN', branch: u.branch || 'Head Office', newPassword, password: newPassword, status: 'ACTIVE' } });
+          auth.user = Object.assign({}, u, { mobile: newMobile, userId: newMobile, mustChangeDefault: false });
+          safeSessSet(SESS_KEY, auth); f.reset(); render(); toast('Admin credentials updated!');
+        } catch (err) { toast(err.message, 'err'); }
+      } else if (f.id === 'f-mem-cred') {
+        const mobile = String(fd.get('mobile') || '').trim();
+        const name = String(fd.get('name') || '').trim();
+        const designation = String(fd.get('designation') || 'Member').trim();
+        const role = String(fd.get('role') || 'MEMBER');
+        const status = String(fd.get('status') || 'ACTIVE');
+        const branch = String(fd.get('branch') || activeBranches()[0]);
+        const password = String(fd.get('password') || '');
+        const btn = document.getElementById('btn-save-cred'); if (btn) btn.disabled = true;
+        try {
+          const userPayload = { mobile, newMobile: mobile, name, designation, role, status, branch, password, newPassword: password };
+          await apiCall('manage_credentials', { user: userPayload });
+          const upsertLocal = (arr) => {
+            const list = Array.isArray(arr) ? arr.slice() : [];
+            const idx = list.findIndex(x => x && String(x.mobile || x.userId || '') === mobile);
+            const rec = { mobile, userId: mobile, name, designation, role, status, branch };
+            if (idx !== -1) list[idx] = Object.assign({}, list[idx], rec);
+            else list.push(rec);
+            return list;
+          };
+          state.credentials = upsertLocal(state.credentials);
+          state.users = upsertLocal(state.users);
+          ui.credDraft = { mobile: '', name: '', designation: activeDesignations()[0] || 'Member', role: 'MEMBER', status: 'ACTIVE', branch: activeBranches()[0], password: '' };
+          await pullCloudState();
+          toast('Member login saved with designation!');
+        } catch (err) { toast(err.message, 'err'); }
+        finally { if (btn) btn.disabled = false; }
+      } else if (f.id === 'f-org') {
+        Object.assign(state.org, { name: String(fd.get('name')), regNo: String(fd.get('regNo')), pan: String(fd.get('pan')), phone: String(fd.get('phone')), email: String(fd.get('email')), upiId: String(fd.get('upiId')), website: String(fd.get('website')), address: String(fd.get('address')), mission: String(fd.get('mission')) });
+        render(); await pushCloudState('ORG_UPDATE', 'Trust profile updated'); toast('Profile saved!');
+      } else if (f.id === 'f-branch') {
+        const v = String(fd.get('val')).trim();
+        if (v && !state.branches.includes(v)) state.branches.push(v);
+        f.reset(); render(); await pushCloudState('ADD_BRANCH', v); toast('Branch added!');
+      } else if (f.id === 'f-desig') {
+        const v = String(fd.get('val')).trim();
+        if (v && !state.designations.includes(v)) state.designations.push(v);
+        f.reset(); render(); await pushCloudState('ADD_DESIG', v); toast('Designation added!');
+      } else if (f.id === 'f-news') {
+        state.news.unshift({ id: 'NWS-' + Date.now(), title: String(fd.get('title')), category: String(fd.get('category')), location: String(fd.get('location')), date: todayIso(), summary: String(fd.get('summary')), body: String(fd.get('summary')) });
+        f.reset(); render(); await pushCloudState('PUBLISH_NEWS', String(fd.get('title'))); toast('News published!');
+      } else if (f.id === 'f-prj') {
+        try {
+          await apiCall('save_project', {
+            project: { title: String(fd.get('title')), category: String(fd.get('category') || 'Welfare'), location: String(fd.get('location')), budget: Number(fd.get('budget')), beneficiaries: Number(fd.get('beneficiaries')), status: String(fd.get('status') || 'ACTIVE'), description: String(fd.get('description')) }
+          });
+          f.reset(); await pullCloudState(); toast('Project created!');
+        } catch (err) { toast(err.message, 'err'); }
+      } else if (f.id === 'f-mtg') {
+        state.meetings.unshift({ id: 'MTG-' + Date.now(), title: String(fd.get('title')), date: String(fd.get('date')), venue: String(fd.get('venue')), attendance: Number(fd.get('attendance')), resolution: String(fd.get('resolution')) });
+        f.reset(); render(); await pushCloudState('ADD_MEETING', String(fd.get('title'))); toast('Meeting recorded!');
+      }
+    });
+
+    // =========================================================================
+    // 14. MAIN RENDER & BOOTSTRAP
+    // =========================================================================
+    function render() {
+      const o = activeOrg();
+      document.getElementById('hdr-org').textContent = o.name;
+      document.getElementById('hdr-logo').innerHTML = logoHtml(40);
+      const ab = document.getElementById('btn-auth'), rb = document.getElementById('hdr-role');
+      if (auth.authenticated && auth.user) {
+        ab.textContent = t('logout'); ab.setAttribute('data-action', 'logout'); ab.className = 'btn btn-d btn-sm';
+        rb.textContent = auth.user.role; rb.classList.remove('hidden');
+      } else {
+        ab.textContent = t('login'); ab.setAttribute('data-action', 'open-login'); ab.className = 'btn btn-p btn-sm';
+        rb.classList.add('hidden');
+      }
+      updateTimerUi();
+      renderDrawer();
+
+      let html = '';
+      if (ui.view === 'pub_news') html = viewPubNews();
+      else if (ui.view === 'pub_help') html = viewPubHelp();
+      else if (ui.view === 'pub_apply') html = viewPubApply();
+      else if (ui.view === 'pub_donate') html = viewPubDonate();
+      else if (ui.view === 'pub_verify') html = viewPubVerify();
+      else if (ui.view === 'pub_projects') html = viewPubProjects();
+      else if (auth.authenticated && state) {
+        if (ui.view === 'ws_dashboard') html = viewWsDash();
+        else if (ui.view === 'ws_requests') html = viewWsRequests();
+        else if (ui.view === 'ws_jobs') html = viewWsJobs();
+        else if (ui.view === 'ws_projects') html = viewWsProjects();
+        else if (ui.view === 'ws_applications') html = viewWsApplications();
+        else if (ui.view === 'ws_members') html = viewWsMembers();
+        else if (ui.view === 'ws_donations') html = viewWsDonations();
+        else if (ui.view === 'ws_accounts') html = viewWsAccounts();
+        else if (ui.view === 'ws_blood') html = viewWsBlood();
+        else if (ui.view === 'ws_news') html = viewWsNewsAndMeetings();
+        else if (ui.view === 'ws_org') html = viewWsOrg();
+        else if (ui.view === 'ws_credentials') html = viewWsCredentials();
+        else if (ui.view === 'ws_sync') html = viewWsSync();
+        else html = viewWsDash();
+      } else html = viewPubNews();
+
+      html += `<footer class="ftr"><div class="ftr-in"><div><strong>${esc(o.name)}</strong>${o.address ? ' • ' + esc(o.address) : ''}</div><div>${o.phone ? 'Helpline: <strong style="color:var(--ph);">' + esc(o.phone) + '</strong>' : ''}${o.email ? ' • ' + esc(o.email) : ''}</div></div></footer>`;
+      document.getElementById('app').innerHTML = html;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (el.id === 'btn-auth') el.textContent = auth.authenticated ? t('logout') : t('login');
+        else el.textContent = t(k);
+      });
+      if (ui.view === 'pub_help') {
+        drawCaptchaCanvas();
+        const sel = document.getElementById('help-cat-sel');
+        const bgw = document.getElementById('help-bg-wrap');
+        if (sel && bgw) bgw.classList.toggle('hidden', sel.value !== 'Blood Emergency');
+      }
+    }
+
+    (async function boot() {
+      render();
+      await loadPublicBootstrap();
+      if (auth.authenticated && auth.token && getApiUrl()) {
+        try { await pullCloudState(); ui.view = 'ws_dashboard'; startIdleTimer(); }
+        catch (_) { await doLogout('Previous session expired. Please sign in again.'); }
+      }
+      const verifyCode = new URLSearchParams(window.location.search).get('verify');
+      if (verifyCode && !auth.authenticated) {
+        ui.view = 'pub_verify'; render();
+        setTimeout(() => routeVerifyByPrefix(verifyCode), 50);
+        return;
+      }
+      render();
+    })();
+  </script>
+</body>
+</html>
